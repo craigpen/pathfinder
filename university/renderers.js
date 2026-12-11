@@ -1069,12 +1069,14 @@ function getDemandForCat(key){
   const labels = demands.map(d => d.label);
 
   // Determine overall label based on average percentage
-  let label = 'Moderate';
-  if (avgPct > 10) label = 'Very high';
-  else if (avgPct > 7) label = 'High';
-  else if (avgPct > 4) label = 'Moderate';
-  else if (avgPct < 0) label = 'Declining';
-  else label = 'Low';
+  // Same scale as magnitude() in data/bls/refresh_bls.py
+  let label;
+  if (avgPct <= -1) label = 'Declining';
+  else if (Math.abs(avgPct) < 1) label = 'Flat';
+  else if (avgPct < 4) label = 'Low';
+  else if (avgPct < 8) label = 'Moderate';
+  else if (avgPct < 15) label = 'High';
+  else label = 'Very high';
 
   return {
     label: label,

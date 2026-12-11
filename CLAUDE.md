@@ -580,7 +580,9 @@ Each pathfinder (university, bootcamp) contains:
       - European schools have no `acceptance_rate` (most admit on grades, with no published rate); `admission_note` says how admission works. Display and sort via `formatAdmission(u)` / `admissionSortKey(u)` in helpers.js, never `u.acceptance_rate` directly
       - European `tuition` / `tuition_eu` = 2025-26 national fee levels per country (see countries.json), plus per-school overrides where fees differ (TUM, Heidelberg, Carlos III, UAM, HEC, INSEAD, Swiss schools). European `student_pop` = existing estimates, spot-checked against Wikidata (P2196) in Dec 2026
       - US `student_pop` = IPEDS fall 2023 degree-seeking undergrad enrollment (Urban Institute Education Data API, no key: `educationdata.urban.org/api/v1/college-university/ipeds/fall-enrollment/2023/undergraduate/race/sex/?race=99&sex=99&ftpt=99&degree_seeking=1&class_level=99`)
-      - US `tuition` = out-of-state tuition+fees; `tuition_instate` / `tuition_outofstate` hold both
+      - US `tuition` = out-of-state tuition+fees; `tuition_instate` / `tuition_outofstate` hold both. Source: IPEDS 2023-24 published tuition+fees (`academic-year-tuition/2023/?level_of_study=1`, field `tuition_fees_published`; `tuition_fees_ft` can be far lower than the sticker price, so don't use it)
+      - US `acceptance_rate` = IPEDS fall 2024 admitted ÷ applied (`admissions-enrollment/2024/?sex=99`), string with one decimal
+      - `selectivity` follows the rate: below 15.5% Very selective, below 40.5% Selective, else Less selective. Recompute it whenever rates change
       - One record per school: don't add a hand-typed short-name copy ("MIT", "Harvard") of a school already present
       - Program names must match `career-to-qs-subject.json` exactly, en dash included (`Engineering – Electrical & Electronic`). Check new data for mojibake (`â€“`, `Ã©`); fix with `s.encode('cp1252').decode('utf-8')`
     - `insights.json` — Career/country/cost/language/citizenship insights
@@ -1393,4 +1395,6 @@ function syncFilterPillsAcrossTabs() {
 
 ---
 
-**Last Updated:** 2026-12-11 (BLS refresh script; European admission notes and fees)
+- The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
+
+**Last Updated:** 2026-12-11 (US tuition and admit rates from IPEDS; footer disclaimer)
