@@ -39,7 +39,7 @@ pathfinder/
 
 ### After Completing Work
 - Test the code to ensure syntax is valid and nothing is broken (no need to open in browser)
-- Increment `const VERSION` in index.html (PATCH for bugs, MINOR for features, MAJOR for redesigns)
+- Increment `const VERSION` at the top of `university/helpers.js` (PATCH for bugs, MINOR for features, MAJOR for redesigns). Data fetches add `?v=VERSION` so a release skips stale cached JSON; keep the line above the loader calls, or the first fetches go out with an empty version
 - Commit with message that includes: version number and file size
 - **Tell the user: the new version number and file size** so they can test locally
 - **Update documentation:** After each action, evaluate what was learned and what patterns need documenting:

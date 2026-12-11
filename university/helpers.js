@@ -1,4 +1,6 @@
 // University Pathfinder - Helper Functions
+// VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
+const VERSION='v1.25.1';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -609,7 +611,6 @@ window.S = {
   loanRepaymentYears: null
 };
 const S = window.S;
-const VERSION='v1.25.0';window.VERSION=VERSION;
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.innerText = VERSION;
