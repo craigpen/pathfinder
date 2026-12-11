@@ -678,6 +678,11 @@ if(isEU && uni.tuition_eu !== undefined) {
 - All values stored as numeric USD (even EU salaries use USD for consistency)
 - Display via `formatMoneyRange(min, max)` → `"$85k–$140k"`
 - For missing US data (e.g., European Law), use EU data as fallback
+- **Directional estimates, not lookups.** The site shows a disclaimer that all figures are estimates to validate.
+  - The original 31 careers' EU salaries (in the first commit, source unrecorded) run ~0.3–0.8× US, median 0.58
+  - The 34 careers added 2026-06-01 had AI-generated EU figures at ~0.9× US; on 2026-12-11 they were rescaled to US × the original careers' median EU/US ratio for the same category: tech 0.52, business 0.58, science 0.65, creative 0.64, health 0.47; education and agriculture 0.58 (overall median)
+  - Their US ranges look like BLS 10th–90th percentile pay, so they are wider than the original 31 careers' ranges
+  - For a new career, use the same rule unless you have real EU data (e.g. Eurostat earnings by occupation)
 
 #### Cost Fields (numeric, USD, tuition-only)
 ```json
