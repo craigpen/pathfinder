@@ -1079,7 +1079,7 @@ function getDemandForCat(key){
   return {
     label: label,
     pct: Math.round(avgPct * 10) / 10,
-    period: '2024-34',
+    period: '2025-35',
     src: null
   };
 }
@@ -1223,7 +1223,7 @@ function buildUniversitiesCarouselByCountry(data) {
     if(countryCode === 'us'){
       carouselHTML += `<div class="uni-card-row"><span class="uni-label">Type</span> <span class="uni-value">${uniType}</span></div>`;
     }
-    carouselHTML += `<div class="uni-card-row"><span class="uni-label">Admission</span> <span class="uni-value">${parseFloat(u.acceptance_rate).toFixed(1)}%</span></div>
+    carouselHTML += `<div class="uni-card-row"><span class="uni-label">Admission</span> <span class="uni-value">${formatAdmission(u)}</span></div>
         <div class="uni-card-row"><span class="uni-label">Students</span> <span class="uni-value">${u.student_pop ? parseInt(u.student_pop).toLocaleString() : '—'}</span></div>
         <div class="uni-card-row"><span class="uni-label">Tuition</span> <span class="uni-value"><strong>${tuitionDisplay}</strong><span style="font-size:11px">${tuitionNote}</span></span></div>
         <div class="uni-card-row"><span class="uni-label">Programs</span> <span class="uni-value">${programsStr}</span></div>
@@ -1386,7 +1386,7 @@ function renderUniversities(){
     }
     
     // Sort universities by selectivity (acceptance rate)
-    filteredUnis.sort((a,b) => parseFloat(a.acceptance_rate) - parseFloat(b.acceptance_rate));
+    filteredUnis.sort((a,b) => admissionSortKey(a) - admissionSortKey(b));
     
     // Build country section
     html += `<div style="margin:20px 0;padding:12px;background:rgba(100,150,200,.08);border:1px solid rgba(100,150,200,.2);border-radius:6px">
@@ -1492,7 +1492,7 @@ function renderUniversities(){
         if(countryCode === 'us'){
           html += `<td style="padding:8px;background:#fff">${uniType}</td>`;
         }
-        html += `<td style="padding:8px;text-align:center;background:#fff">${parseFloat(u.acceptance_rate).toFixed(1)}%</td>
+        html += `<td style="padding:8px;text-align:center;background:#fff">${formatAdmission(u)}</td>
           <td style="padding:8px;text-align:right;color:var(--tx2);font-size:13px;background:#fff">${tuitionDisplay}<span style="font-size:13px;color:var(--tx2)">${tuitionNote}</span></td>
           <td style="padding:8px;text-align:right;color:var(--tx2);background:#fff">${studentPop}</td>
           <td style="padding:8px;font-size:13px;color:var(--tx1);background:#fff">${programsStr}</td>
@@ -1555,7 +1555,7 @@ function renderUniversities(){
       }
     }
     
-    filteredUnis.sort((a,b) => parseFloat(a.acceptance_rate) - parseFloat(b.acceptance_rate));
+    filteredUnis.sort((a,b) => admissionSortKey(a) - admissionSortKey(b));
     
     // Build carousel slide for this country
     carouselHTML += buildUniversitiesCarouselByCountry({ country, countryCode, universities: filteredUnis, careerUniMap });
@@ -2774,6 +2774,9 @@ function renderInsights(){
         }
         else if(growth.magnitude === 'moderate'){
           pros.push('Stable, steady growth');
+        }
+        else if(growth.magnitude === 'declining'){
+          cons.push('US jobs projected to shrink over the next 10 years');
         }
       }
       

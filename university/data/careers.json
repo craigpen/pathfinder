@@ -5,8 +5,8 @@
       "Software Engineering": {
         "growth": {
           "direction": "positive",
-          "magnitude": "very_high",
-          "pct": 18
+          "magnitude": "high",
+          "pct": 10.2
         },
         "education": {
           "degrees": [
@@ -45,14 +45,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "Very high",
-          "pct": 15.8,
-          "src": "https://wagedex.com/outlook/software-developers"
+          "label": "High",
+          "pct": 10.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 85000,
-        "salaryUS_max": 140000,
-        "salaryEU_min": 40000,
-        "salaryEU_max": 70000,
+        "salaryUS_min": 105000,
+        "salaryUS_max": 172000,
+        "salaryEU_min": 49000,
+        "salaryEU_max": 86000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -61,8 +61,8 @@
       "Computer Science": {
         "growth": {
           "direction": "positive",
-          "magnitude": "very_high",
-          "pct": 18
+          "magnitude": "high",
+          "pct": 10.2
         },
         "education": {
           "degrees": [
@@ -97,14 +97,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "Very high",
-          "pct": 15.8,
-          "src": "https://wagedex.com/outlook/software-developers"
+          "label": "High",
+          "pct": 10.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 80000,
-        "salaryUS_max": 130000,
-        "salaryEU_min": 37000,
-        "salaryEU_max": 64000,
+        "salaryUS_min": 105000,
+        "salaryUS_max": 172000,
+        "salaryEU_min": 49000,
+        "salaryEU_max": 85000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -114,7 +114,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 11
+          "pct": 9.9
         },
         "education": {
           "degrees": [
@@ -160,13 +160,13 @@
         ],
         "demand": {
           "label": "High",
-          "pct": 7,
-          "src": "https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm"
+          "pct": 9.9,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 75000,
-        "salaryUS_max": 115000,
-        "salaryEU_min": 40000,
-        "salaryEU_max": 64000,
+        "salaryUS_min": 93000,
+        "salaryUS_max": 153000,
+        "salaryEU_min": 50000,
+        "salaryEU_max": 85000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -175,8 +175,8 @@
       "Mechanical Engineering": {
         "growth": {
           "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 6
+          "magnitude": "high",
+          "pct": 11.2
         },
         "education": {
           "degrees": [
@@ -222,13 +222,13 @@
         ],
         "demand": {
           "label": "High",
-          "pct": 9,
-          "src": "https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm"
+          "pct": 11.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 70000,
-        "salaryUS_max": 110000,
-        "salaryEU_min": 38000,
-        "salaryEU_max": 60000,
+        "salaryUS_min": 84000,
+        "salaryUS_max": 133000,
+        "salaryEU_min": 46000,
+        "salaryEU_max": 73000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -238,7 +238,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "very_high",
-          "pct": 18
+          "pct": 34.6
         },
         "education": {
           "degrees": [
@@ -284,13 +284,13 @@
         "typicalPostGraduateYears": 2,
         "demand": {
           "label": "Very high",
-          "pct": 33.5,
-          "src": "https://wagedex.com/outlook/data-scientists"
+          "pct": 34.6,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 95000,
-        "salaryUS_max": 160000,
-        "salaryEU_min": 46000,
-        "salaryEU_max": 81000,
+        "salaryUS_min": 86000,
+        "salaryUS_max": 159000,
+        "salaryEU_min": 42000,
+        "salaryEU_max": 80000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -300,7 +300,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "very_high",
-          "pct": 18
+          "pct": 21.0
         },
         "education": {
           "degrees": [
@@ -337,13 +337,13 @@
         ],
         "demand": {
           "label": "Very high",
-          "pct": 28.5,
-          "src": "https://wagedex.com/outlook/information-security-analysts"
+          "pct": 21.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 80000,
-        "salaryUS_max": 130000,
-        "salaryEU_min": 40000,
-        "salaryEU_max": 70000,
+        "salaryUS_min": 98000,
+        "salaryUS_max": 164000,
+        "salaryEU_min": 49000,
+        "salaryEU_max": 88000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -352,8 +352,8 @@
       "Engineering": {
         "growth": {
           "direction": "positive",
-          "magnitude": "high",
-          "pct": 11
+          "magnitude": "moderate",
+          "pct": 6.4
         },
         "education": {
           "degrees": [
@@ -398,14 +398,14 @@
           }
         ],
         "demand": {
-          "label": "High",
-          "pct": 8,
-          "src": "https://www.bls.gov/ooh/architecture-and-engineering/"
+          "label": "Moderate",
+          "pct": 6.4,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 70000,
-        "salaryUS_max": 120000,
-        "salaryEU_min": 40000,
-        "salaryEU_max": 65000,
+        "salaryUS_min": 80000,
+        "salaryUS_max": 130000,
+        "salaryEU_min": 46000,
+        "salaryEU_max": 70000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -414,8 +414,8 @@
       "Game Development": {
         "growth": {
           "direction": "positive",
-          "magnitude": "very_high",
-          "pct": 15
+          "magnitude": "high",
+          "pct": 10.2
         },
         "education": {
           "degrees": [
@@ -454,14 +454,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "129,200/year",
-          "pct": 15,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "High",
+          "pct": 10.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 80000,
-        "salaryUS_max": 211000,
-        "salaryEU_min": 42000,
-        "salaryEU_max": 110000,
+        "salaryUS_min": 105000,
+        "salaryUS_max": 172000,
+        "salaryEU_min": 55000,
+        "salaryEU_max": 90000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -475,8 +475,8 @@
       "Finance / Banking": {
         "growth": {
           "direction": "positive",
-          "magnitude": "high",
-          "pct": 11
+          "magnitude": "moderate",
+          "pct": 7.2
         },
         "education": {
           "degrees": [
@@ -512,13 +512,13 @@
         ],
         "demand": {
           "label": "Moderate",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm"
+          "pct": 7.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 70000,
-        "salaryUS_max": 120000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 64000,
+        "salaryUS_min": 79000,
+        "salaryUS_max": 133000,
+        "salaryEU_min": 40000,
+        "salaryEU_max": 71000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -528,7 +528,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 5.0
         },
         "education": {
           "degrees": [
@@ -564,13 +564,13 @@
         ],
         "demand": {
           "label": "Moderate",
-          "pct": 4.6,
-          "src": "https://wagedex.com/outlook/accountants-and-auditors"
+          "pct": 5.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 55000,
-        "salaryUS_max": 85000,
-        "salaryEU_min": 32000,
-        "salaryEU_max": 52000,
+        "salaryUS_min": 67000,
+        "salaryUS_max": 110000,
+        "salaryEU_min": 39000,
+        "salaryEU_max": 67000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -580,7 +580,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 7.0
         },
         "education": {
           "degrees": [
@@ -613,14 +613,14 @@
           }
         ],
         "demand": {
-          "label": "High",
-          "pct": 7,
-          "src": "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm"
+          "label": "Moderate",
+          "pct": 7.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 50000,
-        "salaryUS_max": 80000,
-        "salaryEU_min": 32000,
-        "salaryEU_max": 52000,
+        "salaryUS_min": 58000,
+        "salaryUS_max": 108000,
+        "salaryEU_min": 37000,
+        "salaryEU_max": 70000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -630,7 +630,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 4.7
         },
         "education": {
           "degrees": [
@@ -673,14 +673,14 @@
           }
         ],
         "demand": {
-          "label": "Low",
-          "pct": 1,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm"
+          "label": "Moderate",
+          "pct": 4.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 60000,
-        "salaryUS_max": 100000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 89000,
+        "salaryUS_max": 175000,
+        "salaryEU_min": 52000,
+        "salaryEU_max": 102000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -690,7 +690,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 5
+          "pct": 6.4
         },
         "education": {
           "degrees": [
@@ -725,14 +725,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "17,900/year",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Moderate",
+          "pct": 6.4,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 84000,
-        "salaryUS_max": 239000,
-        "salaryEU_min": 49000,
-        "salaryEU_max": 139000,
+        "salaryUS_min": 59000,
+        "salaryUS_max": 99000,
+        "salaryEU_min": 34000,
+        "salaryEU_max": 58000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -741,8 +741,8 @@
       "Operations / Supply Chain": {
         "growth": {
           "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 5
+          "magnitude": "very_high",
+          "pct": 17.6
         },
         "education": {
           "degrees": [
@@ -777,14 +777,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "35,000/year",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Very high",
+          "pct": 17.6,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 65000,
-        "salaryUS_max": 140000,
-        "salaryEU_min": 38000,
-        "salaryEU_max": 81000,
+        "salaryUS_min": 64000,
+        "salaryUS_max": 106000,
+        "salaryEU_min": 37000,
+        "salaryEU_max": 61000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -794,7 +794,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 9
+          "pct": 10.1
         },
         "education": {
           "degrees": [
@@ -829,14 +829,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "98,100/year",
-          "pct": 9,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "High",
+          "pct": 10.1,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 60000,
-        "salaryUS_max": 174000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 101000,
+        "salaryUS_min": 78000,
+        "salaryUS_max": 133000,
+        "salaryEU_min": 46000,
+        "salaryEU_max": 77000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -846,7 +846,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "low",
-          "pct": 2
+          "pct": 3.7
         },
         "education": {
           "degrees": [
@@ -883,14 +883,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "20,000/year",
-          "pct": 2,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Low",
+          "pct": 3.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 50000,
-        "salaryUS_max": 120000,
-        "salaryEU_min": 29000,
-        "salaryEU_max": 70000,
+        "salaryUS_min": 51000,
+        "salaryUS_max": 98000,
+        "salaryEU_min": 30000,
+        "salaryEU_max": 57000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -899,8 +899,8 @@
       "Hospitality / Hotel Management": {
         "growth": {
           "direction": "positive",
-          "magnitude": "high",
-          "pct": 8
+          "magnitude": "low",
+          "pct": 3.8
         },
         "education": {
           "degrees": [
@@ -935,14 +935,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "75,000/year",
-          "pct": 8,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Low",
+          "pct": 3.8,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 46000,
-        "salaryUS_max": 100000,
-        "salaryEU_min": 27000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 50000,
+        "salaryUS_max": 94000,
+        "salaryEU_min": 29000,
+        "salaryEU_max": 55000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -952,7 +952,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 9
+          "pct": 9.2
         },
         "education": {
           "degrees": [
@@ -989,14 +989,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "3,500/year",
-          "pct": 9,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "High",
+          "pct": 9.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 80000,
-        "salaryUS_max": 190000,
-        "salaryEU_min": 46000,
-        "salaryEU_max": 110000,
+        "salaryUS_min": 98000,
+        "salaryUS_max": 171000,
+        "salaryEU_min": 56000,
+        "salaryEU_max": 99000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1010,8 +1010,8 @@
       "Biology / Biotech": {
         "growth": {
           "direction": "positive",
-          "magnitude": "high",
-          "pct": 11
+          "magnitude": "moderate",
+          "pct": 4.7
         },
         "education": {
           "degrees": [
@@ -1057,13 +1057,13 @@
         "typicalPostGraduateYears": 4,
         "demand": {
           "label": "Moderate",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/biochemists-and-biophysicists.htm"
+          "pct": 4.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 45000,
-        "salaryUS_max": 90000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 77000,
+        "salaryUS_max": 128000,
+        "salaryEU_min": 60000,
+        "salaryEU_max": 82000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1073,7 +1073,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 6.4
         },
         "education": {
           "degrees": [
@@ -1119,13 +1119,13 @@
         "typicalPostGraduateYears": 4,
         "demand": {
           "label": "Moderate",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/chemists-and-materials-scientists.htm"
+          "pct": 6.4,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 50000,
-        "salaryUS_max": 95000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 69000,
+        "salaryUS_max": 126000,
+        "salaryEU_min": 48000,
+        "salaryEU_max": 77000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1135,7 +1135,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 7.2
         },
         "education": {
           "degrees": [
@@ -1181,13 +1181,13 @@
         "typicalPostGraduateYears": 4,
         "demand": {
           "label": "Moderate",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/physicists-and-astronomers.htm"
+          "pct": 7.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 55000,
-        "salaryUS_max": 100000,
-        "salaryEU_min": 37000,
-        "salaryEU_max": 64000,
+        "salaryUS_min": 112000,
+        "salaryUS_max": 223000,
+        "salaryEU_min": 75000,
+        "salaryEU_max": 143000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1196,8 +1196,8 @@
       "Environmental / Climate": {
         "growth": {
           "direction": "positive",
-          "magnitude": "very_high",
-          "pct": 18
+          "magnitude": "moderate",
+          "pct": 6.1
         },
         "education": {
           "degrees": [
@@ -1241,13 +1241,13 @@
         ],
         "demand": {
           "label": "Moderate",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/environmental-scientists-and-specialists.htm"
+          "pct": 6.1,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 50000,
-        "salaryUS_max": 85000,
-        "salaryEU_min": 32000,
-        "salaryEU_max": 56000,
+        "salaryUS_min": 64000,
+        "salaryUS_max": 108000,
+        "salaryEU_min": 41000,
+        "salaryEU_max": 71000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -1257,7 +1257,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 11
+          "pct": 11.0
         },
         "education": {
           "degrees": [
@@ -1303,13 +1303,13 @@
         "typicalPostGraduateYears": 4,
         "demand": {
           "label": "High",
-          "pct": 8,
-          "src": "https://www.bls.gov/ooh/math/mathematicians-and-statisticians.htm"
+          "pct": 11.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 65000,
-        "salaryUS_max": 110000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 64000,
+        "salaryUS_min": 82000,
+        "salaryUS_max": 141000,
+        "salaryEU_min": 44000,
+        "salaryEU_max": 82000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1318,8 +1318,8 @@
       "Zoology": {
         "growth": {
           "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 6
+          "magnitude": "low",
+          "pct": 3.6
         },
         "education": {
           "degrees": [
@@ -1368,14 +1368,14 @@
         "postGraduateFunded": true,
         "typicalPostGraduateYears": 4,
         "demand": {
-          "label": "Modest",
-          "pct": 2,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/zoologists-and-wildlife-biologists.htm"
+          "label": "Low",
+          "pct": 3.6,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 45000,
-        "salaryUS_max": 85000,
-        "salaryEU_min": 32000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 61000,
+        "salaryUS_max": 96000,
+        "salaryEU_min": 43000,
+        "salaryEU_max": 66000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1385,7 +1385,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 4
+          "pct": 7.8
         },
         "education": {
           "degrees": [
@@ -1430,14 +1430,14 @@
         "postGraduateFunded": true,
         "typicalPostGraduateYears": 6,
         "demand": {
-          "label": "1,800/year",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Moderate",
+          "pct": 7.8,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 71000,
-        "salaryUS_max": 192000,
-        "salaryEU_min": 46000,
-        "salaryEU_max": 125000,
+        "salaryUS_min": 100000,
+        "salaryUS_max": 166000,
+        "salaryEU_min": 65000,
+        "salaryEU_max": 108000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1447,7 +1447,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 6.2
         },
         "education": {
           "degrees": [
@@ -1492,14 +1492,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "8,900/year",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Moderate",
+          "pct": 6.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 47000,
-        "salaryUS_max": 140000,
-        "salaryEU_min": 31000,
-        "salaryEU_max": 91000,
+        "salaryUS_min": 67000,
+        "salaryUS_max": 122000,
+        "salaryEU_min": 44000,
+        "salaryEU_max": 79000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -1508,8 +1508,8 @@
       "Genetics / Genomics": {
         "growth": {
           "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 6
+          "magnitude": "high",
+          "pct": 12.6
         },
         "education": {
           "degrees": [
@@ -1554,14 +1554,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "8,900/year",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "High",
+          "pct": 12.6,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 55000,
-        "salaryUS_max": 150000,
-        "salaryEU_min": 36000,
-        "salaryEU_max": 98000,
+        "salaryUS_min": 80000,
+        "salaryUS_max": 139000,
+        "salaryEU_min": 52000,
+        "salaryEU_max": 91000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -1570,8 +1570,8 @@
       "Marine Biology": {
         "growth": {
           "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 6
+          "magnitude": "low",
+          "pct": 3.6
         },
         "education": {
           "degrees": [
@@ -1616,14 +1616,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "8,900/year",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Low",
+          "pct": 3.6,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 48000,
-        "salaryUS_max": 140000,
-        "salaryEU_min": 31000,
-        "salaryEU_max": 91000,
+        "salaryUS_min": 61000,
+        "salaryUS_max": 96000,
+        "salaryEU_min": 39000,
+        "salaryEU_max": 62000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -1633,7 +1633,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 4
+          "pct": 5.1
         },
         "education": {
           "degrees": [
@@ -1678,14 +1678,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "2,100/year",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Moderate",
+          "pct": 5.1,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 47000,
-        "salaryUS_max": 140000,
-        "salaryEU_min": 31000,
-        "salaryEU_max": 91000,
+        "salaryUS_min": 75000,
+        "salaryUS_max": 139000,
+        "salaryEU_min": 49000,
+        "salaryEU_max": 90000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -1694,8 +1694,8 @@
       "Anthropology": {
         "growth": {
           "direction": "positive",
-          "magnitude": "low",
-          "pct": 3
+          "magnitude": "moderate",
+          "pct": 6.0
         },
         "education": {
           "degrees": [
@@ -1750,14 +1750,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "500/year",
-          "pct": 3,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Moderate",
+          "pct": 6.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 45000,
-        "salaryUS_max": 85000,
-        "salaryEU_min": 29000,
-        "salaryEU_max": 55000,
+        "salaryUS_min": 59000,
+        "salaryUS_max": 90000,
+        "salaryEU_min": 38000,
+        "salaryEU_max": 58000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -1766,8 +1766,8 @@
       "Archaeology": {
         "growth": {
           "direction": "positive",
-          "magnitude": "low",
-          "pct": 3
+          "magnitude": "moderate",
+          "pct": 6.0
         },
         "education": {
           "degrees": [
@@ -1822,14 +1822,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "500/year",
-          "pct": 3,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Moderate",
+          "pct": 6.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 45000,
-        "salaryUS_max": 85000,
-        "salaryEU_min": 29000,
-        "salaryEU_max": 55000,
+        "salaryUS_min": 59000,
+        "salaryUS_max": 90000,
+        "salaryEU_min": 38000,
+        "salaryEU_max": 58000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -1839,7 +1839,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "low",
-          "pct": 3
+          "pct": 2.0
         },
         "education": {
           "degrees": [
@@ -1884,14 +1884,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "500/year",
-          "pct": 3,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Low",
+          "pct": 2.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 45000,
-        "salaryUS_max": 90000,
-        "salaryEU_min": 29000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 47000,
+        "salaryUS_max": 81000,
+        "salaryEU_min": 30000,
+        "salaryEU_max": 52000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -1904,9 +1904,9 @@
     "subjects": {
       "Graphic / UX Design": {
         "growth": {
-          "direction": "positive",
-          "magnitude": "high",
-          "pct": 11
+          "direction": "negative",
+          "magnitude": "declining",
+          "pct": -1.7
         },
         "education": {
           "degrees": [
@@ -1939,14 +1939,14 @@
           }
         ],
         "demand": {
-          "label": "Low",
-          "pct": 2,
-          "src": "https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm"
+          "label": "Declining",
+          "pct": -1.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 50000,
-        "salaryUS_max": 90000,
-        "salaryEU_min": 29000,
-        "salaryEU_max": 52000,
+        "salaryUS_min": 49000,
+        "salaryUS_max": 82000,
+        "salaryEU_min": 28000,
+        "salaryEU_max": 47000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -1956,7 +1956,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 4.0
         },
         "education": {
           "degrees": [
@@ -1990,13 +1990,13 @@
         ],
         "demand": {
           "label": "Moderate",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/entertainment-and-sports/producers-and-directors.htm"
+          "pct": 4.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 40000,
-        "salaryUS_max": 80000,
-        "salaryEU_min": 26000,
-        "salaryEU_max": 46000,
+        "salaryUS_min": 63000,
+        "salaryUS_max": 135000,
+        "salaryEU_min": 41000,
+        "salaryEU_max": 78000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2004,9 +2004,9 @@
       },
       "Theater & Performing Arts": {
         "growth": {
-          "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 6
+          "direction": "neutral",
+          "magnitude": "flat",
+          "pct": 0.0
         },
         "education": {
           "degrees": [
@@ -2040,8 +2040,8 @@
         ],
         "demand": {
           "label": "Flat",
-          "pct": 0,
-          "src": "https://www.bls.gov/ooh/entertainment-and-sports/actors.htm"
+          "pct": 0.0,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
         "salaryUS_min": 35000,
         "salaryUS_max": 75000,
@@ -2055,8 +2055,8 @@
       "Technical Theater / Live Events": {
         "growth": {
           "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 6
+          "magnitude": "low",
+          "pct": 3.9
         },
         "education": {
           "degrees": [
@@ -2089,14 +2089,14 @@
           }
         ],
         "demand": {
-          "label": "Moderate",
-          "pct": 3,
-          "src": "https://www.onetonline.org/link/localtrends/27-4011.00"
+          "label": "Low",
+          "pct": 3.9,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 40000,
-        "salaryUS_max": 70000,
-        "salaryEU_min": 26000,
-        "salaryEU_max": 48000,
+        "salaryUS_min": 46000,
+        "salaryUS_max": 78000,
+        "salaryEU_min": 30000,
+        "salaryEU_max": 53000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2106,7 +2106,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 4.3
         },
         "education": {
           "degrees": [
@@ -2154,13 +2154,13 @@
         "typicalPostGraduateYears": 2,
         "demand": {
           "label": "Moderate",
-          "pct": 3.9,
-          "src": "https://wagedex.com/outlook/architects-except-landscape-and-naval"
+          "pct": 4.3,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 55000,
-        "salaryUS_max": 85000,
-        "salaryEU_min": 32000,
-        "salaryEU_max": 52000,
+        "salaryUS_min": 78000,
+        "salaryUS_max": 127000,
+        "salaryEU_min": 45000,
+        "salaryEU_max": 78000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -2168,9 +2168,9 @@
       },
       "Writing / Communications": {
         "growth": {
-          "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 6
+          "direction": "neutral",
+          "magnitude": "flat",
+          "pct": -0.3
         },
         "education": {
           "degrees": [
@@ -2203,14 +2203,14 @@
           }
         ],
         "demand": {
-          "label": "Moderate",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/media-and-communication/writers-and-authors.htm"
+          "label": "Flat",
+          "pct": -0.3,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 40000,
-        "salaryUS_max": 70000,
-        "salaryEU_min": 26000,
-        "salaryEU_max": 44000,
+        "salaryUS_min": 58000,
+        "salaryUS_max": 102000,
+        "salaryEU_min": 38000,
+        "salaryEU_max": 64000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2218,9 +2218,9 @@
       },
       "Music (Performance/Production)": {
         "growth": {
-          "direction": "positive",
-          "magnitude": "low",
-          "pct": 1
+          "direction": "neutral",
+          "magnitude": "flat",
+          "pct": 0.3
         },
         "education": {
           "degrees": [
@@ -2255,9 +2255,9 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "19,400/year",
-          "pct": 1,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Flat",
+          "pct": 0.3,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
         "salaryUS_min": 30000,
         "salaryUS_max": 80000,
@@ -2270,9 +2270,9 @@
       },
       "Photography": {
         "growth": {
-          "direction": "positive",
-          "magnitude": "low",
-          "pct": 3
+          "direction": "neutral",
+          "magnitude": "flat",
+          "pct": -0.7
         },
         "education": {
           "degrees": [
@@ -2307,14 +2307,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "5,000/year",
-          "pct": 3,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Flat",
+          "pct": -0.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 35000,
-        "salaryUS_max": 80000,
-        "salaryEU_min": 22000,
-        "salaryEU_max": 51000,
+        "salaryUS_min": 36000,
+        "salaryUS_max": 63000,
+        "salaryEU_min": 23000,
+        "salaryEU_max": 40000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2324,7 +2324,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "low",
-          "pct": 2
+          "pct": 2.7
         },
         "education": {
           "degrees": [
@@ -2361,14 +2361,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "5,000/year",
-          "pct": 2,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Low",
+          "pct": 2.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 40000,
-        "salaryUS_max": 90000,
-        "salaryEU_min": 26000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 52000,
+        "salaryUS_max": 86000,
+        "salaryEU_min": 34000,
+        "salaryEU_max": 55000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2376,9 +2376,9 @@
       },
       "Fashion Design": {
         "growth": {
-          "direction": "positive",
-          "magnitude": "low",
-          "pct": 2
+          "direction": "neutral",
+          "magnitude": "flat",
+          "pct": 0.1
         },
         "education": {
           "degrees": [
@@ -2413,14 +2413,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "8,000/year",
-          "pct": 2,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Flat",
+          "pct": 0.1,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 40000,
-        "salaryUS_max": 100000,
-        "salaryEU_min": 26000,
-        "salaryEU_max": 64000,
+        "salaryUS_min": 52000,
+        "salaryUS_max": 106000,
+        "salaryEU_min": 34000,
+        "salaryEU_max": 68000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2428,9 +2428,9 @@
       },
       "Animation": {
         "growth": {
-          "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 5
+          "direction": "neutral",
+          "magnitude": "flat",
+          "pct": -0.3
         },
         "education": {
           "degrees": [
@@ -2469,14 +2469,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "12,000/year",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Flat",
+          "pct": -0.3,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 50000,
-        "salaryUS_max": 120000,
-        "salaryEU_min": 32000,
-        "salaryEU_max": 77000,
+        "salaryUS_min": 75000,
+        "salaryUS_max": 139000,
+        "salaryEU_min": 48000,
+        "salaryEU_max": 89000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2486,7 +2486,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 5
+          "pct": 4.4
         },
         "education": {
           "degrees": [
@@ -2523,14 +2523,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "4,000/year",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/"
+          "label": "Moderate",
+          "pct": 4.4,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 55000,
-        "salaryUS_max": 120000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 77000,
+        "salaryUS_min": 64000,
+        "salaryUS_max": 104000,
+        "salaryEU_min": 41000,
+        "salaryEU_max": 67000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2544,8 +2544,8 @@
       "Medicine (MD/DO)": {
         "growth": {
           "direction": "positive",
-          "magnitude": "very_high",
-          "pct": 18
+          "magnitude": "low",
+          "pct": 3.4
         },
         "education": {
           "degrees": [
@@ -2603,9 +2603,9 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 8,
         "demand": {
-          "label": "Moderate",
-          "pct": 3,
-          "src": "https://www.bls.gov/ooh/healthcare/physicians-and-surgeons.htm"
+          "label": "Low",
+          "pct": 3.4,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
         "salaryUS_min": 200000,
         "salaryUS_max": 400000,
@@ -2619,8 +2619,8 @@
       "Nursing": {
         "growth": {
           "direction": "positive",
-          "magnitude": "very_high",
-          "pct": 18
+          "magnitude": "moderate",
+          "pct": 5.6
         },
         "education": {
           "degrees": [
@@ -2656,13 +2656,13 @@
         ],
         "demand": {
           "label": "Moderate",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/healthcare/registered-nurses.htm"
+          "pct": 5.6,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 60000,
-        "salaryUS_max": 95000,
-        "salaryEU_min": 29000,
-        "salaryEU_max": 52000,
+        "salaryUS_min": 80000,
+        "salaryUS_max": 112000,
+        "salaryEU_min": 39000,
+        "salaryEU_max": 61000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -2672,7 +2672,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 5.2
         },
         "education": {
           "degrees": [
@@ -2720,13 +2720,13 @@
         "typicalPostGraduateYears": 3,
         "demand": {
           "label": "Moderate",
-          "pct": 5,
-          "src": "https://www.bls.gov/ooh/healthcare/pharmacists.htm"
+          "pct": 5.2,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 120000,
-        "salaryUS_max": 150000,
-        "salaryEU_min": 41000,
-        "salaryEU_max": 70000,
+        "salaryUS_min": 129000,
+        "salaryUS_max": 162000,
+        "salaryEU_min": 44000,
+        "salaryEU_max": 76000,
         "costUS_min": 150000,
         "costUS_max": 372000,
         "costEU_min": 4000,
@@ -2736,7 +2736,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 11
+          "pct": 11.9
         },
         "education": {
           "degrees": [
@@ -2784,13 +2784,13 @@
         "typicalPostGraduateYears": 3,
         "demand": {
           "label": "High",
-          "pct": 10.9,
-          "src": "https://wagedex.com/outlook/physical-therapists"
+          "pct": 11.9,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 70000,
-        "salaryUS_max": 95000,
-        "salaryEU_min": 32000,
-        "salaryEU_max": 52000,
+        "salaryUS_min": 86000,
+        "salaryUS_max": 121000,
+        "salaryEU_min": 39000,
+        "salaryEU_max": 66000,
         "costUS_min": 123000,
         "costUS_max": 330000,
         "costEU_min": 2000,
@@ -2800,7 +2800,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 11
+          "pct": 11.7
         },
         "education": {
           "degrees": [
@@ -2848,14 +2848,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 5,
         "demand": {
-          "label": "Moderate",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm"
+          "label": "High",
+          "pct": 11.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 60000,
-        "salaryUS_max": 100000,
-        "salaryEU_min": 35000,
-        "salaryEU_max": 58000,
+        "salaryUS_min": 73000,
+        "salaryUS_max": 135000,
+        "salaryEU_min": 43000,
+        "salaryEU_max": 78000,
         "costUS_min": 48000,
         "costUS_max": 380000,
         "costEU_min": 5000,
@@ -2865,7 +2865,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 10
+          "pct": 9.4
         },
         "education": {
           "degrees": [
@@ -2916,14 +2916,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "3,000 openings/year",
-          "pct": 10,
-          "src": "https://www.bls.gov/ooh/healthcare/veterinarians.htm"
+          "label": "High",
+          "pct": 9.4,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 70000,
-        "salaryUS_max": 213000,
-        "salaryEU_min": 33000,
-        "salaryEU_max": 100000,
+        "salaryUS_min": 101000,
+        "salaryUS_max": 166000,
+        "salaryEU_min": 48000,
+        "salaryEU_max": 78000,
         "costUS_min": 192000,
         "costUS_max": 460000,
         "costEU_min": 4000,
@@ -2933,7 +2933,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 4
+          "pct": 5.7
         },
         "education": {
           "degrees": [
@@ -2985,14 +2985,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "4,500 openings/year",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/healthcare/dentists.htm"
+          "label": "Moderate",
+          "pct": 5.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 85000,
-        "salaryUS_max": 239000,
-        "salaryEU_min": 40000,
-        "salaryEU_max": 112000,
+        "salaryUS_min": 126000,
+        "salaryUS_max": 224000,
+        "salaryEU_min": 59000,
+        "salaryEU_max": 105000,
         "costUS_min": 228000,
         "costUS_max": 540000,
         "costEU_min": 4000,
@@ -3001,8 +3001,8 @@
       "Public Health": {
         "growth": {
           "direction": "positive",
-          "magnitude": "moderate",
-          "pct": 4
+          "magnitude": "very_high",
+          "pct": 18.7
         },
         "education": {
           "degrees": [
@@ -3051,13 +3051,13 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "7,900 openings/year",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/community-and-social-service/health-educators.htm"
+          "label": "Very high",
+          "pct": 18.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 42000,
+        "salaryUS_min": 71000,
         "salaryUS_max": 113000,
-        "salaryEU_min": 20000,
+        "salaryEU_min": 34000,
         "salaryEU_max": 53000,
         "costUS_min": 48000,
         "costUS_max": 240000,
@@ -3068,7 +3068,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "very_high",
-          "pct": 28
+          "pct": 31.1
         },
         "education": {
           "degrees": [
@@ -3120,14 +3120,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "12k-32.7k openings/year",
-          "pct": 27,
-          "src": "https://www.bls.gov/ooh/healthcare/physician-assistants.htm"
+          "label": "Very high",
+          "pct": 31.1,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 130000,
-        "salaryUS_max": 210000,
-        "salaryEU_min": 61000,
-        "salaryEU_max": 99000,
+        "salaryUS_min": 119000,
+        "salaryUS_max": 160000,
+        "salaryEU_min": 56000,
+        "salaryEU_max": 75000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -3137,7 +3137,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 7.7
         },
         "education": {
           "degrees": [
@@ -3188,14 +3188,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "74,000 openings/year",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/community-and-social-service/social-workers.htm"
+          "label": "Moderate",
+          "pct": 7.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
         "salaryUS_min": 51000,
-        "salaryUS_max": 94000,
+        "salaryUS_max": 79000,
         "salaryEU_min": 24000,
-        "salaryEU_max": 44000,
+        "salaryEU_max": 37000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -3205,7 +3205,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 14
+          "pct": 14.8
         },
         "education": {
           "degrees": [
@@ -3256,14 +3256,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "10,200 openings/year",
-          "pct": 14,
-          "src": "https://www.bls.gov/ooh/healthcare/occupational-therapists.htm"
+          "label": "High",
+          "pct": 14.8,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 91000,
-        "salaryUS_max": 175000,
-        "salaryEU_min": 43000,
-        "salaryEU_max": 82000,
+        "salaryUS_min": 83000,
+        "salaryUS_max": 117000,
+        "salaryEU_min": 39000,
+        "salaryEU_max": 55000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -3273,7 +3273,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "high",
-          "pct": 8
+          "pct": 9.5
         },
         "education": {
           "degrees": [
@@ -3324,13 +3324,13 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "2,400 openings/year",
-          "pct": 8,
-          "src": "https://www.bls.gov/ooh/healthcare/optometrists.htm"
+          "label": "High",
+          "pct": 9.5,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 103000,
-        "salaryUS_max": 164000,
-        "salaryEU_min": 48000,
+        "salaryUS_min": 109000,
+        "salaryUS_max": 165000,
+        "salaryEU_min": 51000,
         "salaryEU_max": 77000,
         "costUS_min": 168000,
         "costUS_max": 396000,
@@ -3341,7 +3341,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 7.7
         },
         "education": {
           "degrees": [
@@ -3393,14 +3393,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "6,200 openings/year",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/healthcare/dietitians-and-nutritionists.htm"
+          "label": "Moderate",
+          "pct": 7.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 49000,
-        "salaryUS_max": 102000,
-        "salaryEU_min": 23000,
-        "salaryEU_max": 48000,
+        "salaryUS_min": 63000,
+        "salaryUS_max": 89000,
+        "salaryEU_min": 30000,
+        "salaryEU_max": 42000,
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
@@ -3415,7 +3415,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 4.7
         },
         "education": {
           "degrees": [
@@ -3463,11 +3463,11 @@
         "typicalPostGraduateYears": 3,
         "demand": {
           "label": "Moderate",
-          "pct": 4,
-          "src": "https://www.bls.gov/ooh/legal/lawyers.htm"
+          "pct": 4.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 60000,
-        "salaryUS_max": 215000,
+        "salaryUS_min": 103000,
+        "salaryUS_max": 221000,
         "salaryEU_min": null,
         "salaryEU_max": null,
         "costUS_min": 138000,
@@ -3646,9 +3646,9 @@
     "subjects": {
       "Teaching (K-12)": {
         "growth": {
-          "direction": "negative",
-          "magnitude": "low",
-          "pct": 2
+          "direction": "neutral",
+          "magnitude": "flat",
+          "pct": -0.3
         },
         "education": {
           "degrees": [
@@ -3689,14 +3689,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "66,200 openings/year",
-          "pct": -2,
-          "src": "https://www.bls.gov/ooh/education-training-and-library/"
+          "label": "Flat",
+          "pct": -0.3,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 47000,
-        "salaryUS_max": 105000,
-        "salaryEU_min": 27000,
-        "salaryEU_max": 61000,
+        "salaryUS_min": 59000,
+        "salaryUS_max": 87000,
+        "salaryEU_min": 34000,
+        "salaryEU_max": 51000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
@@ -3706,7 +3706,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "low",
-          "pct": 2
+          "pct": 1.8
         },
         "education": {
           "degrees": [
@@ -3751,14 +3751,14 @@
         "postGraduateFunded": true,
         "typicalPostGraduateYears": 2,
         "demand": {
-          "label": "15,100 openings/year",
-          "pct": 2,
-          "src": "https://www.bls.gov/ooh/management/postsecondary-education-administrators.htm"
+          "label": "Low",
+          "pct": 1.8,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 64000,
-        "salaryUS_max": 212000,
-        "salaryEU_min": 37000,
-        "salaryEU_max": 123000,
+        "salaryUS_min": 81000,
+        "salaryUS_max": 144000,
+        "salaryEU_min": 47000,
+        "salaryEU_max": 84000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -3768,7 +3768,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "low",
-          "pct": 1
+          "pct": 1.6
         },
         "education": {
           "degrees": [
@@ -3813,14 +3813,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "21,900 openings/year",
-          "pct": 1,
-          "src": "https://www.bls.gov/ooh/education-training-and-library/instructional-coordinators.htm"
+          "label": "Low",
+          "pct": 1.6,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 46000,
-        "salaryUS_max": 115000,
-        "salaryEU_min": 27000,
-        "salaryEU_max": 67000,
+        "salaryUS_min": 61000,
+        "salaryUS_max": 99000,
+        "salaryEU_min": 36000,
+        "salaryEU_max": 58000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -3835,7 +3835,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 6.7
         },
         "education": {
           "degrees": [
@@ -3880,14 +3880,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "3,100 openings/year",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/life-physical-and-social-science/agricultural-and-food-scientists.htm"
+          "label": "Moderate",
+          "pct": 6.7,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 47000,
-        "salaryUS_max": 140000,
-        "salaryEU_min": 27000,
-        "salaryEU_max": 81000,
+        "salaryUS_min": 62000,
+        "salaryUS_max": 104000,
+        "salaryEU_min": 36000,
+        "salaryEU_max": 60000,
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
@@ -3897,7 +3897,7 @@
         "growth": {
           "direction": "positive",
           "magnitude": "moderate",
-          "pct": 6
+          "pct": 6.9
         },
         "education": {
           "degrees": [
@@ -3934,14 +3934,14 @@
         "postGraduateFunded": false,
         "typicalPostGraduateYears": 0,
         "demand": {
-          "label": "100 openings/year",
-          "pct": 6,
-          "src": "https://www.bls.gov/ooh/architecture-and-engineering/agricultural-engineers.htm"
+          "label": "Moderate",
+          "pct": 6.9,
+          "src": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm"
         },
-        "salaryUS_min": 63000,
-        "salaryUS_max": 140000,
-        "salaryEU_min": 37000,
-        "salaryEU_max": 81000,
+        "salaryUS_min": 82000,
+        "salaryUS_max": 125000,
+        "salaryEU_min": 48000,
+        "salaryEU_max": 72000,
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,

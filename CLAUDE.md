@@ -576,7 +576,9 @@ Each pathfinder (university, bootcamp) contains:
       - `costBreakdown.tui` = non-EU rate (what a US citizen pays); `costBreakdown.tui_eu` = EU/EEA rate, only where different. `getCountryCostTuition()` picks by `S.citizen`. 0 means free; don't use `|| null` on it
       - `costSource` = `{url, asOf}` for the tuition figures; update `asOf` when you refresh them
       - Keep `tuition`, `tuitionNote`, `faqs`, `free`/`need` text consistent with the numbers (last checked 2026-12)
-    - `universities.json` — 578 universities with dual tuition rates (international + EU)
+    - `universities.json` — 557 universities (474 US, 83 European) with dual tuition rates (international + EU)
+      - European schools have no `acceptance_rate` (most admit on grades, with no published rate); `admission_note` says how admission works. Display and sort via `formatAdmission(u)` / `admissionSortKey(u)` in helpers.js, never `u.acceptance_rate` directly
+      - European `tuition` / `tuition_eu` = 2025-26 national fee levels per country (see countries.json), plus per-school overrides where fees differ (TUM, Heidelberg, Carlos III, UAM, HEC, INSEAD, Swiss schools). European `student_pop` = existing estimates, spot-checked against Wikidata (P2196) in Dec 2026
       - US `student_pop` = IPEDS fall 2023 degree-seeking undergrad enrollment (Urban Institute Education Data API, no key: `educationdata.urban.org/api/v1/college-university/ipeds/fall-enrollment/2023/undergraduate/race/sex/?race=99&sex=99&ftpt=99&degree_seeking=1&class_level=99`)
       - US `tuition` = out-of-state tuition+fees; `tuition_instate` / `tuition_outofstate` hold both
       - One record per school: don't add a hand-typed short-name copy ("MIT", "Harvard") of a school already present
@@ -681,7 +683,6 @@ if(isEU && uni.tuition_eu !== undefined) {
 - **Directional estimates, not lookups.** The site shows a disclaimer that all figures are estimates to validate.
   - The original 31 careers' EU salaries (in the first commit, source unrecorded) run ~0.3–0.8× US, median 0.58
   - The 34 careers added 2026-06-01 had AI-generated EU figures at ~0.9× US; on 2026-12-11 they were rescaled to US × the original careers' median EU/US ratio for the same category: tech 0.52, business 0.58, science 0.65, creative 0.64, health 0.47; education and agriculture 0.58 (overall median)
-  - Their US ranges look like BLS 10th–90th percentile pay, so they are wider than the original 31 careers' ranges
   - For a new career, use the same rule unless you have real EU data (e.g. Eurostat earnings by occupation)
 
 #### Cost Fields (numeric, USD, tuition-only)
@@ -738,14 +739,22 @@ if(isEU && uni.tuition_eu !== undefined) {
 {
   "growth": {
     "direction": "positive",      // positive | negative | neutral
-    "magnitude": "very_high",     // flat | low | moderate | high | very_high
+    "magnitude": "very_high",     // declining | flat | low | moderate | high | very_high
     "pct": 15                     // numeric percentage (BLS/authoritative source)
   }
 }
 ```
-- Magnitude derives from pct using standard scale: Flat=0%, Low=1-3%, Moderate=4-7%, High=8-14%, Very high=15%+
+- Magnitude derives from pct: Declining ≤ -1%, Flat < 1%, Low 1–4%, Moderate 4–8%, High 8–15%, Very high 15%+ (same rule as `magnitude()` in `data/bls/refresh_bls.py`)
 - Display via `formatGrowth(growthObj)` → `"Very high (+15%)"`
-- No period information stored (e.g., no "2024-2034")
+- No period information stored per career; the period shown (`'2025-35'`) is set in `getDemandForCat()` in renderers.js — update it when you refresh projections
+
+#### BLS Refresh (`data/bls/refresh_bls.py`)
+- Updates `salaryUS_*`, `salaryEU_*`, `growth` and `demand` for every career in its `SOC` mapping (63 of 66; European Law, International Relations and Public Policy have no US occupation and are hand-kept)
+- US salary = mean BLS OEWS national 25th–75th percentile annual wage of the mapped SOC codes (public API, no key), rounded to $1k. Last run: May 2025 OEWS data
+- EU salary = new US value × that career's previous EU/US ratio, so the EU estimate tracks the US one
+- Growth/demand = BLS 2025–35 employment projections from `data/bls/projections-2025-35.tsv` (copied from the BLS projections table; the XLSX link refuses scripts, so read the table in a browser)
+- Pay is not refreshed where BLS has no annual wage (actors, musicians) or where it misleads (Medicine: OEWS top-codes physician pay) — see `KEEP_SALARY`
+- Run yearly: refresh the TSV, run `python university/data/bls/refresh_bls.py`, review the before/after, bump version
 
 #### Licensing Field (structured, scope-aware)
 ```json
@@ -1384,4 +1393,4 @@ function syncFilterPillsAcrossTabs() {
 
 ---
 
-**Last Updated:** 2026-12-11 (University data notes: IPEDS source, no duplicate records, encoding check)
+**Last Updated:** 2026-12-11 (BLS refresh script; European admission notes and fees)

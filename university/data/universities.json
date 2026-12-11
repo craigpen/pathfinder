@@ -5,9 +5,9 @@
     "city": "Aalborg",
     "type": "Public",
     "qs_rank": "371",
-    "acceptance_rate": "50",
+    "acceptance_rate": "",
     "student_pop": "20000",
-    "tuition": "6000",
+    "tuition": "12800",
     "language": "Danish/English",
     "strengths": [
       "Engineering",
@@ -40,7 +40,8 @@
       "Psychology"
     ],
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Grades-based quota system; some programs add tests or interviews"
   },
   {
     "name": "Aarhus University",
@@ -48,9 +49,9 @@
     "city": "Aarhus",
     "type": "Public",
     "qs_rank": "114",
-    "acceptance_rate": "45",
+    "acceptance_rate": "",
     "student_pop": "48000",
-    "tuition": "6000",
+    "tuition": "12800",
     "language": "Danish/English",
     "strengths": [
       "General",
@@ -87,7 +88,8 @@
     ],
     "region": "Central Jutland",
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Grades-based quota system; some programs add tests or interviews"
   },
   {
     "name": "Academy of Dramatic Arts",
@@ -95,9 +97,9 @@
     "city": "Rome",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "15",
+    "acceptance_rate": "",
     "student_pop": "400",
-    "tuition": "1000",
+    "tuition": "1800",
     "language": "Italian/English",
     "strengths": [
       "Performing Arts",
@@ -110,7 +112,8 @@
     ],
     "region": "Lazio",
     "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(income-based for EU)",
+    "admission_note": "Portfolio or audition"
   },
   {
     "name": "Alabama A & M University",
@@ -657,19 +660,22 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Autonomous University of Madrid",
+    "name": "Universidad Aut\u00f3noma de Madrid",
     "country": "es",
     "city": "Madrid",
     "type": "Public",
     "qs_rank": "206",
-    "acceptance_rate": "35",
+    "acceptance_rate": "",
     "student_pop": "32000",
-    "tuition": "1200",
+    "tuition": "7500",
     "language": "Spanish/English",
     "strengths": [
       "General",
       "Engineering",
-      "Law"
+      "Law",
+      "Medicine",
+      "Business",
+      "Psychology"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -698,7 +704,8 @@
       "Psychology"
     ],
     "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu_note": "(EU public rate)",
+    "admission_note": "Grades + university entrance exam (PAU) score"
   },
   {
     "name": "Ave Maria University",
@@ -812,12 +819,12 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Bath",
+    "name": "University of Bath",
     "country": "uk",
     "city": "Bath",
     "type": "Public",
     "qs_rank": "173",
-    "acceptance_rate": "30.0",
+    "acceptance_rate": "",
     "student_pop": "18000",
     "tuition": "31000",
     "language": "English",
@@ -835,8 +842,9 @@
       "Physics & Astronomy",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 31000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Baylor University",
@@ -998,9 +1006,9 @@
     "city": "Berlin",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "5",
+    "acceptance_rate": "",
     "student_pop": "4000",
-    "tuition": "1500",
+    "tuition": "700",
     "language": "German/English",
     "strengths": [
       "Performing Arts",
@@ -1012,33 +1020,37 @@
       "Performing Arts"
     ],
     "region": "Berlin",
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Portfolio or audition"
   },
   {
-    "name": "Berlin University of Technology",
+    "name": "Technical University of Berlin",
     "country": "de",
     "city": "Berlin",
     "type": "Public",
     "qs_rank": "105",
-    "acceptance_rate": "35.0",
+    "acceptance_rate": "",
     "student_pop": "31000",
-    "tuition": "1500",
+    "tuition": "700",
     "language": "German/English",
     "strengths": [
       "Engineering",
       "Physics",
-      "Computer Science"
+      "Computer Science",
+      "Architecture"
     ],
     "selectivity": "Selective",
     "programs": [
       "Computer Science & IT",
       "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Physics & Astronomy"
+      "Physics & Astronomy",
+      "Architecture"
     ],
     "region": "Berlin",
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "Berry College",
@@ -1638,48 +1650,23 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Bristol",
-    "country": "uk",
-    "city": "Bristol",
-    "type": "Public",
-    "qs_rank": "61",
-    "acceptance_rate": "17.0",
-    "student_pop": "35000",
-    "tuition": "33000",
-    "language": "English",
-    "strengths": [
-      "Engineering",
-      "Physics",
-      "Chemistry",
-      "Economics",
-      "Psychology"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Chemistry",
-      "Computer Science & IT",
-      "Economics & Econometrics",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Physics & Astronomy",
-      "Psychology"
-    ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
-  },
-  {
-    "name": "Bristol University",
+    "name": "University of Bristol",
     "country": "uk",
     "city": "Bristol",
     "type": "Public",
     "qs_rank": "55",
-    "acceptance_rate": "25",
+    "acceptance_rate": "",
     "student_pop": "25000",
     "tuition": "38000",
     "language": "English",
     "strengths": [
       "Engineering",
       "Medicine",
-      "General"
+      "General",
+      "Physics",
+      "Chemistry",
+      "Economics",
+      "Psychology"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -1707,8 +1694,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 38000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Brown University",
@@ -2009,51 +1997,22 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Cambridge",
+    "name": "University of Cambridge",
     "country": "uk",
     "city": "Cambridge",
     "type": "Public",
     "qs_rank": "5",
-    "acceptance_rate": "3.3",
-    "student_pop": "20000",
-    "tuition": "38000",
-    "language": "English",
-    "strengths": [
-      "Medicine",
-      "Law",
-      "Mathematics",
-      "Physics",
-      "Engineering"
-    ],
-    "selectivity": "Very selective",
-    "programs": [
-      "Computer Science & IT",
-      "Data Science & Artificial Intelligence",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Health & Clinical Sciences",
-      "Law",
-      "Mathematics",
-      "Medicine",
-      "Physics & Astronomy"
-    ],
-    "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
-  },
-  {
-    "name": "Cambridge University",
-    "country": "uk",
-    "city": "Cambridge",
-    "type": "Public",
-    "qs_rank": "5",
-    "acceptance_rate": "3.3",
+    "acceptance_rate": "",
     "student_pop": "20000",
     "tuition": "38000",
     "language": "English",
     "strengths": [
       "Computer Science",
       "Mathematics",
-      "Engineering"
+      "Engineering",
+      "Medicine",
+      "Law",
+      "Physics"
     ],
     "selectivity": "Very selective",
     "programs": [
@@ -2081,8 +2040,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 38000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Campbell University",
@@ -2183,9 +2143,9 @@
     "city": "Madrid",
     "type": "Public",
     "qs_rank": "318",
-    "acceptance_rate": "25",
+    "acceptance_rate": "",
     "student_pop": "18000",
-    "tuition": "1200",
+    "tuition": "7500",
     "language": "Spanish/English",
     "strengths": [
       "Economics",
@@ -2219,7 +2179,8 @@
       "Psychology"
     ],
     "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu_note": "(EU public rate)",
+    "admission_note": "Grades + university entrance exam (PAU) score"
   },
   {
     "name": "Carolina University",
@@ -3700,47 +3661,20 @@
     "control": "Public"
   },
   {
-    "name": "Delft University",
-    "country": "nl",
-    "city": "Delft",
-    "type": "Public",
-    "qs_rank": "42",
-    "acceptance_rate": "30.0",
-    "student_pop": "22000",
-    "tuition": "2000",
-    "language": "English",
-    "strengths": [
-      "Engineering",
-      "Physics",
-      "Architecture",
-      "Computer Science"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Architecture",
-      "Chemistry",
-      "Computer Science & IT",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Physics & Astronomy"
-    ],
-    "region": "South Holland",
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
-  },
-  {
     "name": "Delft University of Technology",
     "country": "nl",
     "city": "Delft",
     "type": "Public",
     "qs_rank": "50",
-    "acceptance_rate": "30",
+    "acceptance_rate": "",
     "student_pop": "25000",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "English",
     "strengths": [
       "Engineering",
       "Architecture",
-      "Computer Science"
+      "Computer Science",
+      "Physics"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -3768,8 +3702,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Diploma-based; some programs capped by selection"
   },
   {
     "name": "Dickinson State University",
@@ -3985,7 +3920,7 @@
     "city": "Dublin",
     "type": "Public",
     "qs_rank": "519",
-    "acceptance_rate": "70",
+    "acceptance_rate": "",
     "student_pop": "15000",
     "tuition": "21000",
     "language": "English",
@@ -4020,8 +3955,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 4100,
-    "tuition_eu_note": "(EU contribution)"
+    "tuition_eu": 2900,
+    "tuition_eu_note": "(EU student contribution)",
+    "admission_note": "CAO points (grades); non-EU apply directly"
   },
   {
     "name": "Duke University",
@@ -4067,47 +4003,23 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Durham",
-    "country": "uk",
-    "city": "Durham",
-    "type": "Public",
-    "qs_rank": "92",
-    "acceptance_rate": "20.0",
-    "student_pop": "21000",
-    "tuition": "32000",
-    "language": "English",
-    "strengths": [
-      "Law",
-      "Physics",
-      "Chemistry",
-      "Business",
-      "Geology"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Business & Management Studies",
-      "Chemistry",
-      "Computer Science & IT",
-      "Law",
-      "Physics & Astronomy"
-    ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
-  },
-  {
     "name": "Durham University",
     "country": "uk",
     "city": "Durham",
     "type": "Public",
     "qs_rank": "82",
-    "acceptance_rate": "18",
+    "acceptance_rate": "",
     "student_pop": "20000",
     "tuition": "38000",
     "language": "English",
     "strengths": [
       "Law",
       "Engineering",
-      "General"
+      "General",
+      "Physics",
+      "Chemistry",
+      "Business",
+      "Geology"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -4135,8 +4047,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 38000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "East Carolina University",
@@ -4381,47 +4294,22 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Edinburgh",
-    "country": "uk",
-    "city": "Edinburgh",
-    "type": "Public",
-    "qs_rank": "30",
-    "acceptance_rate": "8.5",
-    "student_pop": "38000",
-    "tuition": "36000",
-    "language": "English",
-    "strengths": [
-      "Medicine",
-      "Business",
-      "Law",
-      "Engineering",
-      "Informatics"
-    ],
-    "selectivity": "Very selective",
-    "programs": [
-      "Business & Management Studies",
-      "Computer Science & IT",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Law",
-      "Medicine"
-    ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
-  },
-  {
-    "name": "Edinburgh University",
+    "name": "University of Edinburgh",
     "country": "uk",
     "city": "Edinburgh",
     "type": "Public",
     "qs_rank": "23",
-    "acceptance_rate": "12",
+    "acceptance_rate": "",
     "student_pop": "36000",
     "tuition": "40000",
     "language": "English",
     "strengths": [
       "General",
       "Engineering",
-      "Law"
+      "Law",
+      "Medicine",
+      "Business",
+      "Informatics"
     ],
     "selectivity": "Very selective",
     "programs": [
@@ -4449,8 +4337,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 40000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Elizabeth City State University",
@@ -4592,9 +4481,9 @@
     "city": "Rotterdam",
     "type": "Public",
     "qs_rank": "89",
-    "acceptance_rate": "35",
+    "acceptance_rate": "",
     "student_pop": "30000",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "English",
     "strengths": [
       "Business",
@@ -4627,8 +4516,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Diploma-based; some programs capped by selection"
   },
   {
     "name": "Erskine College",
@@ -4950,9 +4840,9 @@
     "city": "Berlin",
     "type": "Public",
     "qs_rank": "109",
-    "acceptance_rate": "45",
+    "acceptance_rate": "",
     "student_pop": "32000",
-    "tuition": "1500",
+    "tuition": "700",
     "language": "German/English",
     "strengths": [
       "General",
@@ -4985,8 +4875,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "Freed-Hardeman University",
@@ -5152,12 +5043,12 @@
     "tuition_outofstate": 32876
   },
   {
-    "name": "Glasgow",
+    "name": "University of Glasgow",
     "country": "uk",
     "city": "Glasgow",
     "type": "Public",
     "qs_rank": "96",
-    "acceptance_rate": "20.0",
+    "acceptance_rate": "",
     "student_pop": "32000",
     "tuition": "30000",
     "language": "English",
@@ -5175,8 +5066,9 @@
       "Law",
       "Medicine"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 30000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Gonzaga University",
@@ -5214,14 +5106,14 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Gothenburg University",
+    "name": "University of Gothenburg",
     "country": "se",
     "city": "Gothenburg",
     "type": "Public",
     "qs_rank": "104",
-    "acceptance_rate": "50",
+    "acceptance_rate": "",
     "student_pop": "41000",
-    "tuition": "14000",
+    "tuition": "13500",
     "language": "Swedish/English",
     "strengths": [
       "Engineering",
@@ -5255,7 +5147,8 @@
       "Psychology"
     ],
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "Governors State University",
@@ -5359,7 +5252,7 @@
     "city": "Paris",
     "type": "Private",
     "qs_rank": "87",
-    "acceptance_rate": "15.0",
+    "acceptance_rate": "",
     "student_pop": "5000",
     "tuition": "32000",
     "language": "French/English",
@@ -5377,8 +5270,9 @@
       "Economics & Econometrics"
     ],
     "region": "\u00cele-de-France",
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 32000,
+    "tuition_eu_note": "(private: same for all)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "Hampton University",
@@ -5576,9 +5470,9 @@
     "city": "Heidelberg",
     "type": "Public",
     "qs_rank": "93",
-    "acceptance_rate": "30",
+    "acceptance_rate": "",
     "student_pop": "28500",
-    "tuition": "1500",
+    "tuition": "3500",
     "language": "German/English",
     "strengths": [
       "Law",
@@ -5612,8 +5506,9 @@
       "Psychology"
     ],
     "control": "Private not-for-profit",
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "Herman Brood Academy",
@@ -5621,9 +5516,9 @@
     "city": "Utrecht",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "25",
+    "acceptance_rate": "",
     "student_pop": "800",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "Dutch/English",
     "strengths": [
       "Performing Arts",
@@ -5635,8 +5530,9 @@
       "Performing Arts"
     ],
     "region": "Utrecht",
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Portfolio or audition"
   },
   {
     "name": "High Point University",
@@ -5771,7 +5667,7 @@
     "city": "Fontainebleau",
     "type": "Private",
     "qs_rank": "45",
-    "acceptance_rate": "20.0",
+    "acceptance_rate": "",
     "student_pop": "6000",
     "tuition": "95000",
     "language": "English",
@@ -5788,8 +5684,9 @@
       "Computer Science & IT",
       "Economics & Econometrics"
     ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 95000,
+    "tuition_eu_note": "(private: same for all)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "Idaho State University",
@@ -5869,7 +5766,7 @@
     "city": "London",
     "type": "Public",
     "qs_rank": "2",
-    "acceptance_rate": "14.0",
+    "acceptance_rate": "",
     "student_pop": "22000",
     "tuition": "46000",
     "language": "English",
@@ -5891,8 +5788,9 @@
       "Physics & Astronomy"
     ],
     "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 46000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Indiana Institute of Technology",
@@ -6226,34 +6124,6 @@
     "tuition_outofstate": 56550
   },
   {
-    "name": "KTH Royal Institute",
-    "country": "se",
-    "city": "Stockholm",
-    "type": "Public",
-    "qs_rank": "68",
-    "acceptance_rate": "28",
-    "student_pop": "10000",
-    "tuition": "14000",
-    "language": "Swedish/English",
-    "strengths": [
-      "Architecture",
-      "Engineering"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Architecture",
-      "Computer Science & IT",
-      "Data Science & Artificial Intelligence",
-      "Engineering \u2013 Electrical & Electronic",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Mathematics",
-      "Physics & Astronomy"
-    ],
-    "region": "Stockholm",
-    "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
-  },
-  {
     "name": "Kansas Wesleyan University",
     "country": "us",
     "state": "KS",
@@ -6286,14 +6156,14 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Karolinska Institute",
+    "name": "Karolinska Institutet",
     "country": "se",
     "city": "Stockholm",
     "type": "Public",
     "qs_rank": "8",
-    "acceptance_rate": "25",
+    "acceptance_rate": "",
     "student_pop": "8000",
-    "tuition": "14000",
+    "tuition": "13500",
     "language": "Swedish/English",
     "strengths": [
       "Medicine",
@@ -6327,7 +6197,8 @@
       "Psychology"
     ],
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "Keene State College",
@@ -6427,7 +6298,7 @@
     "city": "London",
     "type": "Public",
     "qs_rank": "37",
-    "acceptance_rate": "15",
+    "acceptance_rate": "",
     "student_pop": "33000",
     "tuition": "42000",
     "language": "English",
@@ -6464,8 +6335,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 42000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Kuyper College",
@@ -6489,36 +6361,6 @@
       "Psychology"
     ],
     "control": "Private not-for-profit"
-  },
-  {
-    "name": "LSE",
-    "country": "uk",
-    "city": "London",
-    "type": "Public",
-    "qs_rank": "37",
-    "acceptance_rate": "10.4",
-    "student_pop": "11000",
-    "tuition": "45000",
-    "language": "English",
-    "strengths": [
-      "Law",
-      "Economics",
-      "Politics",
-      "Finance",
-      "International Relations"
-    ],
-    "selectivity": "Very selective",
-    "programs": [
-      "Accounting & Finance",
-      "Communications & Media Studies",
-      "Computer Science & IT",
-      "Economics & Econometrics",
-      "Law",
-      "Politics & International Studies"
-    ],
-    "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
   },
   {
     "name": "LaGrange College",
@@ -6652,9 +6494,9 @@
     "city": "Leiden",
     "type": "Public",
     "qs_rank": "112",
-    "acceptance_rate": "28",
+    "acceptance_rate": "",
     "student_pop": "30000",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "English",
     "strengths": [
       "Medicine",
@@ -6687,8 +6529,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Diploma-based; some programs capped by selection"
   },
   {
     "name": "Lenoir-Rhyne University",
@@ -6934,19 +6777,22 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "London School of Economics",
+    "name": "London School of Economics (LSE)",
     "country": "uk",
     "city": "London",
     "type": "Public",
     "qs_rank": "37",
-    "acceptance_rate": "11",
+    "acceptance_rate": "",
     "student_pop": "12000",
     "tuition": "45000",
     "language": "English",
     "strengths": [
       "Economics",
       "Law",
-      "Business"
+      "Business",
+      "Politics",
+      "Finance",
+      "International Relations"
     ],
     "selectivity": "Very selective",
     "programs": [
@@ -6974,8 +6820,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 45000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Louisiana Christian University",
@@ -7121,9 +6968,9 @@
     "city": "Munich",
     "type": "Public",
     "qs_rank": "125",
-    "acceptance_rate": "45.0",
+    "acceptance_rate": "",
     "student_pop": "48500",
-    "tuition": "1500",
+    "tuition": "700",
     "language": "German/English",
     "strengths": [
       "Medicine",
@@ -7140,8 +6987,9 @@
       "Physics & Astronomy"
     ],
     "region": "Bavaria",
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "Lund University",
@@ -7149,9 +6997,9 @@
     "city": "Lund",
     "type": "Public",
     "qs_rank": "89",
-    "acceptance_rate": "30",
+    "acceptance_rate": "",
     "student_pop": "47000",
-    "tuition": "9000",
+    "tuition": "13500",
     "language": "Swedish/English",
     "strengths": [
       "Engineering",
@@ -7187,7 +7035,8 @@
     ],
     "region": "Sk\u00e5ne",
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "Massachusetts Institute of Technology",
@@ -7282,33 +7131,6 @@
       "Physics & Astronomy"
     ],
     "control": "Public"
-  },
-  {
-    "name": "Manchester",
-    "country": "uk",
-    "city": "Manchester",
-    "type": "Public",
-    "qs_rank": "27",
-    "acceptance_rate": "15.0",
-    "student_pop": "43000",
-    "tuition": "35000",
-    "language": "English",
-    "strengths": [
-      "Business",
-      "Engineering",
-      "Computer Science",
-      "Medicine"
-    ],
-    "selectivity": "Very selective",
-    "programs": [
-      "Business & Management Studies",
-      "Computer Science & IT",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Medicine"
-    ],
-    "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
   },
   {
     "name": "Manchester University",
@@ -8305,33 +8127,6 @@
       "Medicine"
     ],
     "control": "Private for-profit"
-  },
-  {
-    "name": "National University of Ireland",
-    "country": "ie",
-    "city": "Various",
-    "type": "Public",
-    "qs_rank": null,
-    "acceptance_rate": "60.0",
-    "student_pop": "150000",
-    "tuition": "19000",
-    "language": "English",
-    "strengths": [
-      "Engineering",
-      "Law",
-      "Medicine",
-      "Business",
-      "Science"
-    ],
-    "selectivity": "Less selective",
-    "programs": [
-      "Business & Management Studies",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Law",
-      "Medicine"
-    ],
-    "tuition_eu": 4100,
-    "tuition_eu_note": "(EU contribution)"
   },
   {
     "name": "Nebraska Wesleyan University",
@@ -9622,43 +9417,12 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Oxford",
-    "country": "uk",
-    "city": "Oxford",
-    "type": "Public",
-    "qs_rank": "4",
-    "acceptance_rate": "3.6",
-    "student_pop": "24500",
-    "tuition": "38000",
-    "language": "English",
-    "strengths": [
-      "Law",
-      "Medicine",
-      "Economics",
-      "Philosophy",
-      "Engineering"
-    ],
-    "selectivity": "Very selective",
-    "programs": [
-      "Computer Science & IT",
-      "Data Science & Artificial Intelligence",
-      "Economics & Econometrics",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Health & Clinical Sciences",
-      "Law",
-      "Medicine"
-    ],
-    "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
-  },
-  {
-    "name": "Oxford University",
+    "name": "University of Oxford",
     "country": "uk",
     "city": "Oxford",
     "type": "Public",
     "qs_rank": "3",
-    "acceptance_rate": "2.5",
+    "acceptance_rate": "",
     "student_pop": "24000",
     "tuition": "42000",
     "language": "English",
@@ -9666,7 +9430,9 @@
       "General",
       "Engineering",
       "Law",
-      "Medicine"
+      "Medicine",
+      "Economics",
+      "Philosophy"
     ],
     "selectivity": "Very selective",
     "programs": [
@@ -9694,8 +9460,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 42000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "PSL University",
@@ -9703,9 +9470,9 @@
     "city": "Paris",
     "type": "Public",
     "qs_rank": "87",
-    "acceptance_rate": "12.0",
+    "acceptance_rate": "",
     "student_pop": "18000",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Physics",
@@ -9724,8 +9491,9 @@
       "Physics & Astronomy"
     ],
     "region": "\u00cele-de-France",
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "Paul Quinn College",
@@ -9873,9 +9641,9 @@
     "city": "Milan",
     "type": "Public",
     "qs_rank": "198",
-    "acceptance_rate": "28",
+    "acceptance_rate": "",
     "student_pop": "44000",
-    "tuition": "900",
+    "tuition": "1800",
     "language": "Italian/English",
     "strengths": [
       "Engineering",
@@ -9909,7 +9677,8 @@
     ],
     "region": "Lombardy",
     "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(income-based for EU)",
+    "admission_note": "Diploma-based; entrance test for some programs"
   },
   {
     "name": "Politecnico di Torino",
@@ -9917,13 +9686,14 @@
     "city": "Turin",
     "type": "Public",
     "qs_rank": "299",
-    "acceptance_rate": "40",
+    "acceptance_rate": "",
     "student_pop": "30000",
-    "tuition": "900",
+    "tuition": "1800",
     "language": "Italian/English",
     "strengths": [
       "Engineering",
-      "Architecture"
+      "Architecture",
+      "Physics"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -9952,21 +9722,23 @@
       "Psychology"
     ],
     "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(income-based for EU)",
+    "admission_note": "Diploma-based; entrance test for some programs"
   },
   {
-    "name": "Polytechnic University of Catalonia",
+    "name": "Universitat Polit\u00e8cnica de Catalunya",
     "country": "es",
     "city": "Barcelona",
     "type": "Public",
     "qs_rank": "267",
-    "acceptance_rate": "45",
+    "acceptance_rate": "",
     "student_pop": "31000",
-    "tuition": "1200",
+    "tuition": "2500",
     "language": "Spanish/Catalan/English",
     "strengths": [
       "Engineering",
-      "Architecture"
+      "Architecture",
+      "Computer Science"
     ],
     "selectivity": "Less selective",
     "programs": [
@@ -9995,32 +9767,8 @@
       "Psychology"
     ],
     "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
-  },
-  {
-    "name": "Polytechnic University of Turin",
-    "country": "it",
-    "city": "Turin",
-    "type": "Public",
-    "qs_rank": "305",
-    "acceptance_rate": "40.0",
-    "student_pop": "33000",
-    "tuition": "900",
-    "language": "Italian/English",
-    "strengths": [
-      "Engineering",
-      "Architecture",
-      "Physics"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Architecture",
-      "Computer Science & IT",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Physics & Astronomy"
-    ],
-    "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(EU public rate)",
+    "admission_note": "Grades + university entrance exam (PAU) score"
   },
   {
     "name": "Polytechnique Paris",
@@ -10028,9 +9776,9 @@
     "city": "Paris",
     "type": "Public",
     "qs_rank": "174",
-    "acceptance_rate": "5",
+    "acceptance_rate": "",
     "student_pop": "4000",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Engineering",
@@ -10063,8 +9811,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "Prescott College",
@@ -10639,9 +10388,9 @@
     "city": "Roskilde",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "60",
+    "acceptance_rate": "",
     "student_pop": "11000",
-    "tuition": "6000",
+    "tuition": "12800",
     "language": "Danish/English",
     "strengths": [
       "General",
@@ -10674,7 +10423,8 @@
       "Psychology"
     ],
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Grades-based quota system; some programs add tests or interviews"
   },
   {
     "name": "Royal Academy of Dramatic Art",
@@ -10682,7 +10432,7 @@
     "city": "London",
     "type": "Private",
     "qs_rank": "N/A",
-    "acceptance_rate": "5",
+    "acceptance_rate": "",
     "student_pop": "600",
     "tuition": "25000",
     "language": "English",
@@ -10696,22 +10446,24 @@
       "Performing Arts"
     ],
     "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 25000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "Portfolio or audition"
   },
   {
-    "name": "Royal Institute of Technology (KTH)",
+    "name": "KTH Royal Institute of Technology",
     "country": "se",
     "city": "Stockholm",
     "type": "Public",
     "qs_rank": "68",
-    "acceptance_rate": "28",
+    "acceptance_rate": "",
     "student_pop": "10000",
-    "tuition": "14000",
+    "tuition": "13500",
     "language": "Swedish/English",
     "strengths": [
       "Engineering",
-      "Physics"
+      "Physics",
+      "Architecture"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -10740,7 +10492,8 @@
       "Psychology"
     ],
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "Russell Sage College",
@@ -11344,12 +11097,12 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Sheffield",
+    "name": "University of Sheffield",
     "country": "uk",
     "city": "Sheffield",
     "type": "Public",
     "qs_rank": "120",
-    "acceptance_rate": "26.0",
+    "acceptance_rate": "",
     "student_pop": "40000",
     "tuition": "29000",
     "language": "English",
@@ -11365,8 +11118,9 @@
       "Medicine",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 29000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "Shepherd University",
@@ -11438,9 +11192,9 @@
     "city": "Paris",
     "type": "Public",
     "qs_rank": "57",
-    "acceptance_rate": "18",
+    "acceptance_rate": "",
     "student_pop": "55000",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Computer Science",
@@ -11473,8 +11227,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "South Dakota State University",
@@ -12023,9 +11778,9 @@
     "city": "Stockholm",
     "type": "Public",
     "qs_rank": "81",
-    "acceptance_rate": "45",
+    "acceptance_rate": "",
     "student_pop": "35000",
-    "tuition": "8000",
+    "tuition": "13500",
     "language": "Swedish/English",
     "strengths": [
       "General",
@@ -12059,7 +11814,8 @@
       "Psychology"
     ],
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "Stockholm University of the Arts",
@@ -12067,9 +11823,9 @@
     "city": "Stockholm",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "20",
+    "acceptance_rate": "",
     "student_pop": "3000",
-    "tuition": "8000",
+    "tuition": "13500",
     "language": "Swedish/English",
     "strengths": [
       "Performing Arts",
@@ -12082,7 +11838,8 @@
     ],
     "region": "Stockholm",
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Portfolio or audition"
   },
   {
     "name": "Stony Brook University",
@@ -12168,52 +11925,6 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "TU Berlin",
-    "country": "de",
-    "city": "Berlin",
-    "type": "Public",
-    "qs_rank": "105",
-    "acceptance_rate": "35",
-    "student_pop": "31000",
-    "tuition": "1500",
-    "language": "German/English",
-    "strengths": [
-      "Architecture",
-      "Engineering"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Architecture"
-    ],
-    "region": "Berlin",
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
-  },
-  {
-    "name": "TU Munich",
-    "country": "de",
-    "city": "Munich",
-    "type": "Public",
-    "qs_rank": "48",
-    "acceptance_rate": "17",
-    "student_pop": "47500",
-    "tuition": "1500",
-    "language": "German/English",
-    "strengths": [
-      "Data Science",
-      "Computer Science",
-      "Engineering"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Data Science & Artificial Intelligence",
-      "Engineering \u2013 Electrical & Electronic"
-    ],
-    "region": "Bavaria",
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
-  },
-  {
     "name": "Tabor College",
     "country": "us",
     "state": "KS",
@@ -12244,41 +11955,14 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Technical University Munich",
-    "country": "de",
-    "city": "Munich",
-    "type": "Public",
-    "qs_rank": "48",
-    "acceptance_rate": "17.0",
-    "student_pop": "47500",
-    "tuition": "1500",
-    "language": "German/English",
-    "strengths": [
-      "Engineering",
-      "Physics",
-      "Chemistry",
-      "Computer Science"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Chemistry",
-      "Computer Science & IT",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Physics & Astronomy"
-    ],
-    "region": "Bavaria",
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
-  },
-  {
     "name": "Technical University of Denmark",
     "country": "dk",
     "city": "Copenhagen",
     "type": "Public",
     "qs_rank": "27",
-    "acceptance_rate": "32",
+    "acceptance_rate": "",
     "student_pop": "11400",
-    "tuition": "6000",
+    "tuition": "12800",
     "language": "Danish/English",
     "strengths": [
       "Engineering",
@@ -12312,7 +11996,8 @@
     ],
     "region": "Copenhagen",
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Grades-based quota system; some programs add tests or interviews"
   },
   {
     "name": "Technical University of Munich",
@@ -12320,14 +12005,16 @@
     "city": "Munich",
     "type": "Public",
     "qs_rank": "45",
-    "acceptance_rate": "20",
+    "acceptance_rate": "",
     "student_pop": "47000",
-    "tuition": "1500",
+    "tuition": "5800",
     "language": "German/English",
     "strengths": [
       "Engineering",
       "Physics",
-      "Chemistry"
+      "Chemistry",
+      "Data Science",
+      "Computer Science"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -12355,8 +12042,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "Tennessee Wesleyan University",
@@ -12744,7 +12432,7 @@
     "city": "Dublin",
     "type": "Public",
     "qs_rank": "67",
-    "acceptance_rate": "12",
+    "acceptance_rate": "",
     "student_pop": "18000",
     "tuition": "25000",
     "language": "English",
@@ -12780,8 +12468,9 @@
       "Psychology"
     ],
     "region": "Leinster",
-    "tuition_eu": 4100,
-    "tuition_eu_note": "(EU contribution)"
+    "tuition_eu": 2900,
+    "tuition_eu_note": "(EU student contribution)",
+    "admission_note": "CAO points (grades); non-EU apply directly"
   },
   {
     "name": "Trinity University",
@@ -12941,58 +12630,6 @@
       "Veterinary Medicine"
     ],
     "control": "Private not-for-profit"
-  },
-  {
-    "name": "UCL",
-    "country": "uk",
-    "city": "London",
-    "type": "Public",
-    "qs_rank": "8",
-    "acceptance_rate": "8.4",
-    "student_pop": "44000",
-    "tuition": "42000",
-    "language": "English",
-    "strengths": [
-      "Medicine",
-      "Architecture",
-      "Law",
-      "Engineering",
-      "Psychology"
-    ],
-    "selectivity": "Very selective",
-    "programs": [
-      "Architecture",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Law",
-      "Medicine",
-      "Psychology"
-    ],
-    "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
-  },
-  {
-    "name": "UCL Bartlett",
-    "country": "uk",
-    "city": "London",
-    "type": "Public",
-    "qs_rank": "8",
-    "acceptance_rate": "8.4",
-    "student_pop": "44000",
-    "tuition": "42000",
-    "language": "English",
-    "strengths": [
-      "Architecture",
-      "Engineering",
-      "Design"
-    ],
-    "selectivity": "Very selective",
-    "programs": [
-      "Architecture"
-    ],
-    "region": "England",
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
   },
   {
     "name": "University of North Carolina School of the Arts",
@@ -13181,79 +12818,14 @@
     "control": "Public"
   },
   {
-    "name": "Universidad Aut\u00f3noma de Madrid",
-    "country": "es",
-    "city": "Madrid",
-    "type": "Public",
-    "qs_rank": "206",
-    "acceptance_rate": "35",
-    "student_pop": "32000",
-    "tuition": "1200",
-    "language": "Spanish/English",
-    "strengths": [
-      "General",
-      "Engineering",
-      "Law"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Accounting & Finance",
-      "Art & Design",
-      "Biological Sciences",
-      "Communications & Media Studies",
-      "Data Science & Artificial Intelligence",
-      "Economics & Econometrics",
-      "Engineering \u2013 Electrical & Electronic",
-      "Environmental Sciences",
-      "Health & Clinical Sciences",
-      "Mathematics",
-      "Nursing",
-      "Performing Arts",
-      "Pharmacy & Pharmacology",
-      "Politics & International Studies"
-    ],
-    "region": "Madrid",
-    "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
-  },
-  {
-    "name": "Universidad de Madrid (Autonomous)",
-    "country": "es",
-    "city": "Madrid",
-    "type": "Public",
-    "qs_rank": "340",
-    "acceptance_rate": "35.0",
-    "student_pop": "32000",
-    "tuition": "1200",
-    "language": "Spanish/English",
-    "strengths": [
-      "Medicine",
-      "Law",
-      "Engineering",
-      "Business",
-      "Psychology"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Business & Management Studies",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Law",
-      "Medicine",
-      "Psychology"
-    ],
-    "region": "Madrid",
-    "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
-  },
-  {
     "name": "Universitat Aut\u00f2noma de Barcelona",
     "country": "es",
     "city": "Barcelona",
     "type": "Public",
     "qs_rank": "206",
-    "acceptance_rate": "30.0",
+    "acceptance_rate": "",
     "student_pop": "42000",
-    "tuition": "1200",
+    "tuition": "2500",
     "language": "Spanish/Catalan/English",
     "strengths": [
       "Engineering",
@@ -13270,32 +12842,8 @@
     ],
     "region": "Catalonia",
     "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
-  },
-  {
-    "name": "Universitat Polit\u00e8cnica de Catalunya",
-    "country": "es",
-    "city": "Barcelona",
-    "type": "Public",
-    "qs_rank": "267",
-    "acceptance_rate": "45.0",
-    "student_pop": "31000",
-    "tuition": "1200",
-    "language": "Catalan/Spanish/English",
-    "strengths": [
-      "Engineering",
-      "Architecture",
-      "Computer Science"
-    ],
-    "selectivity": "Less selective",
-    "programs": [
-      "Architecture",
-      "Computer Science & IT",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing"
-    ],
-    "region": "Catalonia",
-    "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu_note": "(EU public rate)",
+    "admission_note": "Grades + university entrance exam (PAU) score"
   },
   {
     "name": "University College Dublin",
@@ -13303,7 +12851,7 @@
     "city": "Dublin",
     "type": "Public",
     "qs_rank": "175",
-    "acceptance_rate": "55",
+    "acceptance_rate": "",
     "student_pop": "31000",
     "tuition": "21000",
     "language": "English",
@@ -13339,23 +12887,27 @@
       "Psychology"
     ],
     "region": "Leinster",
-    "tuition_eu": 4100,
-    "tuition_eu_note": "(EU contribution)"
+    "tuition_eu": 2900,
+    "tuition_eu_note": "(EU student contribution)",
+    "admission_note": "CAO points (grades); non-EU apply directly"
   },
   {
-    "name": "University College London",
+    "name": "University College London (UCL)",
     "country": "uk",
     "city": "London",
     "type": "Public",
     "qs_rank": "8",
-    "acceptance_rate": "8.4",
+    "acceptance_rate": "",
     "student_pop": "44000",
     "tuition": "42000",
     "language": "English",
     "strengths": [
       "Architecture",
       "Engineering",
-      "Design"
+      "Design",
+      "Medicine",
+      "Law",
+      "Psychology"
     ],
     "selectivity": "Very selective",
     "programs": [
@@ -13383,8 +12935,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 42000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "University of Advancing Technology",
@@ -13575,9 +13128,9 @@
     "city": "Amsterdam",
     "type": "Public",
     "qs_rank": "22",
-    "acceptance_rate": "35",
+    "acceptance_rate": "",
     "student_pop": "36000",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "English",
     "strengths": [
       "Law",
@@ -13611,8 +13164,9 @@
       "Psychology"
     ],
     "region": "North Holland",
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Diploma-based; some programs capped by selection"
   },
   {
     "name": "University of Arizona",
@@ -13779,9 +13333,9 @@
     "city": "Barcelona",
     "type": "Public",
     "qs_rank": "203",
-    "acceptance_rate": "28",
+    "acceptance_rate": "",
     "student_pop": "67000",
-    "tuition": "1200",
+    "tuition": "2500",
     "language": "Spanish/Catalan/English",
     "strengths": [
       "Medicine",
@@ -13816,17 +13370,18 @@
     ],
     "region": "Catalonia",
     "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu_note": "(EU public rate)",
+    "admission_note": "Grades + university entrance exam (PAU) score"
   },
   {
-    "name": "University of Berlin (Humboldt)",
+    "name": "Humboldt University of Berlin",
     "country": "de",
     "city": "Berlin",
     "type": "Public",
     "qs_rank": "75",
-    "acceptance_rate": "25",
+    "acceptance_rate": "",
     "student_pop": "35000",
-    "tuition": "1500",
+    "tuition": "700",
     "language": "German/English",
     "strengths": [
       "General",
@@ -13859,8 +13414,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "University of Bologna",
@@ -13868,9 +13424,9 @@
     "city": "Bologna",
     "type": "Public",
     "qs_rank": "156",
-    "acceptance_rate": "60",
-    "student_pop": "85000",
-    "tuition": "900",
+    "acceptance_rate": "",
+    "student_pop": "97000",
+    "tuition": "1800",
     "language": "Italian/English",
     "strengths": [
       "General",
@@ -13905,7 +13461,8 @@
     ],
     "region": "Emilia-Romagna",
     "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(income-based for EU)",
+    "admission_note": "Diploma-based; entrance test for some programs"
   },
   {
     "name": "University of Bonn",
@@ -13913,9 +13470,9 @@
     "city": "Bonn",
     "type": "Public",
     "qs_rank": "104",
-    "acceptance_rate": "25",
+    "acceptance_rate": "",
     "student_pop": "35000",
-    "tuition": "1500",
+    "tuition": "700",
     "language": "German/English",
     "strengths": [
       "Mathematics",
@@ -13948,8 +13505,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "University of Bordeaux",
@@ -13957,14 +13515,16 @@
     "city": "Bordeaux",
     "type": "Public",
     "qs_rank": "401",
-    "acceptance_rate": "50",
+    "acceptance_rate": "",
     "student_pop": "52000",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "General",
       "Engineering",
-      "Medicine"
+      "Medicine",
+      "Chemistry",
+      "Physics"
     ],
     "selectivity": "Less selective",
     "programs": [
@@ -13992,8 +13552,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "University of Bridgeport",
@@ -14563,9 +14124,9 @@
     "city": "Copenhagen",
     "type": "Public",
     "qs_rank": "59",
-    "acceptance_rate": "25",
+    "acceptance_rate": "",
     "student_pop": "43000",
-    "tuition": "6000",
+    "tuition": "12800",
     "language": "Danish/English",
     "strengths": [
       "Medicine",
@@ -14603,7 +14164,8 @@
     ],
     "region": "Copenhagen",
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Grades-based quota system; some programs add tests or interviews"
   },
   {
     "name": "University of Dallas",
@@ -14812,7 +14374,7 @@
     "city": "Galway",
     "type": "Public",
     "qs_rank": "342",
-    "acceptance_rate": "50",
+    "acceptance_rate": "",
     "student_pop": "17000",
     "tuition": "19000",
     "language": "English",
@@ -14849,8 +14411,9 @@
       "Psychology"
     ],
     "region": "Connacht",
-    "tuition_eu": 4100,
-    "tuition_eu_note": "(EU contribution)"
+    "tuition_eu": 2900,
+    "tuition_eu_note": "(EU student contribution)",
+    "admission_note": "CAO points (grades); non-EU apply directly"
   },
   {
     "name": "University of Georgia",
@@ -14905,9 +14468,9 @@
     "city": "Groningen",
     "type": "Public",
     "qs_rank": "189",
-    "acceptance_rate": "50",
+    "acceptance_rate": "",
     "student_pop": "30000",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "English",
     "strengths": [
       "Engineering",
@@ -14940,8 +14503,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Diploma-based; some programs capped by selection"
   },
   {
     "name": "University of G\u00f6ttingen",
@@ -14949,9 +14513,9 @@
     "city": "G\u00f6ttingen",
     "type": "Public",
     "qs_rank": "122",
-    "acceptance_rate": "40",
+    "acceptance_rate": "",
     "student_pop": "30000",
-    "tuition": "1500",
+    "tuition": "700",
     "language": "German/English",
     "strengths": [
       "Physics",
@@ -14984,8 +14548,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 350,
-    "tuition_eu_note": "(admin fee)"
+    "tuition_eu": 700,
+    "tuition_eu_note": "(semester fees only)",
+    "admission_note": "Grades-based (Abitur or equivalent); some programs capped"
   },
   {
     "name": "University of Hawaii at Manoa",
@@ -15216,7 +14781,7 @@
     "city": "Limerick",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "65",
+    "acceptance_rate": "",
     "student_pop": "13000",
     "tuition": "19000",
     "language": "English",
@@ -15251,8 +14816,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 4100,
-    "tuition_eu_note": "(EU contribution)"
+    "tuition_eu": 2900,
+    "tuition_eu_note": "(EU student contribution)",
+    "admission_note": "CAO points (grades); non-EU apply directly"
   },
   {
     "name": "University of Louisiana at Monroe",
@@ -15496,14 +15062,16 @@
     "city": "Manchester",
     "type": "Public",
     "qs_rank": "28",
-    "acceptance_rate": "20",
+    "acceptance_rate": "",
     "student_pop": "40000",
     "tuition": "38000",
     "language": "English",
     "strengths": [
       "Engineering",
       "Medicine",
-      "General"
+      "General",
+      "Business",
+      "Computer Science"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -15531,8 +15099,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 38000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "University of Mary",
@@ -15864,9 +15433,9 @@
     "city": "Milan",
     "type": "Public",
     "qs_rank": "210",
-    "acceptance_rate": "35",
+    "acceptance_rate": "",
     "student_pop": "50000",
-    "tuition": "900",
+    "tuition": "1800",
     "language": "Italian/English",
     "strengths": [
       "Medicine",
@@ -15900,7 +15469,8 @@
       "Psychology"
     ],
     "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(income-based for EU)",
+    "admission_note": "Diploma-based; entrance test for some programs"
   },
   {
     "name": "University of Minnesota-Twin Cities",
@@ -16918,9 +16488,9 @@
     "city": "Padua",
     "type": "Public",
     "qs_rank": "234",
-    "acceptance_rate": "50",
+    "acceptance_rate": "",
     "student_pop": "60000",
-    "tuition": "900",
+    "tuition": "1800",
     "language": "Italian/English",
     "strengths": [
       "Engineering",
@@ -16954,7 +16524,8 @@
       "Psychology"
     ],
     "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(income-based for EU)",
+    "admission_note": "Diploma-based; entrance test for some programs"
   },
   {
     "name": "University of Paris-Saclay",
@@ -16962,9 +16533,9 @@
     "city": "Paris",
     "type": "Public",
     "qs_rank": "88",
-    "acceptance_rate": "18",
+    "acceptance_rate": "",
     "student_pop": "27000",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Physics",
@@ -16997,8 +16568,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "University of Pennsylvania",
@@ -17249,9 +16821,9 @@
     "city": "Rome",
     "type": "Public",
     "qs_rank": "401",
-    "acceptance_rate": "50",
+    "acceptance_rate": "",
     "student_pop": "130000",
-    "tuition": "1000",
+    "tuition": "1800",
     "language": "Italian/English",
     "strengths": [
       "Law",
@@ -17286,7 +16858,8 @@
     ],
     "region": "Lazio",
     "tuition_eu": 2300,
-    "tuition_eu_note": "(income-based ~\u20ac2k)"
+    "tuition_eu_note": "(income-based for EU)",
+    "admission_note": "Diploma-based; entrance test for some programs"
   },
   {
     "name": "University of Saint Joseph",
@@ -17326,9 +16899,9 @@
     "city": "Seville",
     "type": "Public",
     "qs_rank": "701",
-    "acceptance_rate": "60",
+    "acceptance_rate": "",
     "student_pop": "68000",
-    "tuition": "1200",
+    "tuition": "2500",
     "language": "Spanish/English",
     "strengths": [
       "General",
@@ -17361,7 +16934,8 @@
       "Psychology"
     ],
     "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu_note": "(EU public rate)",
+    "admission_note": "Grades + university entrance exam (PAU) score"
   },
   {
     "name": "University of Sioux Falls",
@@ -17722,9 +17296,9 @@
     "city": "Toulouse",
     "type": "Public",
     "qs_rank": "501",
-    "acceptance_rate": "45",
+    "acceptance_rate": "",
     "student_pop": "126000",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Engineering",
@@ -17757,8 +17331,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "University of Tulsa",
@@ -17849,9 +17424,9 @@
     "city": "Utrecht",
     "type": "Public",
     "qs_rank": "116",
-    "acceptance_rate": "40",
+    "acceptance_rate": "",
     "student_pop": "46000",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "English",
     "strengths": [
       "Medicine",
@@ -17884,8 +17459,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Diploma-based; some programs capped by selection"
   },
   {
     "name": "University of Valencia",
@@ -17893,9 +17469,9 @@
     "city": "Valencia",
     "type": "Public",
     "qs_rank": "651",
-    "acceptance_rate": "65",
+    "acceptance_rate": "",
     "student_pop": "62000",
-    "tuition": "1200",
+    "tuition": "2500",
     "language": "Spanish/English",
     "strengths": [
       "General",
@@ -17929,7 +17505,8 @@
     ],
     "region": "Valencia",
     "tuition_eu": 2100,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu_note": "(EU public rate)",
+    "admission_note": "Grades + university entrance exam (PAU) score"
   },
   {
     "name": "University of Valley Forge",
@@ -18044,14 +17621,16 @@
     "city": "Coventry",
     "type": "Public",
     "qs_rank": "61",
-    "acceptance_rate": "28",
+    "acceptance_rate": "",
     "student_pop": "20000",
     "tuition": "38000",
     "language": "English",
     "strengths": [
       "Business",
       "Engineering",
-      "General"
+      "General",
+      "Economics",
+      "Mathematics"
     ],
     "selectivity": "Selective",
     "programs": [
@@ -18079,8 +17658,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 38000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "University of Washington-Seattle Campus",
@@ -18411,41 +17991,14 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "Universit\u00e9 de Bordeaux",
-    "country": "fr",
-    "city": "Bordeaux",
-    "type": "Public",
-    "qs_rank": "351",
-    "acceptance_rate": "65.0",
-    "student_pop": "34000",
-    "tuition": "2500",
-    "language": "French/English",
-    "strengths": [
-      "Engineering",
-      "Medicine",
-      "Chemistry",
-      "Physics"
-    ],
-    "selectivity": "Less selective",
-    "programs": [
-      "Chemistry",
-      "Computer Science & IT",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Medicine",
-      "Physics & Astronomy"
-    ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
-  },
-  {
     "name": "Universit\u00e9 de Lyon",
     "country": "fr",
     "city": "Lyon",
     "type": "Public",
     "qs_rank": "263",
-    "acceptance_rate": "35",
+    "acceptance_rate": "",
     "student_pop": "71000",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Engineering",
@@ -18478,8 +18031,9 @@
       "Politics & International Studies",
       "Psychology"
     ],
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Parcoursup (grades + application file); grandes \u00e9coles use competitive exams"
   },
   {
     "name": "Uppsala University",
@@ -18487,9 +18041,9 @@
     "city": "Uppsala",
     "type": "Public",
     "qs_rank": "117",
-    "acceptance_rate": "40",
+    "acceptance_rate": "",
     "student_pop": "48000",
-    "tuition": "14000",
+    "tuition": "13500",
     "language": "Swedish/English",
     "strengths": [
       "General",
@@ -18523,7 +18077,8 @@
       "Psychology"
     ],
     "tuition_eu": 0,
-    "tuition_eu_note": "(FREE for EU)"
+    "tuition_eu_note": "(FREE for EU)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "Valley City State University",
@@ -18754,9 +18309,9 @@
     "city": "Wageningen",
     "type": "Public",
     "qs_rank": "79",
-    "acceptance_rate": "28.0",
+    "acceptance_rate": "",
     "student_pop": "12000",
-    "tuition": "2000",
+    "tuition": "17400",
     "language": "English",
     "strengths": [
       "Agriculture",
@@ -18769,8 +18324,9 @@
       "Biological Sciences",
       "Environmental Sciences"
     ],
-    "tuition_eu": 2700,
-    "tuition_eu_note": "(est. EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(EU statutory fee)",
+    "admission_note": "Diploma-based; some programs capped by selection"
   },
   {
     "name": "Wake Forest University",
@@ -18922,33 +18478,6 @@
       "Psychology"
     ],
     "control": "Private not-for-profit"
-  },
-  {
-    "name": "Warwick",
-    "country": "uk",
-    "city": "Coventry",
-    "type": "Public",
-    "qs_rank": "71",
-    "acceptance_rate": "25.0",
-    "student_pop": "39000",
-    "tuition": "32000",
-    "language": "English",
-    "strengths": [
-      "Business",
-      "Engineering",
-      "Economics",
-      "Mathematics"
-    ],
-    "selectivity": "Selective",
-    "programs": [
-      "Business & Management Studies",
-      "Computer Science & IT",
-      "Economics & Econometrics",
-      "Engineering \u2013 Mechanical, Aeronautical & Manufacturing",
-      "Mathematics"
-    ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
   },
   {
     "name": "Washington Adventist University",
@@ -19821,12 +19350,12 @@
     "control": "Private not-for-profit"
   },
   {
-    "name": "York",
+    "name": "University of York",
     "country": "uk",
     "city": "York",
     "type": "Public",
     "qs_rank": "105",
-    "acceptance_rate": "18.5",
+    "acceptance_rate": "",
     "student_pop": "22000",
     "tuition": "28000",
     "language": "English",
@@ -19845,8 +19374,9 @@
       "Physics & Astronomy",
       "Psychology"
     ],
-    "tuition_eu": 24000,
-    "tuition_eu_note": "(post-Brexit: same as intl)"
+    "tuition_eu": 28000,
+    "tuition_eu_note": "(EU pays international fee since Brexit)",
+    "admission_note": "UCAS application: predicted grades + personal statement; Oxford/Cambridge also interview"
   },
   {
     "name": "York University",
@@ -19881,9 +19411,9 @@
     "city": "Paris",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "20",
+    "acceptance_rate": "",
     "student_pop": "800",
-    "tuition": "2500",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Architecture",
@@ -19894,8 +19424,9 @@
       "Architecture"
     ],
     "region": "\u00cele-de-France",
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Portfolio or audition"
   },
   {
     "name": "\u00c9cole de Chaillot",
@@ -19903,9 +19434,9 @@
     "city": "Paris",
     "type": "Public",
     "qs_rank": "N/A",
-    "acceptance_rate": "8",
+    "acceptance_rate": "",
     "student_pop": "200",
-    "tuition": "2000",
+    "tuition": "3400",
     "language": "French/English",
     "strengths": [
       "Performing Arts",
@@ -19917,8 +19448,9 @@
       "Performing Arts"
     ],
     "region": "\u00cele-de-France",
-    "tuition_eu": 460,
-    "tuition_eu_note": "(public universities)"
+    "tuition_eu": 200,
+    "tuition_eu_note": "(EU public-university fee)",
+    "admission_note": "Portfolio or audition"
   },
   {
     "name": "University of Oslo",
@@ -19926,9 +19458,9 @@
     "city": "Oslo",
     "type": "Public",
     "qs_rank": "50",
-    "acceptance_rate": "5",
+    "acceptance_rate": "",
     "student_pop": "28000",
-    "tuition": "0",
+    "tuition": "13000",
     "language": "Norwegian/English",
     "strengths": [
       "Engineering",
@@ -19947,8 +19479,9 @@
       "Psychology"
     ],
     "region": "Oslo",
-    "tuition_eu": 1300,
-    "tuition_eu_note": "(est. Nordic rate)"
+    "tuition_eu": 150,
+    "tuition_eu_note": "(FREE for EU; semester fee)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "Norwegian University of Science and Technology (NTNU)",
@@ -19956,9 +19489,9 @@
     "city": "Trondheim",
     "type": "Public",
     "qs_rank": "80",
-    "acceptance_rate": "8",
-    "student_pop": "23000",
-    "tuition": "0",
+    "acceptance_rate": "",
+    "student_pop": "44000",
+    "tuition": "13000",
     "language": "Norwegian/English",
     "strengths": [
       "Engineering",
@@ -19974,8 +19507,9 @@
       "Physics & Astronomy"
     ],
     "region": "Trondheim",
-    "tuition_eu": 1300,
-    "tuition_eu_note": "(est. Nordic rate)"
+    "tuition_eu": 150,
+    "tuition_eu_note": "(FREE for EU; semester fee)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "University of Bergen",
@@ -19983,9 +19517,9 @@
     "city": "Bergen",
     "type": "Public",
     "qs_rank": "200",
-    "acceptance_rate": "12",
+    "acceptance_rate": "",
     "student_pop": "18000",
-    "tuition": "0",
+    "tuition": "13000",
     "language": "Norwegian/English",
     "strengths": [
       "Science",
@@ -20001,8 +19535,9 @@
       "Physics & Astronomy"
     ],
     "region": "Bergen",
-    "tuition_eu": 1300,
-    "tuition_eu_note": "(est. Nordic rate)"
+    "tuition_eu": 150,
+    "tuition_eu_note": "(FREE for EU; semester fee)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "University of Stavanger",
@@ -20010,9 +19545,9 @@
     "city": "Stavanger",
     "type": "Public",
     "qs_rank": "450",
-    "acceptance_rate": "20",
-    "student_pop": "9000",
-    "tuition": "0",
+    "acceptance_rate": "",
+    "student_pop": "12000",
+    "tuition": "13000",
     "language": "Norwegian/English",
     "strengths": [
       "Engineering"
@@ -20024,8 +19559,9 @@
       "Engineering \u2013 Mechanical, Aeronautical & Manufacturing"
     ],
     "region": "Rogaland",
-    "tuition_eu": 1300,
-    "tuition_eu_note": "(est. Nordic rate)"
+    "tuition_eu": 150,
+    "tuition_eu_note": "(FREE for EU; semester fee)",
+    "admission_note": "Ranked by grades"
   },
   {
     "name": "ETH Zurich (Swiss Federal Institute of Technology)",
@@ -20033,9 +19569,9 @@
     "city": "Zurich",
     "type": "Public",
     "qs_rank": "10",
-    "acceptance_rate": "3",
+    "acceptance_rate": "",
     "student_pop": "24000",
-    "tuition": "1600",
+    "tuition": "5500",
     "language": "German/English",
     "strengths": [
       "Engineering",
@@ -20052,8 +19588,9 @@
       "Physics & Astronomy"
     ],
     "region": "Zurich",
-    "tuition_eu": 1800,
-    "tuition_eu_note": "(est. EU/non-EU rate)"
+    "tuition_eu": 5500,
+    "tuition_eu_note": "(same for all non-Swiss)",
+    "admission_note": "Open with a recognized diploma; ETH/EPFL entrance exam for some foreign diplomas"
   },
   {
     "name": "University of Zurich",
@@ -20061,9 +19598,9 @@
     "city": "Zurich",
     "type": "Public",
     "qs_rank": "75",
-    "acceptance_rate": "5",
+    "acceptance_rate": "",
     "student_pop": "28000",
-    "tuition": "1200",
+    "tuition": "3100",
     "language": "German/English",
     "strengths": [
       "Medicine",
@@ -20080,8 +19617,9 @@
       "Psychology"
     ],
     "region": "Zurich",
-    "tuition_eu": 1800,
-    "tuition_eu_note": "(est. EU/non-EU rate)"
+    "tuition_eu": 3100,
+    "tuition_eu_note": "(same for all non-Swiss)",
+    "admission_note": "Open with a recognized diploma; ETH/EPFL entrance exam for some foreign diplomas"
   },
   {
     "name": "University of Geneva",
@@ -20089,9 +19627,9 @@
     "city": "Geneva",
     "type": "Public",
     "qs_rank": "100",
-    "acceptance_rate": "8",
+    "acceptance_rate": "",
     "student_pop": "17000",
-    "tuition": "1000",
+    "tuition": "1100",
     "language": "French/English",
     "strengths": [
       "Science",
@@ -20107,8 +19645,9 @@
       "Politics & International Studies"
     ],
     "region": "Geneva",
-    "tuition_eu": 1800,
-    "tuition_eu_note": "(est. EU/non-EU rate)"
+    "tuition_eu": 1100,
+    "tuition_eu_note": "(same for all non-Swiss)",
+    "admission_note": "Open with a recognized diploma; ETH/EPFL entrance exam for some foreign diplomas"
   },
   {
     "name": "University of Bern",
@@ -20116,9 +19655,9 @@
     "city": "Bern",
     "type": "Public",
     "qs_rank": "150",
-    "acceptance_rate": "10",
+    "acceptance_rate": "",
     "student_pop": "20000",
-    "tuition": "1000",
+    "tuition": "1200",
     "language": "German/English",
     "strengths": [
       "Medicine",
@@ -20135,7 +19674,8 @@
       "Psychology"
     ],
     "region": "Bern",
-    "tuition_eu": 1800,
-    "tuition_eu_note": "(est. EU/non-EU rate)"
+    "tuition_eu": 1200,
+    "tuition_eu_note": "(same for all non-Swiss)",
+    "admission_note": "Open with a recognized diploma; ETH/EPFL entrance exam for some foreign diplomas"
   }
 ]

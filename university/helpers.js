@@ -122,6 +122,18 @@ function getCountryCostBreakdown(code) {
   return country?.costBreakdown || null;
 }
 
+// Admit rate as "12.3%" where one exists (US); otherwise the school's admission_note
+// (European schools mostly admit on grades/exams, so a single rate misleads).
+function formatAdmission(u) {
+  const rate = parseFloat(u.acceptance_rate);
+  return isNaN(rate) ? (u.admission_note || '—') : rate.toFixed(1) + '%';
+}
+
+function admissionSortKey(u) {
+  const rate = parseFloat(u.acceptance_rate);
+  return isNaN(rate) ? 1000 : rate;   // no rate: sort after all real rates
+}
+
 // tui = non-EU rate; tui_eu = EU/EEA rate where it differs. 0 (free) is a real value.
 function getCountryCostTuition(code) {
   const breakdown = getCountryCostBreakdown(code);
@@ -580,7 +592,7 @@ window.S = {
   loanRepaymentYears: null
 };
 const S = window.S;
-const VERSION='v1.21.1';window.VERSION=VERSION;
+const VERSION='v1.22.0';window.VERSION=VERSION;
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.innerText = VERSION;
