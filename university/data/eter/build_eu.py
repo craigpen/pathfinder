@@ -3,6 +3,8 @@
 Run from the folder holding eter_all.json (see fetch_eter.py). Keeps every existing European record
 (replacing programs and student count with EHESO-based ones where the school matches) and adds each public
 institution with at least 1,000 bachelor's/long-degree students, plus listed medical and vet schools.
+Private institutions (EHESO legal status 1) are skipped because their fees aren't in the data, except the PRIVATE
+allowlist below (fees read from each school's own website; no size threshold; type 'Private').
 
 Programs are inferred from students per broad field of study (ISCED-F), which is coarse:
   - general programs need a minimum number of bachelor's students in the field (RULES)
@@ -59,6 +61,45 @@ ALIAS = {
     'Polytechnique Paris': 'École polytechnique',
     'Norwegian University of Science and Technology (NTNU)': 'Norwegian University of Science and Technology',
 }
+
+# Private schools (EHESO legal status 1) we include. Fees are read from the school's own website, in EUR, first-year
+# bachelor's; one typical degree stands in for the school, so every note says fees vary. Converted at FX USD per EUR
+# (the rate countries.json uses for its EUR figures), rounded to the nearest $100.
+# tuition = fee for non-EU students; tuition_eu = fee for EU students (same where the school doesn't distinguish).
+# 'extra' = programs the school's own fee table lists that EHESO's field sizes can't show (Dentistry).
+FX = 1.15
+PRIVATE = {
+    # https://www.unibocconi.it/en/current-students/fees/bsc-and-law-programs (2026-27: EUR 17,000, one fee for BSc and Law; checked 2026-12-11)
+    'Università Bocconi': {'eur': 17000, 'eur_eu': 17000, 'note': '(private: same for all)'},
+    # https://international.unicatt.it/ucscinternational-TUITION%20GUIDE%20ACADEMIC%20YEAR%202026-2027%20_%20FIRST%20YEAR.pdf
+    # 2026-27 three-year degree: EUR 8,800 for non-EU students; EUR 6,580 for EU-income households; Medicine has its own higher fees (checked 2026-12-11)
+    'Università Cattolica del Sacro Cuore': {'eur': 8800, 'eur_eu': 6580, 'note': '(private: fixed EU rate; Medicine costs more)'},
+    # https://www.hunimed.eu/course/medicine/fees-scholarships/ (2026/27 Medicine: non-EU EUR 23,206; EU EUR 10,206 to 23,206 by family income; checked 2026-12-11)
+    'Humanitas University': {'eur': 23206, 'eur_eu': 10206, 'note': '(Medicine; lowest of 4 family-income levels)'},
+    # https://www.unisr.it/en/servizi/tasse-contributi/corsi-di-laurea-triennale-e-magistrale (2026/27 International MD Program: EUR 20,690, EU and non-EU; checked 2026-12-11)
+    'Vita-Salute San Raffaele University': {'eur': 20690, 'eur_eu': 20690, 'note': '(Medicine program; same for all)'},
+    # https://www.ie.edu/university/admission/payment-methods/ (2027-28 table: EUR 27,300 for most single-degree bachelors, no EU/non-EU split; checked 2026-12-11)
+    'IE University': {'eur': 27300, 'eur_eu': 27300, 'note': '(private: same for all)'},
+    # https://www.esade.edu/bachelor/en/degrees/tuition-fees ("coming academic year", read 2026-12-11 as 2027-28: EUR 21,300 for BBA and Law; no EU/non-EU split). ESADE is part of Ramon Llull University; its other schools charge differently
+    'Ramon Llull University': {'eur': 21300, 'eur_eu': 21300, 'note': '(ESADE BBA/Law; other schools differ)'},
+    # https://en.unav.edu/admission-and-financial-aid/degree/how-much-does-it-cost-to-study-at-university/precios-de-primer-curso
+    # 2026-27 Law EUR 15,900 (range EUR 11,750 to 20,400 across degrees); page gives no EU/non-EU split (checked 2026-12-11)
+    'University of Navarra': {'eur': 15900, 'eur_eu': 15900, 'note': '(Law; other degrees $13.5k-23.5k)'},
+    # https://www.uspceu.com/en/admission/undergraduate-admission/fees (table "Fees course 27-28": Law in Spanish EUR 11,400, Medicine EUR 20,400; no EU/non-EU split; checked 2026-12-11)
+    'San Pablo-CEU University': {'eur': 11400, 'eur_eu': 11400, 'note': '(Law; Medicine costs more)'},
+    # https://www.uchceu.es/docs/nuevo-alumno/becas/tabla-precios-becas-CEU.pdf (first-year price list "curso 27-28", Valencia: Derecho EUR 8,920, Veterinaria 14,780, Medicina 22,860, Odontologia 17,780; no EU/non-EU split; checked 2026-12-11)
+    'Cardenal Herrera-CEU University': {'eur': 8920, 'eur_eu': 8920, 'note': '(Law; Vet and Medicine cost more)', 'extra': ['Dentistry']},
+    # https://www.uax.com/download/71554/file/HONORARIOS_ACADEMICOS_GRADO%202026_27.pdf (2026/27 Derecho EUR 11,700; Veterinaria 20,000, Odontologia 20,900, Medicina 24,250; no EU/non-EU split; checked 2026-12-11)
+    'Alfonso X El Sabio University': {'eur': 11700, 'eur_eu': 11700, 'note': '(Law; Vet, Dentistry, Medicine cost more)', 'extra': ['Dentistry']},
+    # https://www.ucv.es/Portals/0/documentos/grados/2025/UCV%20TABLA%20WEB%20HONORARIOS%20GRADOS%202026-27.pdf and the Veterinaria degree page (2026-27 Veterinaria EUR 11,900; no EU/non-EU split; checked 2026-12-11)
+    'Catholic University of Valencia': {'eur': 11900, 'eur_eu': 11900, 'note': '(Veterinary Medicine; many degrees cost less)', 'extra': ['Dentistry']},
+    # https://universidadeuropea.com/resources/media/documents/TARIFARIOS_GRADO_2026_2027.pdf (2026/27 Grado en ADE, in Spanish: EUR 10,800 (English-taught EUR 14,040); Odontologia 20,820; no EU/non-EU split; checked 2026-12-11)
+    'European University of Madrid': {'eur': 10800, 'eur_eu': 10800, 'note': '(Business, in Spanish; Vet and Medicine cost more)', 'extra': ['Dentistry']},
+}
+PRIVATE_ADMISSION = 'Apply directly to the school; fees vary by degree'
+
+def usd(eur):
+    return int(eur * FX / 100 + 0.5) * 100
 
 # Named lists where long-degree health/vet students aren't reported separately (EHESO English names, "The " dropped)
 MED = {
@@ -172,6 +213,7 @@ for r in u:
     if r['country'] != 'us':
         existing.setdefault((r['country'], key(ALIAS.get(r['name']) or r['name'])), r)
 matched, added, skipped = set(), [], collections.Counter()
+seen_private = set()
 for E, blk in d.items():
     cc = CC[E]
     for x in blk['rows']:
@@ -193,7 +235,16 @@ for E, blk in d.items():
             continue
         listed = name in MED.get(cc, []) or name in VET.get(cc, [])
         if x.get('BAS.LEGALSTAT', {}).get('v') == 1:
-            skipped['private (fees unknown)'] += 1; continue
+            pv = PRIVATE.get(name)
+            if not pv:
+                skipped['private (fees unknown)'] += 1; continue
+            seen_private.add(name)
+            progs = progs | set(pv.get('extra', []))
+            added.append({'name': name, 'country': cc, 'city': x.get('GEO.CITY', {}).get('v') or '', 'type': 'Private', 'qs_rank': '',
+                          'research_rank': '', 'acceptance_rate': '', 'student_pop': str(int(pop or size)), 'tuition': str(usd(pv['eur'])),
+                          'language': LANG[cc], 'strengths': [], 'selectivity': '', 'programs': sorted(progs),
+                          'tuition_eu': usd(pv['eur_eu']), 'tuition_eu_note': pv['note'], 'admission_note': PRIVATE_ADMISSION})
+            continue
         if size < 1000 and not listed:
             skipped['under 1,000 students'] += 1; continue
         if not progs:
@@ -201,7 +252,7 @@ for E, blk in d.items():
         city = x.get('GEO.CITY', {}).get('v') or ''
         tu, te, ten, adm = fee[cc]
         lang = LANG.get(cc) or ('French/English' if city in CH_FR else 'Italian/English' if city in CH_IT else 'German/English')
-        added.append({'name': name, 'country': cc, 'city': city, 'type': 'Public', 'qs_rank': '', 'acceptance_rate': '',
+        added.append({'name': name, 'country': cc, 'city': city, 'type': 'Public', 'qs_rank': '', 'research_rank': '', 'acceptance_rate': '',
                       'student_pop': str(int(pop or size)), 'tuition': tu, 'language': lang, 'strengths': [], 'selectivity': '',
                       'programs': sorted(progs), 'tuition_eu': te, 'tuition_eu_note': ten,
                       'admission_note': 'Portfolio or audition' if ARTS.search(name) and progs <= {'Art & Design', 'Music', 'Performing Arts', 'Education'} else adm})
@@ -212,6 +263,10 @@ for a in added:
     if names[(a['country'], a['name'])] > 1:
         a['name'] += f" ({a['city']})"
 unmatched = [r['name'] for r in u if r['country'] != 'us' and id(r) not in matched]
+print('PRIVATE not found in EHESO:', sorted(set(PRIVATE) - seen_private - {r['name'] for r in u}))
+for a in added:
+    if a['type'] == 'Private':
+        print('  private:', a['name'], a['country'], a['city'], '$' + a['tuition'], '$%d' % a['tuition_eu'], a['student_pop'], a['programs'])
 print('existing European matched', len(matched), '| unmatched (kept as is):', unmatched)
 print('added', len(added), collections.Counter(a['country'] for a in added), '| skipped', dict(skipped))
 print('Medicine:', collections.Counter(r['country'] for r in u + added if r['country'] != 'us' and 'Medicine' in r['programs']))

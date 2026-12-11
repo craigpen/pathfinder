@@ -169,6 +169,9 @@ ALIAS = {
     'Brandenburg University of Technology (BTU) Cottbus \u2013 Senftenberg': 'Brandenburg University of Technology Cottbus-Senftenberg',
     'Helmut Schmidt University of the Federal Armed Forces Hamburg': 'Helmut-Schmidt-Universit\u00e4t/Universit\u00e4t der Bundeswehr Hamburg',
     # Netherlands, Italy, Spain, Ireland, Norway, Switzerland
+    'Universit\u00e0 Bocconi': 'Bocconi University',
+    'San Pablo-CEU University': 'CEU San Pablo University',
+    'Catholic University of Valencia': 'Universidad Cat\u00f3lica de Valencia San Vicente M\u00e1rtir',
     'Radboud University Nijmegen': 'Radboud University',
     'Wageningen University': 'Wageningen University & Research',
     'VU University Amsterdam': 'Vrije Universiteit Amsterdam',
