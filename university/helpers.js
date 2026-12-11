@@ -129,6 +129,14 @@ function formatAdmission(u) {
   return isNaN(rate) ? (u.admission_note || '—') : rate.toFixed(1) + '%';
 }
 
+// Community-college transfer route: 2 years at a public community college (in-district rate
+// for the student's state, else national), then 2 years at the chosen 4-year rate. Tuition only.
+function getCommunityCollegeRoute(fourYearTuition) {
+  const avg = window.TUITION_AVERAGES || {};
+  const cc = (avg.community && avg.community[S.stateOfResidency]) || avg.community_national;
+  if (!cc || !fourYearTuition || fourYearTuition <= cc) return null;
+  return { ccTuition: cc, savings: Math.round((fourYearTuition - cc) * 2 / 100) * 100 };
+}
 function formatTuition(v) {
   const n = parseInt(v);
   if (isNaN(n)) return '—';
@@ -597,7 +605,7 @@ window.S = {
   loanRepaymentYears: null
 };
 const S = window.S;
-const VERSION='v1.22.3';window.VERSION=VERSION;
+const VERSION='v1.23.0';window.VERSION=VERSION;
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.innerText = VERSION;

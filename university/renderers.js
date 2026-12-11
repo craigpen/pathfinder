@@ -1157,11 +1157,21 @@ function keyLinks(k){
 
 // Map internal selectivity values to display names
 // ===== CAROUSEL BUILDER FOR UNIVERSITIES BY COUNTRY =====
+// Long lists (e.g. all US private schools) are cut to the most selective UNI_DISPLAY_LIMIT
+const UNI_DISPLAY_LIMIT = 100;
+function uniLimitNote(total) {
+  return total > UNI_DISPLAY_LIMIT
+    ? `<p style="color:var(--tx2);font-size:12px;margin:8px 0 0">Showing the ${UNI_DISPLAY_LIMIT} most selective of ${total.toLocaleString()}. Choose selectivity levels, careers, or in-state schools above to narrow the list.</p>`
+    : '';
+}
+
 function buildUniversitiesCarouselByCountry(data) {
-  const { country, countryCode, universities, careerUniMap } = data;
+  const { country, countryCode, careerUniMap } = data;
+  const total = data.universities.length;
+  const universities = data.universities.slice(0, UNI_DISPLAY_LIMIT);
   
   let carouselHTML = `<div class="uni-country-carousel-section">
-    <div class="uni-country-title"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${universities.length})</div>
+    <div class="uni-country-title"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${total})</div>${uniLimitNote(total)}
     <div class="uni-country-carousel-wrap">
       <div class="uni-country-carousel">`;
   
@@ -1390,10 +1400,12 @@ function renderUniversities(){
     
     // Sort universities by selectivity (acceptance rate)
     filteredUnis.sort((a,b) => admissionSortKey(a) - admissionSortKey(b));
+    const totalUnis = filteredUnis.length;
+    filteredUnis = filteredUnis.slice(0, UNI_DISPLAY_LIMIT);
     
     // Build country section
     html += `<div style="margin:20px 0;padding:12px;background:rgba(100,150,200,.08);border:1px solid rgba(100,150,200,.2);border-radius:6px">
-      <h3 style="margin:0 0 12px 0;font-size:18px"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${filteredUnis.length})</h3>`;
+      <h3 style="margin:0 0 12px 0;font-size:18px"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${totalUnis})</h3>${uniLimitNote(totalUnis)}`;
     
     if(filteredUnis.length === 0){
       html += '<p style="color:var(--tx2);margin:0">No universities match your preferences</p>';
@@ -1844,6 +1856,19 @@ function renderCostTable(){
   });
   t+='</tr>';
   
+  // Community-college transfer route (US only)
+  const ccCell=k=>{
+    if(k!=='us') return '—';
+    const route=getCommunityCollegeRoute(costDataMap[k].tuition);
+    if(!route) return '—';
+    return `Save ~${fmt(route.savings)} in tuition <span style="color:var(--tx2);font-size:12px">by spending your first 2 years at a community college (~${fmt(route.ccTuition)}/yr${S.stateOfResidency?' in '+S.stateOfResidency:''}), then transferring</span>`;
+  };
+  if(sel.includes('us')){
+    t+='<tr><td class="al">Community college start</td>';
+    sel.forEach(k=>{t+=`<td>${ccCell(k)}</td>`;});
+    t+='</tr>';
+  }
+
   // Monthly payment
   t+='<tr style="border-top:2px solid var(--bdr);padding-top:8px"><td class="al" style="font-weight:600">Monthly loan payment</td>';
   sel.forEach(k=>{
@@ -1879,6 +1904,7 @@ function renderCostTable(){
     ['Personal / Living',k=>`${fmt(costDataMap[k].personal)}/yr`],
     ['Travel',k=>`${fmt(costDataMap[k].travel)}/yr`],
     ['Total cost after support',k=>`${fmt(costDataMap[k].totalCost)} ${totalSupport>0?'<span style="color:var(--ok);font-size:12px">(−'+fmt(totalSupport)+')</span>':''}`],
+    ...(sel.includes('us')?[['Community college start',ccCell]]:[]),
     ['Monthly loan payment',k=>`${fmt(costDataMap[k].monthlyPayment)}/mo for ${yrs} years`],
     ['Total repaid',k=>`${fmt(costDataMap[k].totalRepaid)}`],
     ['Interest beyond borrowed',k=>`${fmt(costDataMap[k].interest)}`]
@@ -3191,6 +3217,11 @@ function renderInsights(){
 
         // Scholarship adequacy check
         const baseTui = (k === 'us') ? getUSBaseTuition() : getCountryCostTuition(k);
+
+        if(k === 'us') {
+          const route = getCommunityCollegeRoute(baseTui);
+          if(route) pros.push('Starting at a community college for 2 years, then transferring to finish your bachelor\'s, could save ~$' + route.savings.toLocaleString() + ' in tuition. Check that your credits will transfer before you enroll');
+        }
         if(baseTui > 0 && S.scholarshipAmount && S.scholarshipAmount < baseTui * 0.3) {
           cons.push('Your scholarship estimate ($' + S.scholarshipAmount.toLocaleString() + ') covers less than 30% of tuition ($' + baseTui.toLocaleString() + '/yr) — consider researching additional scholarships to reduce loans');
         } else if(baseTui > 0 && !S.scholarshipAmount) {

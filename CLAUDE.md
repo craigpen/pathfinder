@@ -576,7 +576,11 @@ Each pathfinder (university, bootcamp) contains:
       - `costBreakdown.tui` = non-EU rate (what a US citizen pays); `costBreakdown.tui_eu` = EU/EEA rate, only where different. `getCountryCostTuition()` picks by `S.citizen`. 0 means free; don't use `|| null` on it
       - `costSource` = `{url, asOf}` for the tuition figures; update `asOf` when you refresh them
       - Keep `tuition`, `tuitionNote`, `faqs`, `free`/`need` text consistent with the numbers (last checked 2026-12)
-    - `universities.json` — 557 universities (474 US, 83 European) with dual tuition rates (international + EU)
+    - `universities.json` — 1,397 universities (1,314 US, 83 European) with dual tuition rates (international + EU)
+      - US list (Dec 2026) = the original 474 schools plus every public/nonprofit 4-year school in IPEDS with ≥1,000 degree-seeking undergrads and ≥50 bachelor's degrees a year, excluding associate-dominant colleges (Carnegie 2021 basic 1–14) and seminaries. Same-named schools get ` (ST)` appended
+      - US `programs` come from IPEDS 2023 completions (`completions-cip-6/2023/?sex=99&race=99&majornum=1&award_level=7` for bachelor's, `award_level=23` for professional doctorates): a program is listed if the school awarded ≥1 bachelor's in its CIP codes. Medicine, Dentistry, Veterinary Medicine and Law need the professional degree itself (MD/DO, DDS/DMD, DVM, JD), so they mean "has a medical/dental/vet/law school". Scripts: `university/data/ipeds/` (fetch_*.py, averages.py, build_us.py; run order in each docstring). The CIP → program table is `BACH`/`PROF` in build_us.py; keep program names matching `career-to-qs-subject.json`
+      - New US schools have `qs_rank` '' and `strengths` []. Schools without an IPEDS admit rate (open admission) have `acceptance_rate` '' and an `admission_note`
+      - The universities tab shows at most `UNI_DISPLAY_LIMIT` (100) schools per country, most selective first, with a note giving the full count
       - European schools have no `acceptance_rate` (most admit on grades, with no published rate); `admission_note` says how admission works. Display and sort via `formatAdmission(u)` / `admissionSortKey(u)` in helpers.js, never `u.acceptance_rate` directly
       - European `tuition` / `tuition_eu` = 2025-26 national fee levels per country (see countries.json), plus per-school overrides where fees differ (TUM, Heidelberg, Carlos III, UAM, HEC, INSEAD, Swiss schools). European `student_pop` = existing estimates, spot-checked against Wikidata (P2196) in Dec 2026
       - US `student_pop` = IPEDS fall 2023 degree-seeking undergrad enrollment (Urban Institute Education Data API, no key: `educationdata.urban.org/api/v1/college-university/ipeds/fall-enrollment/2023/undergraduate/race/sex/?race=99&sex=99&ftpt=99&degree_seeking=1&class_level=99`)
@@ -588,7 +592,8 @@ Each pathfinder (university, bootcamp) contains:
     - `insights.json` — Career/country/cost/language/citizenship insights
     - `career-to-qs-subject.json` — Maps career names to QS rankings subjects
     - `selectivity-display.json` — University selectivity tier display names
-    - `tuition-averages.json` — US state tuition averages by institution type
+    - `tuition-averages.json` — US tuition averages from IPEDS 2023-24 published tuition+fees, weighted by enrollment: `instate` (public 4-year, by state), `outofstate` and `private` (national), `community` (public community college in-district, by state) and `community_national`
+      - `getCommunityCollegeRoute(fourYearTuition)` (helpers.js) = tuition saved by 2 years at community college then 2 at the 4-year rate; shown as the "Community college start" cost row and a US cost insight
     - `header-images.json` — Image URLs for header carousel
     - `selector-options.json` — Discovery selector pill options
   - **Bootcamp pathfinder:**
@@ -1397,4 +1402,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-11 (US tuition and admit rates from IPEDS; footer disclaimer)
+**Last Updated:** 2026-12-11 (US school list and programs rebuilt from IPEDS; community-college transfer route)
