@@ -577,7 +577,7 @@ window.S = {
   loanRepaymentYears: null
 };
 const S = window.S;
-const VERSION='v1.20.0';window.VERSION=VERSION;
+const VERSION='v1.20.1';window.VERSION=VERSION;
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.innerText = VERSION;

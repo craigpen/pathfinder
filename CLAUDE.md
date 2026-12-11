@@ -573,7 +573,11 @@ Each pathfinder (university, bootcamp) contains:
   - **University pathfinder:**
     - `careers.json` — Career categories and 66 subcareers with normalized schema
     - `countries.json` — Country data (13 countries)
-    - `universities.json` — 587 universities with dual tuition rates (international + EU)
+    - `universities.json` — 578 universities with dual tuition rates (international + EU)
+      - US `student_pop` = IPEDS fall 2023 degree-seeking undergrad enrollment (Urban Institute Education Data API, no key: `educationdata.urban.org/api/v1/college-university/ipeds/fall-enrollment/2023/undergraduate/race/sex/?race=99&sex=99&ftpt=99&degree_seeking=1&class_level=99`)
+      - US `tuition` = out-of-state tuition+fees; `tuition_instate` / `tuition_outofstate` hold both
+      - One record per school: don't add a hand-typed short-name copy ("MIT", "Harvard") of a school already present
+      - Program names must match `career-to-qs-subject.json` exactly, en dash included (`Engineering – Electrical & Electronic`). Check new data for mojibake (`â€“`, `Ã©`); fix with `s.encode('cp1252').decode('utf-8')`
     - `insights.json` — Career/country/cost/language/citizenship insights
     - `career-to-qs-subject.json` — Maps career names to QS rankings subjects
     - `selectivity-display.json` — University selectivity tier display names
@@ -1368,4 +1372,4 @@ function syncFilterPillsAcrossTabs() {
 
 ---
 
-**Last Updated:** 2026-06-10 (Section 12-16 added; Responsive dual-render, unified renderers, insights, filters, framework helpers)
+**Last Updated:** 2026-12-11 (University data notes: IPEDS source, no duplicate records, encoding check)
