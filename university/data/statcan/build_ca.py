@@ -105,5 +105,6 @@ for a in added:
 print('renamed for clashes:', [a['name'] for a in added if a['name'].endswith('(Canada)')])
 if APPLY:
     u = [r for r in u if r['country'] != 'ca'] + added
-    json.dump(u, open(P, 'w', encoding='utf-8'), indent=2, ensure_ascii=True)
+    # one record per line, compact: keeps the file small and diffs readable
+    open(P, 'w', encoding='utf-8', newline='\n').write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=True, separators=(',', ':')) for r in u) + '\n]\n')
     print('written', P)

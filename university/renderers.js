@@ -1245,7 +1245,7 @@ function buildUniversitiesCarouselByCountry(data) {
         <div class="uni-card-row"><span class="uni-label">Students</span> <span class="uni-value">${u.student_pop ? parseInt(u.student_pop).toLocaleString() : '—'}</span></div>
         <div class="uni-card-row"><span class="uni-label">Tuition</span> <span class="uni-value"><strong>${tuitionDisplay}</strong><span style="font-size:11px">${tuitionNote}</span></span></div>
         <div class="uni-card-row"><span class="uni-label">Programs</span> <span class="uni-value">${programsStr}</span></div>
-        <div class="uni-card-row"><span class="uni-label">Selectivity</span> <span class="uni-value">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : '—'}</span></div>
+        <div class="uni-card-row"><span class="uni-label">Selectivity</span> <span class="uni-value">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : (u.country === 'us' ? '—' : 'Grades-based')}</span></div>
       </div>
     </div>`;
   });
@@ -1386,7 +1386,7 @@ function renderUniversities(){
     
     // Apply selectivity filter (multi-select)
     if(S.uniSelectivity && S.uniSelectivity.length > 0){
-      filteredUnis = filteredUnis.filter(u => S.uniSelectivity.includes(u.selectivity));
+      filteredUnis = filteredUnis.filter(u => u.country !== 'us' || S.uniSelectivity.includes(u.selectivity));  // US only: other countries have no comparable admit-rate tiers
     }
     
     // Apply state filter and university type filter based on preference (US only)
@@ -1517,7 +1517,7 @@ function renderUniversities(){
           <td style="padding:8px;text-align:right;color:var(--tx2);font-size:13px;background:#fff">${tuitionDisplay}<span style="font-size:13px;color:var(--tx2)">${tuitionNote}</span></td>
           <td style="padding:8px;text-align:right;color:var(--tx2);background:#fff">${studentPop}</td>
           <td style="padding:8px;font-size:13px;color:var(--tx1);background:#fff">${programsStr}</td>
-          <td style="padding:8px;text-align:center;background:#fff">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:13px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : '—'}</td>
+          <td style="padding:8px;text-align:center;background:#fff">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:13px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : (u.country === 'us' ? '—' : 'Grades-based')}</td>
         </tr>`;
       });
       
@@ -1560,7 +1560,7 @@ function renderUniversities(){
     
     // Apply selectivity filter (multi-select)
     if(S.uniSelectivity && S.uniSelectivity.length > 0){
-      filteredUnis = filteredUnis.filter(u => S.uniSelectivity.includes(u.selectivity));
+      filteredUnis = filteredUnis.filter(u => u.country !== 'us' || S.uniSelectivity.includes(u.selectivity));  // US only: other countries have no comparable admit-rate tiers
     }
 
     if(countryCode === 'us' && S.inStateTuitionPref){

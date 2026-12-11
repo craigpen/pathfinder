@@ -167,5 +167,6 @@ if APPLY:
         if names[r['name']] > 1:
             r['name'] = f"{r['name']} ({r['state']})"
     u += sorted(added, key=lambda r: r['name'].lower())
-    json.dump(u, open(P, 'w', encoding='utf-8'), indent=2, ensure_ascii=True)
+    # one record per line, compact: keeps the file small and diffs readable
+    open(P, 'w', encoding='utf-8', newline='\n').write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=True, separators=(',', ':')) for r in u) + '\n]\n')
     print('wrote', len(u))

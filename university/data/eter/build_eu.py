@@ -218,5 +218,6 @@ print('Medicine:', collections.Counter(r['country'] for r in u + added if r['cou
 print('Vet:', collections.Counter(r['country'] for r in u + added if r['country'] != 'us' and 'Veterinary Medicine' in r['programs']))
 if APPLY:
     u += added
-    json.dump(u, open(P, 'w', encoding='utf-8'), indent=2, ensure_ascii=True)
+    # one record per line, compact: keeps the file small and diffs readable
+    open(P, 'w', encoding='utf-8', newline='\n').write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=True, separators=(',', ':')) for r in u) + '\n]\n')
     print('written', P)

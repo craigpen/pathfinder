@@ -594,6 +594,8 @@ Each pathfinder (university, bootcamp) contains:
       - US `tuition` = out-of-state tuition+fees; `tuition_instate` / `tuition_outofstate` hold both. Source: IPEDS 2023-24 published tuition+fees (`academic-year-tuition/2023/?level_of_study=1`, field `tuition_fees_published`; `tuition_fees_ft` can be far lower than the sticker price, so don't use it)
       - US `acceptance_rate` = IPEDS fall 2024 admitted ÷ applied (`admissions-enrollment/2024/?sex=99`), string with one decimal
       - `selectivity` follows the rate: below 15.5% Very selective, below 40.5% Selective, else Less selective. Recompute it whenever rates change
+      - The selectivity filter (pills on the Universities tab) only applies to US schools; other countries' schools always show. Non-US schools without a `selectivity` show "Grades-based" instead of a badge
+      - `universities.json` is written one record per line, compact (`'[\n' + ',\n'.join(json.dumps(r, ensure_ascii=True, separators=(',', ':')) ...) + '\n]\n'`), by all three build scripts, so a file diff is per school. Don't pretty-print it
       - One record per school: don't add a hand-typed short-name copy ("MIT", "Harvard") of a school already present
       - Program names must match `career-to-qs-subject.json` exactly, en dash included (`Engineering – Electrical & Electronic`). Check new data for mojibake (`â€“`, `Ã©`); fix with `s.encode('cp1252').decode('utf-8')`
     - `insights.json` — Career/country/cost/language/citizenship insights
@@ -1410,4 +1412,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-11 (Canadian universities added from Statistics Canada)
+**Last Updated:** 2026-12-11 (selectivity filter US only; universities.json compact format)
