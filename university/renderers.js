@@ -1171,19 +1171,20 @@ function buildUniversitiesCarouselByCountry(data) {
       : u.city;
 
     // Determine tuition to display
-    let tuitionDisplay = `$${parseInt(u.tuition).toLocaleString()}`;
+    let tuitionDisplay = formatTuition(u.tuition);
     let tuitionNote = '';
 
     if(countryCode === 'us') {
       // For US universities, show tuition based on preference
+      if(parseInt(u.tuition) === 0) tuitionNote = ' (for military service)';
       if(S.inStateTuitionPref === 'in-state-public' && u.tuition_instate) {
-        tuitionDisplay = `$${parseInt(u.tuition_instate).toLocaleString()}`;
+        tuitionDisplay = formatTuition(u.tuition_instate);
       } else if(S.inStateTuitionPref === 'out-of-state-public' && u.tuition_outofstate) {
-        tuitionDisplay = `$${parseInt(u.tuition_outofstate).toLocaleString()}`;
+        tuitionDisplay = formatTuition(u.tuition_outofstate);
       } else if(S.inStateTuitionPref === 'private') {
-        tuitionDisplay = `$${parseInt(u.tuition).toLocaleString()}`;
+        tuitionDisplay = formatTuition(u.tuition);
       } else {
-        tuitionDisplay = `$${parseInt(u.tuition).toLocaleString()}`;
+        tuitionDisplay = formatTuition(u.tuition);
       }
     } else if(u.country !== 'us' && S.citizen && S.citizen.length > 0) {
       // Prioritize EU citizenship if present
@@ -1437,20 +1438,21 @@ function renderUniversities(){
           : u.city;
 
         // Determine tuition to display
-        let tuitionDisplay = `$${parseInt(u.tuition).toLocaleString()}`;
+        let tuitionDisplay = formatTuition(u.tuition);
         let tuitionNote = '';
 
         if(countryCode === 'us') {
           // For US universities, show tuition based on preference
+          if(parseInt(u.tuition) === 0) tuitionNote = ' (for military service)';
           if(S.inStateTuitionPref === 'in-state-public' && u.tuition_instate) {
-            tuitionDisplay = `$${parseInt(u.tuition_instate).toLocaleString()}`;
+            tuitionDisplay = formatTuition(u.tuition_instate);
           } else if(S.inStateTuitionPref === 'out-of-state-public' && u.tuition_outofstate) {
-            tuitionDisplay = `$${parseInt(u.tuition_outofstate).toLocaleString()}`;
+            tuitionDisplay = formatTuition(u.tuition_outofstate);
           } else if(S.inStateTuitionPref === 'private') {
             // For private universities, use the main tuition field
-            tuitionDisplay = `$${parseInt(u.tuition).toLocaleString()}`;
+            tuitionDisplay = formatTuition(u.tuition);
           } else {
-            tuitionDisplay = `$${parseInt(u.tuition).toLocaleString()}`;
+            tuitionDisplay = formatTuition(u.tuition);
           }
         } else if(u.country !== 'us' && S.citizen && S.citizen.length > 0) {
           // Prioritize EU citizenship if present

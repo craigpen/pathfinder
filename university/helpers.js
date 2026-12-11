@@ -129,6 +129,11 @@ function formatAdmission(u) {
   return isNaN(rate) ? (u.admission_note || '—') : rate.toFixed(1) + '%';
 }
 
+function formatTuition(v) {
+  const n = parseInt(v);
+  if (isNaN(n)) return '—';
+  return n === 0 ? 'FREE' : '$' + n.toLocaleString();
+}
 function admissionSortKey(u) {
   const rate = parseFloat(u.acceptance_rate);
   return isNaN(rate) ? 1000 : rate;   // no rate: sort after all real rates
@@ -375,7 +380,7 @@ let COUNTRIES_LOADED = false;
 
 async function loadCountriesData() {
   try {
-    const response = await fetch('./data/countries.json');
+    const response = await fetch('./data/countries.json?v=' + (window.VERSION || ''));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
@@ -413,7 +418,7 @@ let CAREERS_LOADED = false;
 
 async function loadCareersData() {
   try {
-    const response = await fetch('./data/careers.json');
+    const response = await fetch('./data/careers.json?v=' + (window.VERSION || ''));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
@@ -491,7 +496,7 @@ let SELECTOR_OPTIONS_LOADED = false;
 
 async function loadStateNamesData() {
   try {
-    const response = await fetch('../state-names.json');
+    const response = await fetch('../state-names.json?v=' + (window.VERSION || ''));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
@@ -509,7 +514,7 @@ async function loadStateNamesData() {
 
 async function loadSelectorOptionsData() {
   try {
-    const response = await fetch('./data/selector-options.json');
+    const response = await fetch('./data/selector-options.json?v=' + (window.VERSION || ''));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
@@ -531,21 +536,21 @@ let PATHFINDER_DATA_LOADED = false;
 async function loadPathfinderData() {
   try {
     // Load career-to-qs-subject mapping
-    const careersRes = await fetch('./data/career-to-qs-subject.json');
+    const careersRes = await fetch('./data/career-to-qs-subject.json?v=' + (window.VERSION || ''));
     if (!careersRes.ok) throw new Error(`HTTP ${careersRes.status} loading career-to-qs-subject.json`);
     const careersData = await careersRes.json();
     Object.assign(CAREER_TO_QS_SUBJECT, careersData);
     window.CAREER_TO_QS_SUBJECT = CAREER_TO_QS_SUBJECT;
 
     // Load selectivity display mapping
-    const selectivityRes = await fetch('./data/selectivity-display.json');
+    const selectivityRes = await fetch('./data/selectivity-display.json?v=' + (window.VERSION || ''));
     if (!selectivityRes.ok) throw new Error(`HTTP ${selectivityRes.status} loading selectivity-display.json`);
     const selectivityData = await selectivityRes.json();
     Object.assign(SELECTIVITY_DISPLAY, selectivityData);
     window.SELECTIVITY_DISPLAY = SELECTIVITY_DISPLAY;
 
     // Load tuition averages
-    const tuitionRes = await fetch('./data/tuition-averages.json');
+    const tuitionRes = await fetch('./data/tuition-averages.json?v=' + (window.VERSION || ''));
     if (!tuitionRes.ok) throw new Error(`HTTP ${tuitionRes.status} loading tuition-averages.json`);
     const tuitionData = await tuitionRes.json();
     Object.assign(TUITION_AVERAGES, tuitionData);
@@ -592,7 +597,7 @@ window.S = {
   loanRepaymentYears: null
 };
 const S = window.S;
-const VERSION='v1.22.2';window.VERSION=VERSION;
+const VERSION='v1.22.3';window.VERSION=VERSION;
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.innerText = VERSION;
@@ -1001,7 +1006,7 @@ let UNIVERSITIES_LOADED = false;
 
 async function loadUniversitiesData() {
   try {
-    const response = await fetch('./data/universities.json');
+    const response = await fetch('./data/universities.json?v=' + (window.VERSION || ''));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     UNIVERSITIES = data;
@@ -1022,7 +1027,7 @@ let INSIGHTS_LOADED = false;
 
 async function loadInsightsData() {
   try {
-    const response = await fetch('./data/insights.json');
+    const response = await fetch('./data/insights.json?v=' + (window.VERSION || ''));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     INSIGHTS = data;

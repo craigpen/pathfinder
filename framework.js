@@ -126,7 +126,7 @@ document.head.appendChild(styleElement);
 async function loadDataFile(config) {
   const { name, path, onSuccess } = config;
   try {
-    const response = await fetch(path);
+    const response = await fetch(path + (window.VERSION ? '?v=' + window.VERSION : ''));
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
 
@@ -270,7 +270,7 @@ async function buildHeader(config) {
 
   try {
     // Load header images from JSON
-    const imagesRes = await fetch(`data/${config.imagesFile}`);
+    const imagesRes = await fetch(`data/${config.imagesFile}` + (window.VERSION ? '?v=' + window.VERSION : ''));
     if (!imagesRes.ok) throw new Error(`HTTP ${imagesRes.status}`);
     const imagesData = await imagesRes.json();
     const imageUrls = imagesData.images || [];
