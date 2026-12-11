@@ -698,6 +698,7 @@ if(isEU && uni.tuition_eu !== undefined) {
 ```
 - All values stored as numeric USD (even EU salaries use USD for consistency)
 - Display via `formatMoneyRange(min, max)` → `"$85k–$140k"`
+- The Career ROI insight (cross-tab insights, renderers.js) uses the midpoint of this range for the first selected career: US figures for the US, EU figures for every other country (no Canada figures exist). Don't add a separate earnings table
 - For missing US data (e.g., European Law), use EU data as fallback
 - **Directional estimates, not lookups.** The site shows a disclaimer that all figures are estimates to validate.
   - The original 31 careers' EU salaries (in the first commit, source unrecorded) run ~0.3–0.8× US, median 0.58
@@ -1416,4 +1417,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-11 (saved career names that no longer exist are dropped on load)
+**Last Updated:** 2026-12-11 (Career ROI insight uses careers.json salaries)

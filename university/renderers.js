@@ -3314,17 +3314,14 @@ function renderInsights(){
 
   // 2. COST-CAREER ROI ANALYSIS
   if(S.subCareers.length > 0 && S.costCC.length > 0) {
-    const careerEarningsMap = {
-      'Computer Science': 130000, 'Engineering': 110000, 'Medicine': 180000,
-      'Business': 100000, 'Data Science': 140000, 'Finance': 125000,
-      'Law': 150000, 'Psychology': 70000, 'Environmental Science': 65000
-    };
-
     S.costCC.forEach(country => {
       const costResults = computeCountryCostResults(country, schol, savings, work, family, rate, years);
       if(costResults && S.subCareers.length > 0) {
         const careerShort = S.subCareers[0].split(' - ')[0];
-        const avgEarnings = careerEarningsMap[careerShort] || 100000;
+        // Midpoint of the Careers tab salary range: US figures for the US, European figures elsewhere (careers.json has no Canada figures)
+        const salRange = country === 'us' ? getCareerSalaryUS(S.subCareers[0]) : getCareerSalaryEU(S.subCareers[0]);
+        if(!salRange || !(salRange.min > 0) || !(salRange.max > 0)) return;
+        const avgEarnings = Math.round((salRange.min + salRange.max) / 2);
         const totalCost = costResults.yearAfterSupportTotal || costResults.total4yr;
         const yearlyNet = avgEarnings - (totalCost / (parseFloat(getCountryDuration(country)) || 4));
         const payoffYears = totalCost > 0 ? Math.round(totalCost / (avgEarnings * 0.6)) : 0; // Rough estimate accounting for taxes/living
