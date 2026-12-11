@@ -2766,6 +2766,7 @@ function renderInsights(){
   if(S.subCareers.length > 0){
     S.subCareers.forEach(f => {
       const d = getSub(f);
+      if(!d) return;
       const pros = [];
       const cons = [];
       

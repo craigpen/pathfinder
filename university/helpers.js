@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.27.2';window.VERSION=VERSION;
+const VERSION='v1.27.3';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -495,6 +495,7 @@ Promise.all([
 
   renderPathfinderTab('discover');
   loadState();
+  pruneUnknownCareers();
   // console.log('✅ State restoration complete');
 }).catch(err => {
   console.error('Failed to load data:', err);
@@ -651,6 +652,18 @@ function saveState() {
   // console.log('💾 Saving state:', stateToSave);
   localStorage.setItem('univPathfinderState', JSON.stringify(stateToSave));
 }
+// Saved choices can name careers or categories that were later renamed or removed in careers.json;
+// drop them so code that looks them up never gets null. Needs careers data, so it is a no-op until
+// CAREERS_LOADED (loadState and the loaders' finish both call it) and only saves when it changed something.
+function pruneUnknownCareers() {
+  if (!window.CAREERS_LOADED || !window.CAREERS) return;
+  const cats = (S.cats || []).filter(k => window.CAREERS[k]);
+  const subs = (S.subCareers || []).filter(n => getSub(n));
+  const changed = cats.length !== (S.cats || []).length || subs.length !== (S.subCareers || []).length;
+  S.cats = cats;
+  S.subCareers = subs;
+  if (changed) saveState();
+}
 function loadState() {
   const saved = localStorage.getItem('univPathfinderState');
   // console.log('📂 localStorage entry exists:', !!saved);
@@ -659,6 +672,7 @@ function loadState() {
     // console.log('📥 Loaded state from storage:', state);
     Object.assign(S, state);
     // console.log('📌 State assigned to S object:', S);
+    pruneUnknownCareers();
 
     // Restore slider values
     if (state.scholarshipAmount !== undefined) document.getElementById('sl-schol').value = state.scholarshipAmount;

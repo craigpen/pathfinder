@@ -1028,9 +1028,11 @@ header: {
    ```
    Pills must exist before loadState() tries to apply "on" class.
    
-3. **Catch duplicate loader calls** — When refactoring async loaders into Promise.all(), check for and remove redundant calls elsewhere (e.g., lines that call `loaderFunc()` after already adding it to the promise list). Each loader should execute exactly once.
+3. **Saved names can go stale** — `S.cats` / `S.subCareers` come from localStorage and may name categories or careers that careers.json later renamed or removed. `pruneUnknownCareers()` (helpers.js) drops unknown ones; `loadState()` and the Promise.all finish call it, and it does nothing until `CAREERS_LOADED` (so never call it from a loader). `renderInsights` also skips a `getSub()` that returns null. When you rename a career, saved states heal themselves.
 
-4. **Console logs confirm execution** — Single console line per loader (e.g., "✓ Loaded countries.json") means once. Duplicate lines mean loaders are running twice.
+4. **Catch duplicate loader calls** — When refactoring async loaders into Promise.all(), check for and remove redundant calls elsewhere (e.g., lines that call `loaderFunc()` after already adding it to the promise list). Each loader should execute exactly once.
+
+5. **Console logs confirm execution** — Single console line per loader (e.g., "✓ Loaded countries.json") means once. Duplicate lines mean loaders are running twice.
 
 ---
 
@@ -1414,4 +1416,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-11 (12 private European universities added with verified fees)
+**Last Updated:** 2026-12-11 (saved career names that no longer exist are dropped on load)
