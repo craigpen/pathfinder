@@ -1091,7 +1091,7 @@ function fmt(n){return'$'+Math.round(n).toLocaleString()}
 // Helper function to compute cost results for a country given current financing choices
 function computeCountryCostResults(countryKey, scholDollars, savingsTotal, workAnnual, familyAnnual, loanRate, loanYears){
   const costBreakdown = getCountryCostBreakdown(countryKey);
-  const tuitionVal = getCountryCostTuition(countryKey);
+  const tuitionVal = getCostTuition(countryKey);
   if(!costBreakdown || tuitionVal === null) return null;
 
   let tui = Math.round(Math.max(0, tuitionVal - scholDollars));
@@ -1694,6 +1694,9 @@ function toggleInStateTuition(isInstate){S.inStateToggle=isInstate;saveState();c
 function setUSUniversityType(type){S.usUniversityType=type;saveState();updatePubPrivToggleUI();renderCostChips()}
 function updatePubPrivToggleUI(){const publicBtn=document.getElementById('pubpriv-public');const privateBtn=document.getElementById('pubpriv-private');if(S.usUniversityType==='private'){privateBtn.classList.add('on');publicBtn.classList.remove('on')}else{publicBtn.classList.add('on');privateBtn.classList.remove('on')}}
 function updateInStateToggleUI(){const instateIn=document.getElementById('instate-in');const instateOut=document.getElementById('instate-out');if(S.inStateToggle){instateIn.classList.add('on');instateOut.classList.remove('on')}else{instateOut.classList.add('on');instateIn.classList.remove('on')}}
+// Tuition used by every cost calculation: for the US it follows the public/private and in-state
+// choices (IPEDS averages); other countries use countries.json by citizenship.
+function getCostTuition(k){return k==='us'?getUSBaseTuition():getCountryCostTuition(k)}
 function getUSBaseTuition(){const type=S.usUniversityType||'public';if(type==='private'){return TUITION_AVERAGES.private}if(S.inStateToggle){const state=S.stateOfResidency;if(state&&TUITION_AVERAGES.instate[state]){return TUITION_AVERAGES.instate[state]}return 8000}return TUITION_AVERAGES.outofstate}
 function togCost(k){if(S.costCC.includes(k))S.costCC=S.costCC.filter(x=>x!==k);else S.costCC.push(k);saveState();renderCostChips()}
 // ===== COST CALCULATION HELPER =====
@@ -1702,7 +1705,7 @@ function calculateCostData(countryCode, scholarship, savingsTotal, workContrib, 
   const months = loanYears * 12;
 
   // Get base tuition (handles NC in-state filter for US)
-  const baseTuition = (countryCode === 'us') ? getUSBaseTuition() : getCountryCostTuition(countryCode);
+  const baseTuition = getCostTuition(countryCode);
 
   const c = getCountryCostBreakdown(countryCode) || {room: 0, books: 0, personal: 0, travel: 0};
   const adjTui = Math.max(0, Math.round(baseTuition - scholarship));
@@ -2341,7 +2344,7 @@ function renderPath(k){
  if(!c || !getCountryName(k)){document.getElementById('path-content').innerHTML=guidanceMsg('Select a country to view the full story');return;}
   const pathCountries = [k]; // Single country for Deep Dive view
   const y=parseFloat(getCountryDuration(k)||'0')||0;
- const cy={tui:getCountryCostTuition(k)||0,room:getCountryCostRoom(k)||0,books:getCountryCostBooks(k)||0,personal:getCountryCostPersonal(k)||0,travel:getCountryCostTravel(k)||0};
+ const cy={tui:getCostTuition(k)||0,room:getCountryCostRoom(k)||0,books:getCountryCostBooks(k)||0,personal:getCountryCostPersonal(k)||0,travel:getCountryCostTravel(k)||0};
  const tot=(cy.tui+cy.room+cy.books+cy.personal+cy.travel)*y;
  const photos = getCountryPhotos(k) || [];
 
@@ -3216,7 +3219,7 @@ function renderInsights(){
         if(S.debtYrs === '5 years' && years > 5) cons.push('Your ' + years + '-year repayment exceeds 5-year debt comfort goal');
 
         // Scholarship adequacy check
-        const baseTui = (k === 'us') ? getUSBaseTuition() : getCountryCostTuition(k);
+        const baseTui = getCostTuition(k);
 
         if(k === 'us') {
           const route = getCommunityCollegeRoute(baseTui);
@@ -3513,24 +3516,26 @@ function renderInsights(){
     }
   }
   
-  // 4. NC preference impact
-  if(S.inStateTuitionPref === 'In-State' && S.stateOfResidency && S.subCareers.length > 0) {
-    const firstCareer = S.subCareers[0];
-    const qsSubject = CAREER_TO_QS_SUBJECT[firstCareer];
-    const careerUnis = qsSubject ? getUniversitiesByProgram(qsSubject) : [];
-    const ncUnis = careerUnis.filter(u => u.country === 'us' && u.state === S.stateOfResidency);
-    const usUnis = careerUnis.filter(u => u.country === 'us');
-    
-    if(ncUnis.length < 20 && usUnis.length > ncUnis.length * 2) {
+  // 4. In-state public preference: how many matching schools it leaves
+  if(S.inStateTuitionPref === 'in-state-public' && S.stateOfResidency && S.subCareers.length > 0) {
+    const subjects = new Set(S.subCareers.map(c => CAREER_TO_QS_SUBJECT[c]).filter(Boolean));
+    const usMatches = UNIVERSITIES.filter(u => u.country === 'us' && (u.programs || []).some(p => subjects.has(p)));
+    const inState = usMatches.filter(u => u.type === 'Public' && u.state === S.stateOfResidency).length;
+    const outState = usMatches.filter(u => u.type === 'Public' && u.state !== S.stateOfResidency).length;
+    const stateName = STATE_NAMES[S.stateOfResidency] || S.stateOfResidency;
+
+    if(inState < 10 && outState > 0) {
       universityInsights.push({
         type: 'country',
         country: 'United States',
         pro: false,
-        msg: `Your preference for North Carolina limits you to only ${ncUnis.length} universities. Expanding to "Any US state" would give you ${usUnis.length}+ options.`
+        msg: inState === 0
+          ? `No public universities in ${stateName} offer programs for your selected careers. Out-of-state public universities add ${outState} options, at higher tuition.`
+          : `Only ${inState} public universit${inState === 1 ? 'y' : 'ies'} in ${stateName} offer${inState === 1 ? 's' : ''} programs for your selected careers. Out-of-state public universities add ${outState} more options, at higher tuition.`
       });
     }
   }
-  
+
   // 5. Language readiness
   if(S.lang && (S.cc.includes('germany') || S.cc.includes('france') || S.cc.includes('spain') || S.cc.includes('italy'))) {
     if(S.lang === 'Normal language learner' || S.lang === 'Just starting') {

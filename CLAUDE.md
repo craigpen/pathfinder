@@ -593,6 +593,7 @@ Each pathfinder (university, bootcamp) contains:
     - `career-to-qs-subject.json` — Maps career names to QS rankings subjects
     - `selectivity-display.json` — University selectivity tier display names
     - `tuition-averages.json` — US tuition averages from IPEDS 2023-24 published tuition+fees, weighted by enrollment: `instate` (public 4-year, by state), `outofstate` and `private` (national), `community` (public community college in-district, by state) and `community_national`
+      - Every cost calculation (Costs, Transition, Insights, Deep Dive path) gets tuition from `getCostTuition(k)` in renderers.js: US = `getUSBaseTuition()` (these averages, following the public/private and in-state choices); other countries = `getCountryCostTuition()`. Don't read `countries.json` US `tui` directly in calculations: it's the national figure for the Countries tab comparison only
       - `getCommunityCollegeRoute(fourYearTuition)` (helpers.js) = tuition saved by 2 years at community college then 2 at the 4-year rate; shown as the "Community college start" cost row and a US cost insight
     - `header-images.json` — Image URLs for header carousel
     - `selector-options.json` — Discovery selector pill options
@@ -1402,4 +1403,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-11 (US school list and programs rebuilt from IPEDS; community-college transfer route)
+**Last Updated:** 2026-12-11 (one US tuition source for all cost calculations)
