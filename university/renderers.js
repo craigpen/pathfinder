@@ -3161,7 +3161,7 @@ function renderInsights(){
         const yearlyTotal = costResults.yearAfterSupport;
 
         // Tuition - aligned tiers: Free, Inexpensive (<5k), Affordable (5-15k), Moderate (15-35k), Expensive to Very Expensive (35k+)
-        const yearlyTuition = Math.round(tuition / progDuration);
+        const yearlyTuition = Math.round(tuition);   // costResults.tuition is already per year
         const tuitionContext = k !== 'us' ? ' — similar to public universities in US' : '';
         if(tuition === 0){
           pros.push('Tuition-free — eliminates largest cost barrier');
@@ -3443,16 +3443,14 @@ function renderInsights(){
       });
     });
     
-    const countriesWithGaps = Object.entries(programCounts).filter(([c, count]) => count === 0);
-    if(countriesWithGaps.length > 0) {
-      const gapCountries = countriesWithGaps.map(([c]) => COUNTRIES[c].name).join(', ');
+    Object.entries(programCounts).filter(([c, count]) => count === 0).forEach(([c]) => {
       universityInsights.push({
         type: 'country',
-        country: gapCountries,
+        country: COUNTRIES[c].name,
         pro: false,
-        msg: `Your selected careers aren't offered at many universities here. Consider expanding your career or country selection.`
+        msg: `None of the universities we list here offer programs for your selected careers. Check universities directly, or consider other careers or countries.`
       });
-    }
+    });
   }
   
   // 2. Citizenship advantage calculation
@@ -3508,7 +3506,7 @@ function renderInsights(){
         const ratio = Math.round(usAvgTuition / euAvgTuition);
         universityInsights.push({
           type: 'cost',
-          country: 'General',
+          country: 'All countries',
           pro: true,
           msg: `Elite EU universities cost ~${ratio}x less than US elite schools.`
         });
@@ -3556,36 +3554,17 @@ function renderInsights(){
     }
   }
   
-  // 6. Work-after-graduation prospects
-  if(S.cc.length > 0) {
-    const euCountries = ['sweden', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'uk', 'no', 'ch'];
-    const hasEU = S.cc.some(c => euCountries.includes(c));
-    const hasUS = S.cc.includes('us');
-    
-    if(hasEU && !hasUS) {
-      S.cc.forEach(country => {
-        if(euCountries.includes(country)) {
-          universityInsights.push({
-            type: 'country',
-            country: COUNTRIES[country].name,
-            pro: true,
-            msg: `EU work rights across 9 countries + job-seeker visas (12-18 mo).`
-          });
-        }
+  // 6. Work rights after graduation (EU/EEA citizens only; others need a visa, see the Transition tab)
+  if(S.cc.length > 0 && S.citizen && S.citizen.includes('EU')) {
+    const freeMovement = ['sweden', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'no', 'ch'];
+    S.cc.filter(c => freeMovement.includes(c)).forEach(country => {
+      universityInsights.push({
+        type: 'country',
+        country: COUNTRIES[country].name,
+        pro: true,
+        msg: `As an EU citizen you can stay and work here after graduating with no visa, and anywhere else in the EU, Norway, Iceland, Liechtenstein and Switzerland.`
       });
-    } else if(hasEU && hasUS) {
-      // For dual US+EU strategy, add to each EU country
-      S.cc.forEach(country => {
-        if(euCountries.includes(country)) {
-          universityInsights.push({
-            type: 'country',
-            country: COUNTRIES[country].name,
-            pro: true,
-            msg: `EU degree gives work rights across 9 countries—broader than US degree.`
-          });
-        }
-      });
-    }
+    });
   }
   
   // BUILD TABLES
@@ -3738,12 +3717,12 @@ function renderInsights(){
     }
 
     // SECTION 3: FINANCIAL IMPACT
-    if(costAnalysis.length > 0){
-      html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Financial Fit</h2>';
+    if(costAnalysis.length > 0 || universityInsights.length > 0){
+      html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Country &amp; Cost Fit</h2>';
       html += '<div style="font-size:13px;color:var(--tx2);margin-bottom:10px;line-height:1.5">Review the financial insights based on your selected countries and cost inputs. Adjust your choices on the various tabs to refine or surface new insights.</div>';
 
       const costInsightsByCountry = {};
-      universityInsights.filter(u => u.type === 'cost').forEach(insight => {
+      universityInsights.forEach(insight => {
         const country = insight.country;
         if(!costInsightsByCountry[country]) costInsightsByCountry[country] = {pros: [], cons: []};
         if(insight.pro) costInsightsByCountry[country].pros.push(insight.msg);
@@ -3758,6 +3737,10 @@ function renderInsights(){
           cons = cons.concat(costInsightsByCountry[cf.name].cons);
         }
         return { name: cf.name, pros, cons };
+      });
+      // Countries with insights but no cost analysis (not selected on the Costs tab)
+      Object.entries(costInsightsByCountry).forEach(([name, ins]) => {
+        if(!costAnalysis.some(cf => cf.name === name)) costItemsWithInsights.push({ name, pros: ins.pros, cons: ins.cons });
       });
 
       html += renderInsightsTable(
