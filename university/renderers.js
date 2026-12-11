@@ -1183,7 +1183,7 @@ function buildUniversitiesCarouselByCountry(data) {
   universities.forEach(u => {
     const locationStr = u.country === 'us'
       ? (u.city ? (u.city.includes(',') ? u.city : `${u.city}, ${u.state}`) : u.state)
-      : u.city;
+      : (u.province ? `${u.city}, ${u.province}` : u.city);
 
     // Determine tuition to display
     let tuitionDisplay = formatTuition(u.tuition);
@@ -1452,7 +1452,7 @@ function renderUniversities(){
       filteredUnis.forEach(u => {
         const locationStr = u.country === 'us'
           ? (u.city ? (u.city.includes(',') ? u.city : `${u.city}, ${u.state}`) : u.state)
-          : u.city;
+          : (u.province ? `${u.city}, ${u.province}` : u.city);
 
         // Determine tuition to display
         let tuitionDisplay = formatTuition(u.tuition);
