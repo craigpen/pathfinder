@@ -142,9 +142,13 @@ function formatTuition(v) {
   if (isNaN(n)) return '—';
   return n === 0 ? 'FREE' : '$' + n.toLocaleString();
 }
+// Sort by admit rate; schools with no rate come after, by selectivity tier, then QS rank, then size
 function admissionSortKey(u) {
   const rate = parseFloat(u.acceptance_rate);
-  return isNaN(rate) ? 1000 : rate;   // no rate: sort after all real rates
+  if (!isNaN(rate)) return rate;
+  const tier = {'Very selective': 0, 'Selective': 1, 'Less selective': 2}[u.selectivity] ?? 3;
+  const qs = parseInt(u.qs_rank) || 9999;
+  return 1000 + tier * 100000 + qs * 10 - Math.min(parseInt(u.student_pop) || 0, 999999) / 1e6;
 }
 
 // tui = non-EU rate; tui_eu = EU/EEA rate where it differs. 0 (free) is a real value.
@@ -605,7 +609,7 @@ window.S = {
   loanRepaymentYears: null
 };
 const S = window.S;
-const VERSION='v1.23.2';window.VERSION=VERSION;
+const VERSION='v1.24.0';window.VERSION=VERSION;
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.innerText = VERSION;

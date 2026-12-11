@@ -1159,10 +1159,15 @@ function keyLinks(k){
 // ===== CAROUSEL BUILDER FOR UNIVERSITIES BY COUNTRY =====
 // Long lists (e.g. all US private schools) are cut to the most selective UNI_DISPLAY_LIMIT
 const UNI_DISPLAY_LIMIT = 100;
-function uniLimitNote(total) {
-  return total > UNI_DISPLAY_LIMIT
-    ? `<p style="color:var(--tx2);font-size:12px;margin:8px 0 0">Showing the ${UNI_DISPLAY_LIMIT} most selective of ${total.toLocaleString()}. Choose selectivity levels, careers, or in-state schools above to narrow the list.</p>`
+function uniLimitNote(total, country) {
+  const us = country === 'us';
+  const p = t => `<p style="color:var(--tx2);font-size:12px;margin:8px 0 0">${t}</p>`;
+  let h = total > UNI_DISPLAY_LIMIT
+    ? p(us ? `Showing the ${UNI_DISPLAY_LIMIT} most selective of ${total.toLocaleString()}. Choose selectivity levels, careers, or in-state schools above to narrow the list.`
+           : `Showing ${UNI_DISPLAY_LIMIT} of ${total.toLocaleString()}: ranked universities first, then the largest. Choose careers above to narrow the list.`)
     : '';
+  if (!us && country !== 'canada') h += p('Programs here are estimated from how many students each university has in each broad field of study, so check the university\'s own course list.');
+  return h;
 }
 
 function buildUniversitiesCarouselByCountry(data) {
@@ -1171,7 +1176,7 @@ function buildUniversitiesCarouselByCountry(data) {
   const universities = data.universities.slice(0, UNI_DISPLAY_LIMIT);
   
   let carouselHTML = `<div class="uni-country-carousel-section">
-    <div class="uni-country-title"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${total})</div>${uniLimitNote(total)}
+    <div class="uni-country-title"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${total})</div>${uniLimitNote(total, country)}
     <div class="uni-country-carousel-wrap">
       <div class="uni-country-carousel">`;
   
@@ -1240,7 +1245,7 @@ function buildUniversitiesCarouselByCountry(data) {
         <div class="uni-card-row"><span class="uni-label">Students</span> <span class="uni-value">${u.student_pop ? parseInt(u.student_pop).toLocaleString() : '—'}</span></div>
         <div class="uni-card-row"><span class="uni-label">Tuition</span> <span class="uni-value"><strong>${tuitionDisplay}</strong><span style="font-size:11px">${tuitionNote}</span></span></div>
         <div class="uni-card-row"><span class="uni-label">Programs</span> <span class="uni-value">${programsStr}</span></div>
-        <div class="uni-card-row"><span class="uni-label">Selectivity</span> <span class="uni-value"><span style="padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span></span></div>
+        <div class="uni-card-row"><span class="uni-label">Selectivity</span> <span class="uni-value">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : '—'}</span></div>
       </div>
     </div>`;
   });
@@ -1405,7 +1410,7 @@ function renderUniversities(){
     
     // Build country section
     html += `<div style="margin:20px 0;padding:12px;background:rgba(100,150,200,.08);border:1px solid rgba(100,150,200,.2);border-radius:6px">
-      <h3 style="margin:0 0 12px 0;font-size:18px"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${totalUnis})</h3>${uniLimitNote(totalUnis)}`;
+      <h3 style="margin:0 0 12px 0;font-size:18px"><img src="${COUNTRIES[country].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[country].name} (${totalUnis})</h3>${uniLimitNote(totalUnis, country)}`;
     
     if(filteredUnis.length === 0){
       html += '<p style="color:var(--tx2);margin:0">No universities match your preferences</p>';
@@ -1512,7 +1517,7 @@ function renderUniversities(){
           <td style="padding:8px;text-align:right;color:var(--tx2);font-size:13px;background:#fff">${tuitionDisplay}<span style="font-size:13px;color:var(--tx2)">${tuitionNote}</span></td>
           <td style="padding:8px;text-align:right;color:var(--tx2);background:#fff">${studentPop}</td>
           <td style="padding:8px;font-size:13px;color:var(--tx1);background:#fff">${programsStr}</td>
-          <td style="padding:8px;text-align:center;background:#fff"><span style="padding:2px 6px;border-radius:3px;font-size:13px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span></td>
+          <td style="padding:8px;text-align:center;background:#fff">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:13px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : '—'}</td>
         </tr>`;
       });
       
