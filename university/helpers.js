@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.25.2';window.VERSION=VERSION;
+const VERSION='v1.26.0';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -144,12 +144,17 @@ function formatTuition(v) {
   if (isNaN(n)) return '—';
   return n === 0 ? 'FREE' : '$' + n.toLocaleString();
 }
-// Sort by admit rate; schools with no rate come after, by selectivity tier, then QS rank, then size
+// Leiden Ranking Open Edition (CWTS): rank by number of top-10% most-cited papers, worldwide
+function formatResearchRank(u) {
+  const n = parseInt(u.research_rank);
+  return n ? '#' + n.toLocaleString() + ' worldwide' : '—';
+}
+// Sort by admit rate; schools with no rate come after, by selectivity tier, then research rank (QS rank if none), then size
 function admissionSortKey(u) {
   const rate = parseFloat(u.acceptance_rate);
   if (!isNaN(rate)) return rate;
   const tier = {'Very selective': 0, 'Selective': 1, 'Less selective': 2}[u.selectivity] ?? 3;
-  const qs = parseInt(u.qs_rank) || 9999;
+  const qs = parseInt(u.research_rank) || parseInt(u.qs_rank) || 9999;
   return 1000 + tier * 100000 + qs * 10 - Math.min(parseInt(u.student_pop) || 0, 999999) / 1e6;
 }
 

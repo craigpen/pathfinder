@@ -1164,8 +1164,9 @@ function uniLimitNote(total, country) {
   const p = t => `<p style="color:var(--tx2);font-size:12px;margin:8px 0 0">${t}</p>`;
   let h = total > UNI_DISPLAY_LIMIT
     ? p(us ? `Showing the ${UNI_DISPLAY_LIMIT} most selective of ${total.toLocaleString()}. Choose selectivity levels, careers, or in-state schools above to narrow the list.`
-           : `Showing ${UNI_DISPLAY_LIMIT} of ${total.toLocaleString()}: ranked universities first, then the largest. Choose careers above to narrow the list.`)
+           : `Showing ${UNI_DISPLAY_LIMIT} of ${total.toLocaleString()}: those with the best research rank first, then the largest. Choose careers above to narrow the list.`)
     : '';
+  h += p('Research rank: from the Leiden Ranking (CWTS, Leiden University; CC0 data), based on how often a university\'s research is cited by other researchers, worldwide. It doesn\'t measure teaching.');
   if (!us && country !== 'canada') h += p('Programs here are estimated from how many students each university has in each broad field of study, so check the university\'s own course list.');
   return h;
 }
@@ -1246,6 +1247,7 @@ function buildUniversitiesCarouselByCountry(data) {
         <div class="uni-card-row"><span class="uni-label">Tuition</span> <span class="uni-value"><strong>${tuitionDisplay}</strong><span style="font-size:11px">${tuitionNote}</span></span></div>
         <div class="uni-card-row"><span class="uni-label">Programs</span> <span class="uni-value">${programsStr}</span></div>
         <div class="uni-card-row"><span class="uni-label">Selectivity</span> <span class="uni-value">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:11px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : (u.country === 'us' ? '—' : 'Grades-based')}</span></div>
+        <div class="uni-card-row"><span class="uni-label">Research rank</span> <span class="uni-value">${formatResearchRank(u)}</span></div>
       </div>
     </div>`;
   });
@@ -1432,8 +1434,9 @@ function renderUniversities(){
       html += '<col style="width:8%">';   // Admission %
       html += '<col style="width:10%">';  // Tuition/yr
       html += '<col style="width:8%">';   // Students
-      html += '<col style="width:23%">';  // Programs
+      html += '<col style="width:20%">';  // Programs
       html += '<col style="width:10%">';  // Selectivity
+      html += '<col style="width:9%">';   // Research rank
       html += '</colgroup>';
       html += '<thead><tr style="background:rgba(100,150,200,.1);border-bottom:2px solid rgba(100,150,200,.3)">';
       html += '<th style="padding:8px;text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis">University</th>';
@@ -1446,6 +1449,7 @@ function renderUniversities(){
       html += '<th style="padding:8px;text-align:right;font-weight:700;overflow:hidden;text-overflow:ellipsis">Students</th>';
       html += '<th style="padding:8px;text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis">Programs</th>';
       html += '<th style="padding:8px;text-align:center;font-weight:700;overflow:hidden;text-overflow:ellipsis;word-wrap:break-word">Selectivity</th>';
+      html += '<th style="padding:8px;text-align:center;font-weight:700;overflow:hidden;text-overflow:ellipsis;word-wrap:break-word">Research rank</th>';
       html += '</tr></thead>';
       html += '<tbody>';
       
@@ -1518,6 +1522,7 @@ function renderUniversities(){
           <td style="padding:8px;text-align:right;color:var(--tx2);background:#fff">${studentPop}</td>
           <td style="padding:8px;font-size:13px;color:var(--tx1);background:#fff">${programsStr}</td>
           <td style="padding:8px;text-align:center;background:#fff">${u.selectivity ? `<span style="padding:2px 6px;border-radius:3px;font-size:13px;font-weight:600;background:${selectivityBg};color:${selectivityColor}">${SELECTIVITY_DISPLAY[u.selectivity] || u.selectivity}</span>` : (u.country === 'us' ? '—' : 'Grades-based')}</td>
+          <td style="padding:8px;text-align:center;background:#fff">${formatResearchRank(u)}</td>
         </tr>`;
       });
       
