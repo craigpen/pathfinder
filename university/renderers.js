@@ -1431,7 +1431,7 @@ function renderUniversities(){
       if(countryCode === 'us'){
         html += '<col style="width:7%">';   // Public/Private (US only)
       }
-      html += '<col style="width:8%">';   // Admission %
+      html += '<col style="width:8%">';   // Admission
       html += '<col style="width:10%">';  // Tuition/yr
       html += '<col style="width:8%">';   // Students
       html += '<col style="width:20%">';  // Programs
@@ -1444,7 +1444,7 @@ function renderUniversities(){
       if(countryCode === 'us'){
         html += '<th style="padding:8px;text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis">Type</th>';
       }
-      html += '<th style="padding:8px;text-align:center;font-weight:700;overflow:hidden;text-overflow:ellipsis">Admission %</th>';
+      html += '<th style="padding:8px;text-align:center;font-weight:700;overflow:hidden;text-overflow:ellipsis">Admission</th>';
       html += '<th style="padding:8px;text-align:right;font-weight:700;overflow:hidden;text-overflow:ellipsis">' + tuitionLabel + '</th>';
       html += '<th style="padding:8px;text-align:right;font-weight:700;overflow:hidden;text-overflow:ellipsis">Students</th>';
       html += '<th style="padding:8px;text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis">Programs</th>';
