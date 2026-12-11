@@ -53,10 +53,10 @@
         "salaryUS_max": 140000,
         "salaryEU_min": 40000,
         "salaryEU_max": 70000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Computer Science": {
         "growth": {
@@ -105,10 +105,10 @@
         "salaryUS_max": 130000,
         "salaryEU_min": 37000,
         "salaryEU_max": 64000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Electrical Engineering": {
         "growth": {
@@ -167,10 +167,10 @@
         "salaryUS_max": 115000,
         "salaryEU_min": 40000,
         "salaryEU_max": 64000,
-        "costUS_min": 160000,
-        "costUS_max": 160000,
-        "costEU_min": 10000,
-        "costEU_max": 10000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Mechanical Engineering": {
         "growth": {
@@ -229,10 +229,10 @@
         "salaryUS_max": 110000,
         "salaryEU_min": 38000,
         "salaryEU_max": 60000,
-        "costUS_min": 160000,
-        "costUS_max": 160000,
-        "costEU_min": 10000,
-        "costEU_max": 10000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Data Science / AI": {
         "growth": {
@@ -291,10 +291,10 @@
         "salaryUS_max": 160000,
         "salaryEU_min": 46000,
         "salaryEU_max": 81000,
-        "costUS_min": 190000,
-        "costUS_max": 190000,
-        "costEU_min": 12000,
-        "costEU_max": 12000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Cybersecurity": {
         "growth": {
@@ -344,10 +344,10 @@
         "salaryUS_max": 130000,
         "salaryEU_min": 40000,
         "salaryEU_max": 70000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Engineering": {
         "growth": {
@@ -406,10 +406,10 @@
         "salaryUS_max": 120000,
         "salaryEU_min": 40000,
         "salaryEU_max": 65000,
-        "costUS_min": 160000,
-        "costUS_max": 160000,
-        "costEU_min": 10000,
-        "costEU_max": 10000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Game Development": {
         "growth": {
@@ -462,10 +462,10 @@
         "salaryUS_max": 211000,
         "salaryEU_min": 72000,
         "salaryEU_max": 198000,
-        "costUS_min": 160000,
-        "costUS_max": 160000,
-        "costEU_min": 24000,
-        "costEU_max": 24000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       }
     }
   },
@@ -519,10 +519,10 @@
         "salaryUS_max": 120000,
         "salaryEU_min": 35000,
         "salaryEU_max": 64000,
-        "costUS_min": 180000,
+        "costUS_min": 48000,
         "costUS_max": 180000,
-        "costEU_min": 12000,
-        "costEU_max": 12000
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Accounting": {
         "growth": {
@@ -571,10 +571,10 @@
         "salaryUS_max": 85000,
         "salaryEU_min": 32000,
         "salaryEU_max": 52000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Marketing / Management": {
         "growth": {
@@ -621,10 +621,10 @@
         "salaryUS_max": 80000,
         "salaryEU_min": 32000,
         "salaryEU_max": 52000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Economics": {
         "growth": {
@@ -681,10 +681,10 @@
         "salaryUS_max": 100000,
         "salaryEU_min": 35000,
         "salaryEU_max": 58000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Human Resources": {
         "growth": {
@@ -733,10 +733,10 @@
         "salaryUS_max": 239000,
         "salaryEU_min": 75000,
         "salaryEU_max": 220000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Operations / Supply Chain": {
         "growth": {
@@ -785,10 +785,10 @@
         "salaryUS_max": 140000,
         "salaryEU_min": 58000,
         "salaryEU_max": 127000,
-        "costUS_min": 135000,
-        "costUS_max": 135000,
-        "costEU_min": 19000,
-        "costEU_max": 19000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Management Consulting": {
         "growth": {
@@ -837,10 +837,10 @@
         "salaryUS_max": 174000,
         "salaryEU_min": 54000,
         "salaryEU_max": 160000,
-        "costUS_min": 160000,
-        "costUS_max": 160000,
-        "costEU_min": 25000,
-        "costEU_max": 25000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Real Estate / Property Management": {
         "growth": {
@@ -891,10 +891,10 @@
         "salaryUS_max": 120000,
         "salaryEU_min": 44000,
         "salaryEU_max": 110000,
-        "costUS_min": 130000,
-        "costUS_max": 130000,
-        "costEU_min": 18000,
-        "costEU_max": 18000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Hospitality / Hotel Management": {
         "growth": {
@@ -943,10 +943,10 @@
         "salaryUS_max": 100000,
         "salaryEU_min": 41000,
         "salaryEU_max": 90000,
-        "costUS_min": 130000,
-        "costUS_max": 130000,
-        "costEU_min": 18000,
-        "costEU_max": 18000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Actuarial Science": {
         "growth": {
@@ -997,10 +997,10 @@
         "salaryUS_max": 190000,
         "salaryEU_min": 72000,
         "salaryEU_max": 176000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 22000,
-        "costEU_max": 22000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       }
     }
   },
@@ -1064,10 +1064,10 @@
         "salaryUS_max": 90000,
         "salaryEU_min": 35000,
         "salaryEU_max": 58000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Chemistry": {
         "growth": {
@@ -1126,10 +1126,10 @@
         "salaryUS_max": 95000,
         "salaryEU_min": 35000,
         "salaryEU_max": 58000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Physics": {
         "growth": {
@@ -1188,10 +1188,10 @@
         "salaryUS_max": 100000,
         "salaryEU_min": 37000,
         "salaryEU_max": 64000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Environmental / Climate": {
         "growth": {
@@ -1248,10 +1248,10 @@
         "salaryUS_max": 85000,
         "salaryEU_min": 32000,
         "salaryEU_max": 56000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Math / Statistics": {
         "growth": {
@@ -1310,10 +1310,10 @@
         "salaryUS_max": 110000,
         "salaryEU_min": 35000,
         "salaryEU_max": 64000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Zoology": {
         "growth": {
@@ -1376,10 +1376,10 @@
         "salaryUS_max": 85000,
         "salaryEU_min": 32000,
         "salaryEU_max": 58000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Astronomy": {
         "growth": {
@@ -1438,10 +1438,10 @@
         "salaryUS_max": 192000,
         "salaryEU_min": 64000,
         "salaryEU_max": 176000,
-        "costUS_min": 200000,
-        "costUS_max": 200000,
-        "costEU_min": 30000,
-        "costEU_max": 30000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Microbiology": {
         "growth": {
@@ -1500,10 +1500,10 @@
         "salaryUS_max": 140000,
         "salaryEU_min": 44000,
         "salaryEU_max": 121000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Genetics / Genomics": {
         "growth": {
@@ -1562,10 +1562,10 @@
         "salaryUS_max": 150000,
         "salaryEU_min": 50000,
         "salaryEU_max": 138000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 25000,
-        "costEU_max": 25000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Marine Biology": {
         "growth": {
@@ -1624,10 +1624,10 @@
         "salaryUS_max": 140000,
         "salaryEU_min": 44000,
         "salaryEU_max": 121000,
-        "costUS_min": 145000,
-        "costUS_max": 145000,
-        "costEU_min": 22000,
-        "costEU_max": 22000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Geology / Earth Sciences": {
         "growth": {
@@ -1686,10 +1686,10 @@
         "salaryUS_max": 140000,
         "salaryEU_min": 42000,
         "salaryEU_max": 121000,
-        "costUS_min": 130000,
-        "costUS_max": 130000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Anthropology": {
         "growth": {
@@ -1758,10 +1758,10 @@
         "salaryUS_max": 85000,
         "salaryEU_min": 41000,
         "salaryEU_max": 77000,
-        "costUS_min": 160000,
-        "costUS_max": 160000,
-        "costEU_min": 25000,
-        "costEU_max": 25000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Archaeology": {
         "growth": {
@@ -1830,10 +1830,10 @@
         "salaryUS_max": 85000,
         "salaryEU_min": 41000,
         "salaryEU_max": 77000,
-        "costUS_min": 170000,
-        "costUS_max": 170000,
-        "costEU_min": 28000,
-        "costEU_max": 28000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Linguistics": {
         "growth": {
@@ -1892,10 +1892,10 @@
         "salaryUS_max": 90000,
         "salaryEU_min": 41000,
         "salaryEU_max": 82000,
-        "costUS_min": 130000,
-        "costUS_max": 130000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       }
     }
   },
@@ -1947,10 +1947,10 @@
         "salaryUS_max": 90000,
         "salaryEU_min": 29000,
         "salaryEU_max": 52000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Film / Media Production": {
         "growth": {
@@ -1997,10 +1997,10 @@
         "salaryUS_max": 80000,
         "salaryEU_min": 26000,
         "salaryEU_max": 46000,
-        "costUS_min": 180000,
+        "costUS_min": 48000,
         "costUS_max": 180000,
-        "costEU_min": 12000,
-        "costEU_max": 12000
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Theater & Performing Arts": {
         "growth": {
@@ -2047,10 +2047,10 @@
         "salaryUS_max": 75000,
         "salaryEU_min": 26000,
         "salaryEU_max": 50000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Technical Theater / Live Events": {
         "growth": {
@@ -2097,10 +2097,10 @@
         "salaryUS_max": 70000,
         "salaryEU_min": 26000,
         "salaryEU_max": 48000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 7000,
-        "costEU_max": 7000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Architecture": {
         "growth": {
@@ -2161,10 +2161,10 @@
         "salaryUS_max": 85000,
         "salaryEU_min": 32000,
         "salaryEU_max": 52000,
-        "costUS_min": 250000,
-        "costUS_max": 250000,
-        "costEU_min": 15000,
-        "costEU_max": 15000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Writing / Communications": {
         "growth": {
@@ -2211,10 +2211,10 @@
         "salaryUS_max": 70000,
         "salaryEU_min": 26000,
         "salaryEU_max": 44000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 7000,
-        "costEU_max": 7000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Music (Performance/Production)": {
         "growth": {
@@ -2263,10 +2263,10 @@
         "salaryUS_max": 80000,
         "salaryEU_min": 28000,
         "salaryEU_max": 72000,
-        "costUS_min": 145000,
-        "costUS_max": 145000,
-        "costEU_min": 22000,
-        "costEU_max": 22000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Photography": {
         "growth": {
@@ -2315,10 +2315,10 @@
         "salaryUS_max": 80000,
         "salaryEU_min": 31000,
         "salaryEU_max": 72000,
-        "costUS_min": 130000,
-        "costUS_max": 130000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Interior Design": {
         "growth": {
@@ -2369,10 +2369,10 @@
         "salaryUS_max": 90000,
         "salaryEU_min": 36000,
         "salaryEU_max": 82000,
-        "costUS_min": 135000,
-        "costUS_max": 135000,
-        "costEU_min": 21000,
-        "costEU_max": 21000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Fashion Design": {
         "growth": {
@@ -2421,10 +2421,10 @@
         "salaryUS_max": 100000,
         "salaryEU_min": 36000,
         "salaryEU_max": 90000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 22000,
-        "costEU_max": 22000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Animation": {
         "growth": {
@@ -2477,10 +2477,10 @@
         "salaryUS_max": 120000,
         "salaryEU_min": 44000,
         "salaryEU_max": 110000,
-        "costUS_min": 160000,
-        "costUS_max": 160000,
-        "costEU_min": 25000,
-        "costEU_max": 25000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Landscape Architecture": {
         "growth": {
@@ -2531,10 +2531,10 @@
         "salaryUS_max": 120000,
         "salaryEU_min": 50000,
         "salaryEU_max": 110000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 23000,
-        "costEU_max": 23000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       }
     }
   },
@@ -2566,7 +2566,7 @@
               ],
               "prerequisite": "Bachelor",
               "us_years": 4,
-              "eu_years": 4,
+              "eu_years": 6,
               "norm": "required"
             },
             {
@@ -2611,10 +2611,10 @@
         "salaryUS_max": 400000,
         "salaryEU_min": 58000,
         "salaryEU_max": 139000,
-        "costUS_min": 350000,
-        "costUS_max": 350000,
-        "costEU_min": 30000,
-        "costEU_max": 30000
+        "costUS_min": 198000,
+        "costUS_max": 453000,
+        "costEU_min": 4000,
+        "costEU_max": 104000
       },
       "Nursing": {
         "growth": {
@@ -2663,10 +2663,10 @@
         "salaryUS_max": 95000,
         "salaryEU_min": 29000,
         "salaryEU_max": 52000,
-        "costUS_min": 120000,
-        "costUS_max": 120000,
-        "costEU_min": 7000,
-        "costEU_max": 7000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Pharmacy": {
         "growth": {
@@ -2727,10 +2727,10 @@
         "salaryUS_max": 150000,
         "salaryEU_min": 41000,
         "salaryEU_max": 70000,
-        "costUS_min": 250000,
-        "costUS_max": 250000,
-        "costEU_min": 12000,
-        "costEU_max": 12000
+        "costUS_min": 150000,
+        "costUS_max": 372000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Physical Therapy": {
         "growth": {
@@ -2791,10 +2791,10 @@
         "salaryUS_max": 95000,
         "salaryEU_min": 32000,
         "salaryEU_max": 52000,
-        "costUS_min": 200000,
-        "costUS_max": 200000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 123000,
+        "costUS_max": 330000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Psychology (Clinical)": {
         "growth": {
@@ -2856,10 +2856,10 @@
         "salaryUS_max": 100000,
         "salaryEU_min": 35000,
         "salaryEU_max": 58000,
-        "costUS_min": 250000,
-        "costUS_max": 250000,
-        "costEU_min": 15000,
-        "costEU_max": 15000
+        "costUS_min": 48000,
+        "costUS_max": 380000,
+        "costEU_min": 5000,
+        "costEU_max": 122000
       },
       "Veterinary Medicine": {
         "growth": {
@@ -2885,7 +2885,7 @@
               ],
               "prerequisite": "Bachelor",
               "us_years": 4,
-              "eu_years": 4,
+              "eu_years": 6,
               "norm": "required"
             }
           ],
@@ -2924,10 +2924,10 @@
         "salaryUS_max": 213000,
         "salaryEU_min": 66000,
         "salaryEU_max": 198000,
-        "costUS_min": 280000,
-        "costUS_max": 280000,
-        "costEU_min": 50000,
-        "costEU_max": 50000
+        "costUS_min": 192000,
+        "costUS_max": 460000,
+        "costEU_min": 4000,
+        "costEU_max": 104000
       },
       "Dentistry": {
         "growth": {
@@ -2993,10 +2993,10 @@
         "salaryUS_max": 239000,
         "salaryEU_min": 77000,
         "salaryEU_max": 220000,
-        "costUS_min": 250000,
-        "costUS_max": 250000,
-        "costEU_min": 45000,
-        "costEU_max": 45000
+        "costUS_min": 228000,
+        "costUS_max": 540000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Public Health": {
         "growth": {
@@ -3059,10 +3059,10 @@
         "salaryUS_max": 113000,
         "salaryEU_min": 38000,
         "salaryEU_max": 105000,
-        "costUS_min": 90000,
-        "costUS_max": 90000,
-        "costEU_min": 18000,
-        "costEU_max": 18000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Physician Assistant / Nurse Practitioner": {
         "growth": {
@@ -3128,10 +3128,10 @@
         "salaryUS_max": 210000,
         "salaryEU_min": 121000,
         "salaryEU_max": 198000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 25000,
-        "costEU_max": 25000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Social Work": {
         "growth": {
@@ -3196,10 +3196,10 @@
         "salaryUS_max": 94000,
         "salaryEU_min": 46000,
         "salaryEU_max": 86000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Occupational Therapy": {
         "growth": {
@@ -3264,10 +3264,10 @@
         "salaryUS_max": 175000,
         "salaryEU_min": 82000,
         "salaryEU_max": 160000,
-        "costUS_min": 180000,
-        "costUS_max": 180000,
-        "costEU_min": 30000,
-        "costEU_max": 30000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       },
       "Optometry": {
         "growth": {
@@ -3293,7 +3293,7 @@
               ],
               "prerequisite": "Bachelor",
               "us_years": 4,
-              "eu_years": 4,
+              "eu_years": 0,
               "norm": "required"
             }
           ],
@@ -3332,10 +3332,10 @@
         "salaryUS_max": 164000,
         "salaryEU_min": 94000,
         "salaryEU_max": 154000,
-        "costUS_min": 200000,
-        "costUS_max": 200000,
-        "costEU_min": 35000,
-        "costEU_max": 35000
+        "costUS_min": 168000,
+        "costUS_max": 396000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Dietetics / Nutrition": {
         "growth": {
@@ -3401,10 +3401,10 @@
         "salaryUS_max": 102000,
         "salaryEU_min": 44000,
         "salaryEU_max": 94000,
-        "costUS_min": 120000,
-        "costUS_max": 120000,
-        "costEU_min": 18000,
-        "costEU_max": 18000
+        "costUS_min": 74000,
+        "costUS_max": 240000,
+        "costEU_min": 4000,
+        "costEU_max": 87000
       }
     }
   },
@@ -3470,10 +3470,10 @@
         "salaryUS_max": 215000,
         "salaryEU_min": null,
         "salaryEU_max": null,
-        "costUS_min": 300000,
-        "costUS_max": 300000,
-        "costEU_min": 11000,
-        "costEU_max": 11000
+        "costUS_min": 138000,
+        "costUS_max": 360000,
+        "costEU_min": 5000,
+        "costEU_max": 122000
       },
       "European Law": {
         "growth": {
@@ -3524,10 +3524,10 @@
         "salaryUS_max": 170000,
         "salaryEU_min": 35000,
         "salaryEU_max": 81000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "International Relations": {
         "growth": {
@@ -3584,10 +3584,10 @@
         "salaryUS_max": 80000,
         "salaryEU_min": 32000,
         "salaryEU_max": 58000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Public Policy": {
         "growth": {
@@ -3634,10 +3634,10 @@
         "salaryUS_max": 85000,
         "salaryEU_min": 32000,
         "salaryEU_max": 56000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 8000,
-        "costEU_max": 8000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       }
     }
   },
@@ -3697,10 +3697,10 @@
         "salaryUS_max": 105000,
         "salaryEU_min": 42000,
         "salaryEU_max": 94000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 15000,
-        "costEU_max": 15000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       },
       "Higher Education Administration": {
         "growth": {
@@ -3759,10 +3759,10 @@
         "salaryUS_max": 212000,
         "salaryEU_min": 57000,
         "salaryEU_max": 198000,
-        "costUS_min": 180000,
-        "costUS_max": 180000,
-        "costEU_min": 25000,
-        "costEU_max": 25000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Curriculum & Instructional Design": {
         "growth": {
@@ -3821,10 +3821,10 @@
         "salaryUS_max": 115000,
         "salaryEU_min": 42000,
         "salaryEU_max": 105000,
-        "costUS_min": 130000,
-        "costUS_max": 130000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       }
     }
   },
@@ -3888,10 +3888,10 @@
         "salaryUS_max": 140000,
         "salaryEU_min": 42000,
         "salaryEU_max": 121000,
-        "costUS_min": 140000,
-        "costUS_max": 140000,
-        "costEU_min": 20000,
-        "costEU_max": 20000
+        "costUS_min": 48000,
+        "costUS_max": 240000,
+        "costEU_min": 2000,
+        "costEU_max": 87000
       },
       "Agricultural Engineering": {
         "growth": {
@@ -3942,10 +3942,10 @@
         "salaryUS_max": 140000,
         "salaryEU_min": 55000,
         "salaryEU_max": 121000,
-        "costUS_min": 150000,
-        "costUS_max": 150000,
-        "costEU_min": 22000,
-        "costEU_max": 22000
+        "costUS_min": 48000,
+        "costUS_max": 180000,
+        "costEU_min": 2000,
+        "costEU_max": 52000
       }
     }
   }

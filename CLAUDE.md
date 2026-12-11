@@ -573,6 +573,9 @@ Each pathfinder (university, bootcamp) contains:
   - **University pathfinder:**
     - `careers.json` — Career categories and 66 subcareers with normalized schema
     - `countries.json` — Country data (13 countries)
+      - `costBreakdown.tui` = non-EU rate (what a US citizen pays); `costBreakdown.tui_eu` = EU/EEA rate, only where different. `getCountryCostTuition()` picks by `S.citizen`. 0 means free; don't use `|| null` on it
+      - `costSource` = `{url, asOf}` for the tuition figures; update `asOf` when you refresh them
+      - Keep `tuition`, `tuitionNote`, `faqs`, `free`/`need` text consistent with the numbers (last checked 2026-12)
     - `universities.json` — 578 universities with dual tuition rates (international + EU)
       - US `student_pop` = IPEDS fall 2023 degree-seeking undergrad enrollment (Urban Institute Education Data API, no key: `educationdata.urban.org/api/v1/college-university/ipeds/fall-enrollment/2023/undergraduate/race/sex/?race=99&sex=99&ftpt=99&degree_seeking=1&class_level=99`)
       - US `tuition` = out-of-state tuition+fees; `tuition_instate` / `tuition_outofstate` hold both
@@ -679,15 +682,19 @@ if(isEU && uni.tuition_eu !== undefined) {
 #### Cost Fields (numeric, USD, tuition-only)
 ```json
 {
-  "costUS_min": 140000,       // minimum 4-year US cost (tuition), numeric USD
-  "costUS_max": 160000,       // maximum 4-year US cost (tuition), numeric USD
-  "costEU_min": 8000,         // minimum 4-year EU cost (tuition), numeric USD
-  "costEU_max": 8000          // maximum 4-year EU cost (tuition), numeric USD
+  "costUS_min": 48000,        // total tuition for the whole degree path, low end
+  "costUS_max": 180000,       // total tuition for the whole degree path, high end
+  "costEU_min": 2000,
+  "costEU_max": 52000
 }
 ```
-- All values represent tuition-only (no living expenses)
-- All stored as numeric USD
-- Display via `formatMoneyRange(min, max)` → `"$140k–$160k"`
+- All values represent tuition-only (no living expenses), whole degree path (e.g. Bachelor + MD), numeric USD
+- **Computed, not hand-entered** — from `education.degrees` × annual tuition per degree type (Dec 2026):
+  - Low = required degrees at US public in-state rates; high = required + typical degrees at private rates
+  - Annual US tuition low/high: Bachelor 11,950/45,000 (College Board 2025-26); MD/DO 37,427/68,176 (AAMC 2025-26); PharmD 25,571/47,964 (AACP 2025-26); estimates: DVM 36k/70k, DDS 45k/90k, JD 30k/60k, OD 30k/54k, DPT 25k/50k, Master 13k/30k, PsyD 0/40k; PhD and Residency 0 (funded/paid)
+  - EU: $700/yr (EU citizen, Germany-type fees) to $17,400/yr (non-EU, Netherlands-type fee). MD 6 / DDS 5 / PharmD 5 / DVM 6 `eu_years` are direct entry, so no bachelor is counted in the EU path
+  - If a career's degrees change, recompute its costs with the same rule
+- Display via `formatMoneyRange(min, max)` → `"$48k–$180k"`
 - Use min/max to show range; average for category summaries
 
 #### Education Field (structured, prerequisite-aware)

@@ -3418,35 +3418,29 @@ function renderInsights(){
   if(S.citizen && S.citizen.length > 0 && S.cc.length > 0) {
     const isEU = S.citizen.includes('EU');
     
-    if(isEU && S.cc.includes('sweden')) {
-      const intlRate = 14000;
-      const savings = intlRate * 3;
-      universityInsights.push({
-        type: 'country',
-        country: 'Sweden',
-        pro: true,
-        msg: `FREE tuition as EU citizen (vs $${intlRate}/yr international)—saving ~$${savings.toLocaleString()}.`
+    // EU vs non-EU tuition savings, from countries.json (tui vs tui_eu)
+    if(isEU) {
+      S.cc.forEach(k => {
+        const cb = getCountryCostBreakdown(k);
+        if(!cb || cb.tui_eu === undefined || cb.tui_eu >= cb.tui) return;
+        const yrs = parseFloat(getCountryDuration(k)) || 3;
+        const savings = (cb.tui - cb.tui_eu) * yrs;
+        const euRate = cb.tui_eu === 0 ? 'FREE tuition' : '$' + cb.tui_eu.toLocaleString() + '/yr tuition';
+        universityInsights.push({
+          type: 'country',
+          country: getCountryName(k),
+          pro: true,
+          msg: `${euRate} as EU citizen (vs $${cb.tui.toLocaleString()}/yr non-EU)—saving ~$${savings.toLocaleString()} over ${yrs} years.`
+        });
       });
     }
-    
-    if(isEU && S.cc.includes('germany')) {
-      const intlRate = 8000;
-      const savings = intlRate * 3;
-      universityInsights.push({
-        type: 'country',
-        country: 'Germany',
-        pro: true,
-        msg: `~$350/semester vs $${intlRate}/yr international—saving ~$${savings.toLocaleString()}.`
-      });
-    }
-    
+
     if(isEU && S.cc.includes('denmark')) {
-      const savings = 6000 * 3 + 1050 * 12;
       universityInsights.push({
         type: 'country',
         country: 'Denmark',
         pro: true,
-        msg: `FREE tuition + $1,050/mo SU grant if you work 10-12 hrs/wk.`
+        msg: `~$1,050/mo SU grant on top of free tuition if you work 10-12 hrs/wk.`
       });
     }
   }

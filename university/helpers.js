@@ -122,9 +122,12 @@ function getCountryCostBreakdown(code) {
   return country?.costBreakdown || null;
 }
 
+// tui = non-EU rate; tui_eu = EU/EEA rate where it differs. 0 (free) is a real value.
 function getCountryCostTuition(code) {
   const breakdown = getCountryCostBreakdown(code);
-  return breakdown?.tui || null;
+  if (!breakdown) return null;
+  if (window.S?.citizen?.includes('EU') && breakdown.tui_eu !== undefined) return breakdown.tui_eu;
+  return breakdown.tui ?? null;
 }
 
 function getCountryCostRoom(code) {
@@ -577,7 +580,7 @@ window.S = {
   loanRepaymentYears: null
 };
 const S = window.S;
-const VERSION='v1.20.1';window.VERSION=VERSION;
+const VERSION='v1.21.0';window.VERSION=VERSION;
 document.addEventListener('DOMContentLoaded', () => {
   const b = document.getElementById('version-badge');
   if (b) b.innerText = VERSION;
