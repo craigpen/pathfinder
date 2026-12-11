@@ -14,10 +14,10 @@
     "portal": "commonapp.org",
     "costBreakdown": {
       "tui": 31880,
-      "room": 12000,
-      "books": 1200,
-      "personal": 3000,
-      "travel": 1500
+      "room": 13900,
+      "books": 1330,
+      "personal": 2430,
+      "travel": 1380
     },
     "resources": [
       {
@@ -115,6 +115,11 @@
     "costSource": {
       "url": "https://research.collegeboard.org/trends/college-pricing/highlights",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://research.collegeboard.org/media/pdf/Trends-in-College-Pricing-and-Student-Aid-2025-final_0.pdf",
+      "asOf": "2026-12",
+      "basis": "College Board Trends in College Pricing and Student Aid 2025, average 2025-26 budget for public four-year on-campus students (same for in-state and out-of-state): housing and food $13,900 (room), books and supplies $1,330 (books), other expenses $2,430 (personal), transportation $1,380 (travel). Private nonprofit four-year housing and food is $15,920."
     }
   },
   "uk": {
@@ -132,8 +137,8 @@
     "portal": "ucas.com",
     "costBreakdown": {
       "tui": 29000,
-      "room": 13000,
-      "books": 500,
+      "room": 12800,
+      "books": 490,
       "personal": 3000,
       "travel": 2500
     },
@@ -231,6 +236,11 @@
     "costSource": {
       "url": "https://www.gov.uk/graduate-visa",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.gov.uk/student-visa/money",
+      "asOf": "2026-12",
+      "basis": "UK Home Office student visa money requirement: GBP 1,203/month outside London (London GBP 1,570), x12 months. The visa counts 9 months; x12 gives a year-round budget. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "sweden": {
@@ -248,10 +258,10 @@
     "portal": "universityadmissions.se",
     "costBreakdown": {
       "tui": 13500,
-      "room": 7000,
-      "books": 600,
-      "personal": 3500,
-      "travel": 2500,
+      "room": 6300,
+      "books": 540,
+      "personal": 3200,
+      "travel": 2300,
       "tui_eu": 0
     },
     "resources": [
@@ -348,6 +358,11 @@
     "costSource": {
       "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/sweden",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.migrationsverket.se/en/you-want-to-apply/study/higher-education",
+      "asOf": "2026-12",
+      "basis": "Migrationsverket maintenance requirement for 2026 applications: SEK 10,656/month, x12. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "germany": {
@@ -365,10 +380,10 @@
     "portal": "daad.de",
     "costBreakdown": {
       "tui": 700,
-      "room": 6400,
-      "books": 580,
-      "personal": 2900,
-      "travel": 2300
+      "room": 6800,
+      "books": 610,
+      "personal": 3100,
+      "travel": 2400
     },
     "resources": [
       {
@@ -395,7 +410,7 @@
       "Browse DAAD database for English-taught or German-taught programs",
       "Decide: German-taught = plan a year for intensive German (reach B2/C1)",
       "Apply through uni-assist or directly (deadlines often July 15 for winter semester)",
-      "Arrange a blocked account ($11,904/yr) as proof of funds for student visa",
+      "Arrange a blocked account (€11,904/yr, about $12,900) as proof of funds for student visa",
       "Apply for student housing through Studierendenwerk early — long waiting lists",
       "Register at Bürgeramt (office) within 2 weeks of arrival",
       "Open a German bank account linked to your blocked account"
@@ -411,7 +426,7 @@
       },
       {
         "q": "Cost of living by city?",
-        "a": "Leipzig, Dresden, Freiburg: ~$700–900/mo. Munich, Hamburg: ~$1,100–1,400/mo. The blocked account ($11,904/yr) gives a practical budget."
+        "a": "Leipzig, Dresden, Freiburg: ~$700–900/mo. Munich, Hamburg: ~$1,100–1,400/mo. The blocked account (€11,904/yr, about $12,900) gives a practical budget."
       },
       {
         "q": "Post-graduation work?",
@@ -456,6 +471,11 @@
     "costSource": {
       "url": "https://www.thelocal.de/20260424/explained-how-much-does-it-cost-to-study-in-germany-in-2026",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.daad.de/en/studying-in-germany/living-in-germany/finances/",
+      "asOf": "2026-12",
+      "basis": "DAAD: EUR 992/month proof of funds (since 1 Jan 2025), x12 = EUR 11,904. DAAD says students need EUR 900-1,200/month. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "netherlands": {
@@ -473,10 +493,10 @@
     "portal": "studyinholland.nl",
     "costBreakdown": {
       "tui": 17400,
-      "room": 8100,
-      "books": 580,
-      "personal": 2900,
-      "travel": 2300,
+      "room": 10500,
+      "books": 530,
+      "personal": 4800,
+      "travel": 900,
       "tui_eu": 3100
     },
     "resources": [
@@ -569,6 +589,11 @@
     "costSource": {
       "url": "https://www.uu.nl/en/bachelors/general-information/how-to-apply/fees/tuition-fees",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.studyinnl.org/finances/daily-student-expenses-and-cost-of-living-in-holland",
+      "asOf": "2026-12",
+      "basis": "Study in NL (Nuffic) citing Nibud 2024 monthly budget: rent EUR 561 + groceries 244 = room; study materials 41 = books; transport 67 = travel; leisure 239 + basic health insurance 133 = personal; total EUR 1,285/month x12. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970."
     }
   },
   "france": {
@@ -586,10 +611,10 @@
     "portal": "campusfrance.org",
     "costBreakdown": {
       "tui": 3400,
-      "room": 7000,
-      "books": 460,
-      "personal": 2900,
-      "travel": 2300,
+      "room": 6200,
+      "books": 410,
+      "personal": 2600,
+      "travel": 2000,
       "tui_eu": 200
     },
     "resources": [
@@ -686,6 +711,11 @@
     "costSource": {
       "url": "https://www.u-bordeaux.fr/en/education/admissions/tuition-fees/international-non-eu-students",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.campusfrance.org/en/international-students-contribute-up-to-5-billion-euros-to-the-french-economy",
+      "asOf": "2026-12",
+      "basis": "Campus France / Kantar survey of about 10,000 international students (spring 2022): average EUR 867/month, x12. Campus France FAQ budget is EUR 600-800/month for food, transport and housing. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "italy": {
@@ -703,8 +733,8 @@
     "portal": "universitaly.it",
     "costBreakdown": {
       "tui": 1800,
-      "room": 5800,
-      "books": 460,
+      "room": 5900,
+      "books": 470,
       "personal": 2300,
       "travel": 2300,
       "tui_eu": 2300
@@ -795,6 +825,11 @@
     "costSource": {
       "url": "https://www.unipd.it/en/tuition-fees",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://ambwashingtondc.esteri.it/wp-content/uploads/2026/07/STUDY-VISA-CHECK-LIST-09.07.26.pdf",
+      "asOf": "2026-12",
+      "basis": "Italian Embassy (Washington) study visa checklist 2026-27: minimum EUR 10,179.85 per year in financial means. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "spain": {
@@ -812,10 +847,10 @@
     "portal": "universidades.gob.es",
     "costBreakdown": {
       "tui": 4500,
-      "room": 5800,
-      "books": 460,
-      "personal": 2600,
-      "travel": 2300,
+      "room": 6100,
+      "books": 480,
+      "personal": 2700,
+      "travel": 2400,
       "tui_eu": 2100
     },
     "resources": [
@@ -904,6 +939,11 @@
     "costSource": {
       "url": "https://www.uc3m.es/bachelor-degree/admission/application/enrollment/prices/non-eu",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.uc3m.es/living-madrid/need-know/social-cost-life",
+      "asOf": "2026-12",
+      "basis": "Universidad Carlos III de Madrid: EUR 600-1,200/month for housing and living in Madrid; midpoint EUR 900, x12. (Spanish visa floor is EUR 600/month, 100% of IPREM.) Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "denmark": {
@@ -921,10 +961,10 @@
     "portal": "optagelse.dk",
     "costBreakdown": {
       "tui": 12800,
-      "room": 9300,
-      "books": 580,
-      "personal": 3500,
-      "travel": 2900,
+      "room": 7400,
+      "books": 460,
+      "personal": 2800,
+      "travel": 2300,
       "tui_eu": 0
     },
     "resources": [
@@ -1009,6 +1049,11 @@
     "costSource": {
       "url": "https://education.ec.europa.eu/study-in-europe/country-profiles/denmark",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Study/Higher-Education",
+      "asOf": "2026-12",
+      "basis": "Danish Agency for International Recruitment and Integration: DKK 7,426/month (2026), capped at 12 months = DKK 89,112. Study in Denmark lists DKK 7,300-12,300/month. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "ireland": {
@@ -1026,10 +1071,10 @@
     "portal": "cao.ie",
     "costBreakdown": {
       "tui": 20900,
-      "room": 9300,
-      "books": 580,
-      "personal": 2900,
-      "travel": 2300,
+      "room": 6700,
+      "books": 420,
+      "personal": 2100,
+      "travel": 1700,
       "tui_eu": 2900
     },
     "resources": [
@@ -1118,6 +1163,11 @@
     "costSource": {
       "url": "https://www.universityofgalway.ie/student-fees/how-much/undergraduate-fees/",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.irishimmigration.ie/reminder-on-student-finance-requirements-from-30-june-2025/",
+      "asOf": "2026-12",
+      "basis": "Irish Immigration Service: EUR 10,000 per academic year, stated as the estimated cost of living for a student (from 30 June 2025). Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "canada": {
@@ -1135,10 +1185,10 @@
     "portal": "universitystudy.ca",
     "costBreakdown": {
       "tui": 30000,
-      "room": 12000,
-      "books": 580,
-      "personal": 3000,
-      "travel": 1800
+      "room": 11300,
+      "books": 550,
+      "personal": 2800,
+      "travel": 1700
     },
     "resources": [
       {
@@ -1226,6 +1276,11 @@
     "costSource": {
       "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/250910/dq250910d-eng.htm",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+      "asOf": "2026-12",
+      "basis": "IRCC study permit proof of funds, single applicant outside Quebec, applications from 1 Sep 2026: CAD 23,448/year for living costs (excludes tuition and travel). Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "no": {
@@ -1243,10 +1298,10 @@
     "portal": "studyinnorway.no",
     "costBreakdown": {
       "tui": 13000,
-      "room": 8400,
-      "books": 600,
-      "personal": 5000,
-      "travel": 3700,
+      "room": 8200,
+      "books": 580,
+      "personal": 4900,
+      "travel": 3600,
       "tui_eu": 150
     },
     "resources": [
@@ -1298,7 +1353,7 @@
       },
       {
         "q": "How do I fund living costs?",
-        "a": "Living is expensive (~$17,700/yr). Main options: Erasmus+ stipend (if you qualify), university scholarships (competitive, usually merit-based), part-time work (allow 6 months before starting), family support."
+        "a": "Living is expensive (~$17,300/yr). Main options: Erasmus+ stipend (if you qualify), university scholarships (competitive, usually merit-based), part-time work (allow 6 months before starting), family support."
       },
       {
         "q": "Can I work while studying?",
@@ -1323,13 +1378,18 @@
     "free": {
       "what": "Tuition is free at public universities for EU/EEA and Swiss students. Non-EU students have paid tuition since 2023 (about $6.5k–23k/yr).",
       "apply": "Enroll in any public university program.",
-      "notes": "Everyone pays living expenses (~$17,700/yr) plus one-time fees (visa, residence permit); non-EU students also pay tuition."
+      "notes": "Everyone pays living expenses (~$17,300/yr) plus one-time fees (visa, residence permit); non-EU students also pay tuition."
     },
     "timeline": "October–November for non-EU, February–March for EU/EEA",
     "links": [],
     "costSource": {
       "url": "https://student.oslomet.no/en/tuition-fees-for-international-students-from-outside-eu-eea",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://udi.no/en/want-to-apply/studies/studietillatelse/university-college-or-university",
+      "asOf": "2026-12",
+      "basis": "UDI study permit requirement: NOK 170,368 for a full academic year (NOK 15,488/month). Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   },
   "ch": {
@@ -1347,10 +1407,10 @@
     "portal": "swissuniversities.ch",
     "costBreakdown": {
       "tui": 4800,
-      "room": 10000,
-      "books": 700,
-      "personal": 5500,
-      "travel": 1000
+      "room": 15600,
+      "books": 1090,
+      "personal": 8600,
+      "travel": 1600
     },
     "resources": [
       {
@@ -1397,7 +1457,7 @@
       },
       {
         "q": "How expensive is Switzerland?",
-        "a": "Very expensive. Living costs are $22k–$26k/year. Tuition is reasonable ($4.8k–$5.6k/yr public) but total budget is high. Budget $27k–$31k/year minimum."
+        "a": "Very expensive. Living costs are about $23k–$30k/year (ETH Zurich suggests CHF 20,000–26,000). Tuition is reasonable ($4.8k–$5.6k/yr public) but total budget is high. Budget $28k–$36k/year in total."
       },
       {
         "q": "Can I work while studying?",
@@ -1426,13 +1486,18 @@
     "free": {
       "what": "Switzerland has affordable tuition ($4.8k–$5.6k/yr at public universities) but high living costs offset this. No tuition waivers for international students.",
       "apply": "Enroll in any public university program.",
-      "notes": "The real cost is living expenses. Total budget ~$27k–$31k/year. This is expensive compared to Germany or Austria but reasonable for quality."
+      "notes": "The real cost is living expenses. Total budget ~$28k–$36k/year. This is expensive compared to Germany or Austria but reasonable for quality."
     },
     "timeline": "December–April for fall semester, May–September for spring semester",
     "links": [],
     "costSource": {
       "url": "https://ethz.ch/students/en/studies/financial/tuition-fees.html",
       "asOf": "2026-12"
+    },
+    "livingSource": {
+      "url": "https://ethz.ch/en/studium/finanzielles.html",
+      "asOf": "2026-12",
+      "basis": "ETH Zurich: plan CHF 20,000-26,000 a year for average student living and study costs; midpoint CHF 23,000. Zurich is a high-cost city. Converted at ECB reference rates 2026-12-11 (USD per unit): EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970. Split into room/books/personal/travel in the same proportions as before; each part rounded."
     }
   }
 }
