@@ -2972,7 +2972,8 @@ function renderInsights(){
       
       // Changing program: ease from changePolicy, the how from changeMajorNote (countries.json)
       const chgLower = chg.toLowerCase();
-      const chgNote = (COUNTRIES[k] || {}).changeMajorNote;
+      const chgRaw = (COUNTRIES[k] || {}).changeMajorNote;
+      const chgNote = chgRaw ? chgRaw.charAt(0).toLowerCase() + chgRaw.slice(1) : '';
       if(chgLower.includes('difficult')){
         cons.push('Hard to change subject — ' + (chgNote || 'you commit to a subject when you apply'));
         if(S.motivations && S.motivations.includes('Independence & flexibility')) cons.push('Conflicts with flexibility motivation');
@@ -2987,13 +2988,13 @@ function renderInsights(){
       if(k !== 'us' && k !== 'canada' && S.subCareers && S.subCareers.length > 0){
         const has = re => S.subCareers.some(c => re.test(c));
         if(has(/Medicine|Dent|Pharm|Nurs/)){
-          cons.push('Medical and health degrees start straight after school in ' + countryName + ', so you choose them when you apply; places are limited and usually need top grades in biology and chemistry, often plus an entrance test');
+          cons.push('Medical and health degrees here start straight after school, so you choose them when you apply; places are limited and usually need top grades in biology and chemistry, often plus an entrance test');
         }
         if(has(/Engineering|Computer|Physics|Data Science/)){
-          cons.push(countryName + '\'s engineering, science and computing degrees usually need strong school maths (and often physics); US applicants are often asked for AP exams or similar');
+          cons.push('Engineering, science and computing degrees here usually need strong school maths (and often physics); US applicants are often asked for AP exams or similar');
         }
         if(has(/Law/)){
-          cons.push('Law is a first degree in ' + countryName + ', but it trains you for that country\'s legal system, so practising elsewhere means extra exams');
+          cons.push('Law is a first degree here, but it trains you for this country\'s legal system, so practising elsewhere means extra exams');
         }
       }
       
