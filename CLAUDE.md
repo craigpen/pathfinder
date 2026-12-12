@@ -285,6 +285,8 @@ insights.push({
    - Most complex insights go here
 
 **Rules for New Insights:**
+- ✅ **Citizenship decides work and aid rights, not where you study.** EU free movement, SU, DUO, SUSI, CROUS, CSN, Italian ISEE reductions apply to EU/EEA citizens only; say so, and show US/other students the country's graduate permit (renderInsights `graduateRoute`, countries.json `postGradOpportunities`; reviewed Dec 2026). The UK, Norway and Switzerland are not EU
+- ✅ No invented rankings or figures ("strong market", "strong programs", made-up earnings, payback years, "20–40%"). For program strength use data: `countSchoolsForCareer(countryKey, career)` counts schools on our list with the matching program. A full review of insight text in Dec 2026 (v1.29.0) removed the rest; keep it that way
 - ✅ Scholarship text per country (`scholMap` in renderInsights) describes undergraduate options for students from abroad in plain words, with no invented percentages or amounts; entries with `few: true` show as a consideration, not a strength
 - ✅ Pay figures in insight text come from careers.json via `getCareerSalaryUS` / `getCareerSalaryEU` + `formatMoneyRange`, never typed into the text (hard-coded ranges and invented payback years were removed in v1.27.4 and v1.28.2)
 - ✅ All new insights must be added to one of the four tables above

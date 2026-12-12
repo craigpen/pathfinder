@@ -131,6 +131,15 @@ function getUniversitiesByCountry(countryCode) {
   return UNIVERSITIES.filter(u => u.country === countryCode);
 }
 
+// How many schools on our list in a country offer the program that matches a career (data-based, not a judgement)
+function countSchoolsForCareer(countryKey, career) {
+  const program = (window.CAREER_TO_QS_SUBJECT || {})[career];
+  if(!program) return null;
+  const codes = {us:'us', uk:'uk', sweden:'se', germany:'de', netherlands:'nl', france:'fr', italy:'it', spain:'es', denmark:'dk', ireland:'ie', canada:'ca'};
+  const code = codes[countryKey] || countryKey;
+  return UNIVERSITIES.filter(u => u.country === code && u.programs && u.programs.includes(program)).length;
+}
+
 function getUniversitiesByProgram(program) {
   if (!program) return [];
   return UNIVERSITIES.filter(u => u.programs && u.programs.includes(program));
@@ -927,23 +936,24 @@ function renderCCTable() {
   // Vision alignment insights
   if (S.vision) {
     const eu = ['sweden', 'uk', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'no', 'ch'];
-    const hasUS = sel.some(k => k === 'us' || k === 'canada' || k === 'australia' || k === 'singapore');
+    const hasUS = sel.some(k => k === 'us' || k === 'canada');
     const hasEU = sel.some(k => eu.includes(k));
     let visionMsg = '';
+    const workNote = (S.citizen && S.citizen.includes('EU')) ? ' As an EU citizen you can work across the EU after graduating.' : ' Without EU citizenship you\'ll need a work permit to stay and work after graduating.';
 
     if (hasUS && hasEU) {
       if (S.vision === 'In the US') {
-        visionMsg = 'You prefer staying in the US long-term, but you\'ve selected EU countries. Consider if EU study aligns with your goals.';
+        visionMsg = 'You prefer staying in the US long-term, but you\'ve selected European countries. Check that US employers in your field recognise a European degree.';
       } else if (S.vision === 'In Europe') {
-        visionMsg = 'Your vision to work abroad aligns well with EU country choices.';
+        visionMsg = 'Your plan to work in Europe fits your European choices.' + workNote;
       } else if (S.vision === 'Anywhere globally') {
-        visionMsg = 'Your flexible vision works with both US and EU options. Pick based on other factors.';
+        visionMsg = 'Your flexible plan works with both US and European options. Pick based on other factors.';
       }
     } else if (hasEU && !hasUS) {
       if (S.vision === 'In the US') {
-        visionMsg = 'You prefer staying in the US, but selected only EU countries. Reconsider your country choices.';
+        visionMsg = 'You prefer staying in the US, but selected only European countries. Reconsider your country choices.';
       } else if (S.vision === 'In Europe' || S.vision === 'Anywhere globally') {
-        visionMsg = 'Studying in an EU country positions you well for European work.';
+        visionMsg = 'Studying in Europe helps you build contacts there.' + workNote;
       }
     } else if (hasUS && !hasEU) {
       if (S.vision === 'In the US' || S.vision === 'Anywhere globally') {
@@ -2044,8 +2054,8 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
   };
 
   const metrics = [
-    {label: 'Annual salary', sublabel: 'Estimated starting salary range.  An average is used for calculations', us: salaryDisplayUS, eu: salaryDisplayEU, color: 'var(--ok)'},
-    {label: 'Taxes (20% US, 22% EU)', sublabel: 'Estimated income taxes', us: usAvgSalary, eu: euAvgSalary, color: 'var(--bad)', fn: (salary, isUS) => {
+    {label: 'Annual salary', sublabel: 'Typical pay for people in this career (middle half of workers, not starting pay). The midpoint is used for calculations', us: salaryDisplayUS, eu: salaryDisplayEU, color: 'var(--ok)'},
+    {label: 'Taxes (rough: 20% US, 22% Europe)', sublabel: 'A flat rough rate; real taxes vary by country and income, and are often higher in Europe', us: usAvgSalary, eu: euAvgSalary, color: 'var(--bad)', fn: (salary, isUS) => {
       if(!salary) return '—';
       const s = parseSalary(salary);
       if(!s) return '—';
@@ -2171,14 +2181,14 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
   };
 
   const carouselRows = [
-    [labelWithSub('Annual salary', 'Estimated starting salary range.  An average is used for calculations'),
+    [labelWithSub('Annual salary', 'Typical pay for people in this career (middle half of workers, not starting pay). The midpoint is used for calculations'),
      (key) => {
        const min = key === 'us' ? sub.salaryUS_min : sub.salaryEU_min;
        const max = key === 'us' ? sub.salaryUS_max : sub.salaryEU_max;
        if(!min || !max) return '—';
        return `<span style="color:var(--ok);font-weight:600">${formatMoneyRange(min, max)}</span>`;
      }],
-    [labelWithSub('Taxes (20% US, 22% EU)', 'Estimated income taxes'),
+    [labelWithSub('Taxes (rough: 20% US, 22% Europe)', 'A flat rough rate; real taxes vary by country and income, and are often higher in Europe'),
      (key) => {
        const min = key === 'us' ? sub.salaryUS_min : sub.salaryEU_min;
        const max = key === 'us' ? sub.salaryUS_max : sub.salaryEU_max;
@@ -2242,18 +2252,18 @@ let carouselTimer=null;
 function scholarSummaryShort(k){
  const SM={
   us:{need:"Need-based grants via FAFSA/CSS.",merit:"Merit scholarships (automatic or competitive).",ext:"External scholarships: stackable awards.",free:"Public and institutional grants; COA caps apply."},
-  uk:{need:"UK universities offer bursaries/grants for international students (varies by institution); Chevening Scholarships (competitive, government-funded) cover tuition + living costs; UCAS shows aid via individual university pages.",merit:"Entrance scholarships: Russell Group universities, London School of Economics, and other top-tier institutions offer merit awards (often £3,000–£15,000/yr); check university websites for specific criteria.",ext:"Commonwealth Scholarships, British Academy awards, and subject-specific funding (e.g., AHRC for humanities). External bodies rare for undergrad; more common for postgraduate.",free:"International students rarely qualify for full tuition waivers; scholarships offset partial costs. Plan baseline of ~£15–20k/yr total cost."},
-  sweden:{need:"EU/EEA tuition is typically free.",merit:"Scholarships mainly for fee-paying non-EU/EEA.",ext:"External scholarships are limited.",free:"Tuition-free status is main lever; grants only if eligible."},
+  uk:{need:"Some universities offer bursaries to international students; amounts and rules vary by university.",merit:"A few universities offer partial entrance scholarships to international students; check each university's funding page.",ext:"Outside scholarships for international bachelor's students are rare; most UK government awards (e.g. Chevening) are for master's study.",free:"International students rarely get full tuition waivers; plan on paying the full fee (see the Costs tab)."},
+  sweden:{need:"Free tuition for EU/EEA citizens; no need-based grants for others.",merit:"Scholarships mainly for fee-paying non-EU/EEA.",ext:"External scholarships are limited.",free:"Tuition-free status is main lever; grants only if eligible."},
   germany:{need:"No US-style need packaging.",merit:"DAAD and foundations (often graduate or research).",ext:"Foundation awards vary.",free:"Low or zero tuition is main lever; some stipends exist."},
-  netherlands:{need:"Limited broad scholarships for EU/EEA.",merit:"Excellence awards often target non-EEA.",ext:"External awards are narrower.",free:"Statutory tuition; scholarships not main lever."},
-  france:{need:"CROUS and housing-related supports may apply if eligible.",merit:"Institution-specific awards.",ext:"Targeted programs (Campus France/institution).",free:"Low public tuition plus possible bursary or housing aid if eligible."},
+  netherlands:{need:"Few need-based awards; DUO student finance is for EU/EEA citizens who work part-time.",merit:"The Holland Scholarship and some university awards are for non-EEA students, usually a one-off partial amount.",ext:"External awards are narrower.",free:"Statutory tuition; scholarships not main lever."},
+  france:{need:"CROUS grants need a family that pays tax in France; international students can usually still get CAF housing aid.",merit:"Institution-specific awards.",ext:"Targeted programs (Campus France/institution).",free:"Low public tuition plus possible bursary or housing aid if eligible."},
   italy:{need:"DSU/right-to-study (ISEE) is a major lever.",merit:"University merit awards vary.",ext:"External exists; DSU/region often biggest.",free:"Fee reductions plus DSU benefits can reduce costs if eligible."},
   spain:{need:"National scholarships and financial aid exist; many are means-tested.",merit:"Some merit components and university awards exist.",ext:"Regional and private scholarships vary.",free:"Tuition support is possible through official scholarship calls."},
-  denmark:{need:"SU grant supports living costs when eligible.",merit:"Support is mostly structural rather than merit-based.",ext:"External awards are narrower.",free:"EU/EEA tuition is free; SU may require equal status and work."},
-  ireland:{need:"SUSI grants cover fees and/or maintenance when eligible.",merit:"Merit awards exist but are not the baseline.",ext:"Other supports exist; start with SUSI.",free:"Fee grants and maintenance grants depend on eligibility."},
+  denmark:{need:"The SU grant (living costs) is for Danish and some EU/EEA citizens who work part-time; not for US citizens.",merit:"Support is mostly structural rather than merit-based.",ext:"External awards are narrower.",free:"EU/EEA tuition is free; SU may require equal status and work."},
+  ireland:{need:"SUSI grants are for EU/EEA students who have lived in Ireland; not for international students.",merit:"Some universities offer partial merit scholarships to international students.",ext:"Outside awards for international bachelor's students are limited.",free:"Fee grants and maintenance grants depend on eligibility."},
   canada:{need:"Need-based support varies by institution.",merit:"Entrance scholarships are common.",ext:"EduCanada lists scholarships for non-Canadians (often exchange).",free:"Do not assume broad subsidies for international degree study."},
-  australia:{need:"Scholarships and bursaries vary by provider and program.",merit:"University scholarships for international students are common.",ext:"Government programs exist (e.g., Australia Awards; targeted).",free:"Plan baseline budget assuming full fees."},
-  singapore:{need:"Tuition Grant is a subsidy with bond for non-citizens.",merit:"University scholarships exist for high achievers.",ext:"External awards vary; check terms.",free:"Tuition Grant reduces tuition; bond obligations apply for PR/international."}
+  no:{need:"No need-based grants for students from outside the EU/EEA.",merit:"Very few scholarships for non-EU bachelor's students.",ext:"Outside awards are limited.",free:"Free for EU/EEA citizens; others pay fees since 2023."},
+  ch:{need:"Some universities offer limited need-based aid.",merit:"Merit scholarships are mostly for master's students.",ext:"Swiss Government Excellence Scholarships are for postgraduate researchers.",free:"Fees are already low; living costs are the main expense."}
  };
  const m=SM[k]||{};
  return {need:m.need||"N/A",merit:m.merit||"Varies by institution/program",ext:m.ext||"Varies by institution/program",free:m.free||(getCountryFinancialAid(k)||"Varies"),note:"Loans and work-study are excluded here. Eligibility is country- and program-specific."};
@@ -2270,7 +2280,7 @@ function fundingNextSteps(k){
   s.push("Treat funding as competitive; plan baseline budget assuming full fees.");
  } else if(k==="sweden"){
   s.push("Confirm EU/EEA tuition-free status (if applicable) and treat scholarships as upside.");
-  s.push("If pursuing grants, check CSN grant eligibility rules (exclude loans).");
+  s.push("EU/EEA citizens only: check CSN student grant rules (most US students are not eligible).");
   s.push("For fee-paying scenarios, check university scholarships and Swedish Institute constraints.");
  } else if(k==="germany"){
   s.push("Use DAAD and university pages to find competitive scholarships (often graduate/research).");
@@ -2279,9 +2289,9 @@ function fundingNextSteps(k){
  } else if(k==="netherlands"){
   s.push("Assume limited broad scholarships for EU/EEA; verify university awards by program.");
   s.push("Plan housing early; scholarships are rarely the main lever.");
-  s.push("If fee-paying/non-EEA, check NL Scholarship and university awards.");
+  s.push("If you're from outside the EEA, check the Holland Scholarship and university awards.");
  } else if(k==="france"){
-  s.push("If eligible, apply for CROUS needs-based bursary (DSE) within deadlines.");
+  s.push("If your family pays tax in France, apply for the CROUS bursary (through the DSE) on time.");
   s.push("Apply for housing aid (CAF/APL/ALS) early if eligible.");
   s.push("Check institution-specific scholarships (especially grandes ecoles).");
  } else if(k==="italy"){
@@ -2293,25 +2303,17 @@ function fundingNextSteps(k){
   s.push("Apply within the published window and respond to document requests promptly.");
   s.push("Check regional and university scholarship pages for additional awards.");
  } else if(k==="denmark"){
-  s.push("Confirm EU/EEA tuition-free status and SU eligibility if you want the state grant.");
-  s.push("If applying under EU rules, maintain qualifying work status while studying.");
-  s.push("Use SU.dk and Life in Denmark guidance to complete equal status steps.");
+  s.push("EU/EEA citizens: confirm free tuition and whether you can get the SU grant (it needs part-time work).");
+  s.push("Non-EU students: look for the government fee scholarships some universities award.");
+  s.push("Check each university's deadline; they differ for non-EU applicants.");
  } else if(k==="ireland"){
-  s.push("Use the SUSI eligibility indicator and apply early for the Student Grant Scheme.");
-  s.push("Prepare income and residency documentation for means testing.");
+  s.push("EU/EEA students resident in Ireland: use the SUSI eligibility indicator and apply early.");
+  s.push("International students: check each university's scholarship page for partial merit awards.");
   s.push("Check any institutional bursaries after you have your offer.");
  } else if(k==="canada"){
   s.push("Check each university for international entrance scholarships and application steps.");
   s.push("Use EduCanada to identify government scholarship opportunities for non-Canadians.");
   s.push("Ask admissions if awards are automatic or require a separate scholarship application.");
- } else if(k==="australia"){
-  s.push("Start with the Australian Government guidance on financial assistance and scholarship types.");
-  s.push("Check your university scholarship pages and deadlines (many are separate from admissions).");
-  s.push("If relevant, review Australia Awards and other government programs.");
- } else if(k==="singapore"){
-  s.push("Review MOE Tuition Grant Scheme requirements before accepting (includes a 3-year bond for PR/international).");
-  s.push("Apply via the tuition grant system during enrolment and complete agreement steps.");
-  s.push("Check university scholarship pages for merit awards and note any bond obligations.");
  } else {
   s.push("Check university and government pages for scholarships, grants, and waivers (loans excluded).");
   s.push("Track deadlines early; treat awards as program-specific.");
@@ -2513,8 +2515,8 @@ function generateNarrativeParagraph(monthlyPaymentMin = null, monthlyPaymentMax 
 // Detect conflicts and generate conflict-based insights
 function generateConflictInsights() {
   const insights = [];
-  if(S.inStateTuitionPref && S.inStateTuitionPref === 'Out-of-State' && S.flex && S.flex.includes('Study in the US')) {
-    insights.push({type: 'conflict', title: 'Location Awareness', msg: '💥 You want to leave NC but prefer studying in the US. Keep in mind that out-of-state universities will cost more regardless of their quality.'});
+  if(S.inStateTuitionPref === 'out-of-state-public' && S.cc && S.cc.includes('us')) {
+    insights.push({type: 'con', title: 'Out-of-State Cost', msg: '⚠️ You chose out-of-state public universities. They charge out-of-state tuition, usually far more than public universities in your home state.'});
   }
   if((S.cost === 'Critical' || S.cost === 'Balanced with other factors') && S.uniSelectivity && S.uniSelectivity.includes('Very selective')) {
     insights.push({type: 'conflict', title: 'Cost & Selectivity Tension', msg: '💥 Cost is a priority and you are targeting selective schools. Cost can offset by scholarships (need-based, merit-based, external). Focus on schools with strong aid packages.'});
@@ -2547,7 +2549,7 @@ function generateConflictInsights() {
   if(S.cc.length > 0 && S.uniSelectivity && S.uniSelectivity.length > 0 && !S.uniSelectivity.includes('Very selective')){
     if(S.postGrad === 'Only willing to pursue bachelor'){
       const expensiveCountries = [];
-      const expensiveMap = {'us': true, 'uk': true, 'canada': true, 'australia': true};
+      const expensiveMap = {'us': true, 'uk': true, 'canada': true};
       S.cc.forEach(c => {
         if(expensiveMap[c]) expensiveCountries.push(COUNTRIES[c].name);
       });
@@ -2557,7 +2559,7 @@ function generateConflictInsights() {
           insights.push({
             type: 'conflict',
             title: 'Cost & Undergraduate Degree focus',
-            msg: '💥 You\'re planning undergraduate-only study in expensive countries (' + expensiveCountries.join(', ') + '). Consider: Germany/Sweden for cost-effective undergraduate programs ($0–$3,300/yr), or plan flexible financing.'
+            msg: '💥 You\'re planning undergraduate-only study in expensive countries (' + expensiveCountries.join(', ') + '). Consider: public universities in Germany, France, Italy or Spain charge low fees even for students from outside the EU (see the Countries tab), or plan flexible financing.'
           });
         }
       }
@@ -2565,7 +2567,7 @@ function generateConflictInsights() {
   }
 
   if(S.vision === 'In the US' && (S.cc.includes('sweden') || S.cc.includes('germany') || S.cc.includes('france') || S.cc.includes('italy') || S.cc.includes('spain') || S.cc.includes('netherlands') || S.cc.includes('denmark') || S.cc.includes('ireland'))) {
-    insights.push({type: 'info', title: 'Bridging Vision & Location', msg: 'ℹ️ You want to work in the US but are exploring European universities. This may be a very cost effective path.'});
+    insights.push({type: 'info', title: 'Bridging Vision & Location', msg: 'ℹ️ You want to work in the US but are exploring European universities. Some charge low fees, but check that employers in your field recognise the degree, and plan for degrees that are 3 years and more specialised.'});
   }
   if(S.lang === 'Slower language learner' && S.languages && S.languages.length >= 2) {
     insights.push({type: 'info', title: 'Language Capability', msg: 'ℹ️ You\'ve selected multiple languages despite finding languages challenging. This shows determination—consider studying abroad where you can immerse in new languages.'});
@@ -2580,12 +2582,12 @@ function generateSelectionInsights() {
   else if(S.lang === 'Slower language learner') insights.push({type: 'con', title: 'Language Strategy', msg: '⚠️ You may encounter a language barrier in non-English programs. Look for English-taught options or plan intensive language prep. Some EU countries are much stronger than others for English degree programs.'});
 
   if(S.citizen && S.citizen.includes('US')) {
-    if(S.citizen.includes('EU')) insights.push({type: 'pro', title: 'US + EU Citizenship', msg: '✅ Free/low tuition in Sweden, Germany, Denmark. Work rights across EU.'});
+    if(S.citizen.includes('EU')) insights.push({type: 'pro', title: 'US + EU Citizenship', msg: '✅ As an EU citizen: free or low tuition in most EU countries (e.g. Sweden, Denmark, Germany) and the right to work anywhere in the EU.'});
   } else if(S.citizen && S.citizen.includes('EU')) {
-    if(!S.citizen.includes('US')) insights.push({type: 'pro', title: 'EU Citizenship Advantage', msg: '✅ Tuition-free/low-cost in EU. Work rights across 27 countries.'});
+    if(!S.citizen.includes('US')) insights.push({type: 'pro', title: 'EU Citizenship Advantage', msg: '✅ As an EU citizen: free or low tuition in most EU countries and the right to work anywhere in the EU.'});
   }
 
-  if(S.cost === 'Critical') insights.push({type: 'pro', title: 'Cost-Conscious Strategy', msg: '✅ European public universities ($0–$3,300/yr) vs US private schools ($50,000+/yr)—significant savings possible.'});
+  if(S.cost === 'Critical') insights.push({type: 'pro', title: 'Cost-Conscious Strategy', msg: '✅ Public universities in Germany, France, Italy and Spain charge low fees even for students from outside the EU, far less than US private colleges (about $45,000/yr on average)—big savings are possible.'});
 
 
 
@@ -2894,35 +2896,10 @@ function renderInsights(){
     careerFits.forEach(careerFit => {
       const careerName = careerFit.name;
 
-      // Check which selected countries have strong programs in this career field
-      const countryPrograms = [];
-      S.cc.forEach(countryKey => {
-        const country = COUNTRIES[countryKey];
-        if(country && country.n) {
-          // Only add countries that have explicitly strong programs in this field
-          if(countryKey === 'us' || countryKey === 'uk') {
-            // US and UK have strong programs in most fields
-            countryPrograms.push(country.n);
-          } else if(careerName.includes('Engineering') && (countryKey === 'germany' || countryKey === 'netherlands' || countryKey === 'sweden')) {
-            countryPrograms.push(country.n);
-          } else if(careerName.includes('Science') && (countryKey === 'germany' || countryKey === 'netherlands')) {
-            countryPrograms.push(country.n);
-          } else if(careerName.includes('Law') && (countryKey === 'uk' || countryKey === 'france')) {
-            countryPrograms.push(country.n);
-          } else if(careerName.includes('Medicine') && (countryKey === 'germany' || countryKey === 'netherlands' || countryKey === 'italy')) {
-            countryPrograms.push(country.n);
-          } else if(careerName.includes('Business') && (countryKey === 'us' || countryKey === 'uk' || countryKey === 'netherlands')) {
-            countryPrograms.push(country.n);
-          } else if(careerName.includes('Computer') && (countryKey === 'us' || countryKey === 'uk' || countryKey === 'sweden' || countryKey === 'germany')) {
-            countryPrograms.push(country.n);
-          }
-        }
-      });
-
-      // Only add context if we found countries with strong programs
-      if(countryPrograms.length > 0) {
-        const countryContext = 'Your selected countries include ' + (countryPrograms.length === 1 ? countryPrograms[0] + ', which has' : countryPrograms.join(', ') + ', which have') + ' strong programs in this field';
-        careerFit.pros.push('ℹ️ ' + countryContext);
+      // Schools on our list offering this career's program in each selected country
+      const counts = S.cc.map(ck => [getCountryName(ck), countSchoolsForCareer(ck, careerName)]).filter(([, n]) => n !== null);
+      if(counts.length > 0) {
+        careerFit.pros.push('ℹ️ Schools on our list with a matching program: ' + counts.map(([n, c]) => n + ' ' + c).join(', '));
       }
     });
   }
@@ -2939,35 +2916,34 @@ function renderInsights(){
       const chg = getCountryChangePolicy(k) || '';
       const dur = parseFloat(getCountryDuration(k)) || 4;
       
-      // Post-study work - ONLY for non-US citizens, and only if country has work visa or EU mobility
-      if(!isUSCitizen && post && (post.includes('visa') || post.includes('work') || post.includes('Work') || post.includes('mobility') || post.includes('Mobility'))){
-        // Provide detailed post-study work information based on country
-        const postStudyMap = {
-          'uk': 'Graduate visa allows 2 years of work; pathway to skilled worker visa after securing sponsorship',
-          'canada': 'Post-graduation work permit up to 3 years; pathway to permanent residency with work experience',
-          'australia': 'Graduate visa allows 1.5-3 years depending on field; strong pathway to permanent residency',
-          'sweden': 'EU mobility allows work across 27 countries; permanent residency possible after 4 years',
-          'germany': 'EU mobility allows work across 27 countries; permanent residency eligible after 5 years',
-          'netherlands': 'EU mobility allows work across 27 countries; pathway to permanent residency',
-          'france': 'EU mobility allows work across 27 countries; permanent residency eligible after 5 years',
-          'ireland': 'Graduate visa allows 2 years of work; skilled migration pathway available',
-          'spain': 'EU mobility allows work across 27 countries; permanent residency possible',
-          'italy': 'EU mobility allows work across 27 countries; permanent residency eligible after 4 years',
-          'denmark': 'EU mobility allows work across 27 countries; permanent residency possible after residence period'
-        };
-
-        const postInfo = postStudyMap[k];
-        if(postInfo){
-          pros.push('Post-study work: ' + postInfo);
-        } else {
-          pros.push('Post-study work visa available');
-        }
-
-        if(S.vision === 'In Europe' && (k === 'sweden' || k === 'germany' || k === 'netherlands' || k === 'france' || k === 'ireland' || k === 'spain' || k === 'italy' || k === 'denmark')){
-          pros.push('EU mobility supports your abroad vision directly');
-        } else if(S.vision === 'In the US' || S.vision === 'Anywhere globally'){
-          pros.push('Gain international work experience before transitioning to your target location');
-        }
+      // Post-study work: depends on citizenship. EU citizens can work anywhere in the EU/EEA/Switzerland;
+      // everyone else needs the country's graduate permit (bachelor's graduates, Dec 2026).
+      const hasEUCit = S.citizen && S.citizen.includes('EU');
+      const hasUSCit = S.citizen && S.citizen.includes('US');
+      const graduateRoute = {
+        'us': 'OPT: up to 12 months of work after graduating (up to 36 for science and tech degrees)',
+        'uk': 'Graduate Route: about 18 months of work after graduating (from 2027); after that you need an employer-sponsored visa',
+        'ireland': 'Stamp 1G: 12 months to work after a bachelor\'s',
+        'canada': 'Post-graduation work permit for up to 3 years; permanent residence is possible but competitive',
+        'netherlands': 'Orientation year: 12 months to look for work or work',
+        'sweden': '12-month permit to look for work after graduating',
+        'germany': '18-month permit to look for work after graduating',
+        'italy': '12-month permit to look for work after graduating',
+        'spain': '12-month permit to look for work after graduating',
+        'denmark': 'Establishment card: lets graduates stay to look for work or start a business',
+        'no': '1-year permit to look for work after graduating',
+        'ch': '6 months to look for a job after graduating'
+      };
+      const euWide = k !== 'us' && k !== 'uk' && k !== 'canada';
+      if(k === 'us' && hasUSCit){
+        // US citizens can work in the US; nothing to add
+      } else if(euWide && hasEUCit){
+        pros.push('After graduating: as an EU citizen you can work here and anywhere in the EU/EEA and Switzerland');
+      } else if(k === 'france'){
+        cons.push('After graduating: France has no work permit for bachelor\'s graduates from outside the EU (the job-search permit is for master\'s graduates)');
+      } else if(graduateRoute[k]){
+        pros.push('After graduating: ' + graduateRoute[k]);
+        if(euWide) pros.push('ℹ️ This permit is for ' + countryName + ' only; working elsewhere in Europe needs a new permit');
       }
       
       // Changing program: ease from changePolicy, the how from changeMajorNote (countries.json)
@@ -3070,48 +3046,31 @@ function renderInsights(){
       const countryKey = Object.keys(COUNTRIES).find(k => COUNTRIES[k].name === countryFit.name);
 
       if(countryKey) {
-        // Check which selected careers have strong representation in this country
-        const careerContext = [];
+        // Schools on our list offering each selected career's program here
         S.subCareers.forEach(careerName => {
-          // Only match careers that explicitly align with this country's strengths
-          if(countryKey === 'us' || countryKey === 'uk') {
-            careerContext.push(careerName);
-          } else if(careerName.includes('Engineering') && (countryKey === 'germany' || countryKey === 'netherlands' || countryKey === 'sweden' || countryKey === 'no')) {
-            careerContext.push(careerName);
-          } else if(careerName.includes('Science') && (countryKey === 'germany' || countryKey === 'netherlands' || countryKey === 'ch')) {
-            careerContext.push(careerName);
-          } else if(careerName.includes('Law') && (countryKey === 'uk' || countryKey === 'france')) {
-            careerContext.push(careerName);
-          } else if(careerName.includes('Medicine') && (countryKey === 'germany' || countryKey === 'netherlands' || countryKey === 'italy')) {
-            careerContext.push(careerName);
-          } else if(careerName.includes('Business') && (countryKey === 'us' || countryKey === 'uk' || countryKey === 'netherlands' || countryKey === 'ch')) {
-            careerContext.push(careerName);
-          } else if(careerName.includes('Computer') && (countryKey === 'us' || countryKey === 'uk' || countryKey === 'sweden' || countryKey === 'germany' || countryKey === 'no')) {
-            careerContext.push(careerName);
-          }
+          const n = countSchoolsForCareer(countryKey, careerName);
+          if(n === null) return;
+          if(n === 0) countryFit.cons.push('No schools on our list here offer a program for ' + careerName);
+          else countryFit.pros.push('ℹ️ ' + n + ' school' + (n === 1 ? '' : 's') + ' on our list here offer' + (n === 1 ? 's' : '') + ' a program for ' + careerName);
         });
 
-        // Add context about career-country fit (only if careers align)
-        if(careerContext.length > 0) {
-          const uniqueCareers = [...new Set(careerContext)];
-          const careerStr = uniqueCareers.length === 1 ? uniqueCareers[0] : uniqueCareers.join(', ');
-          countryFit.pros.push('ℹ️ Strong program options for your selected ' + (uniqueCareers.length === 1 ? 'career' : 'careers') + ': ' + careerStr);
-        }
-
-        // Add context about cost fit
+        // Cost fit, using the tuition this student would pay (citizenship-aware)
         if(S.cost === 'Critical') {
-          if(countryKey === 'sweden' || countryKey === 'germany' || countryKey === 'denmark' || countryKey === 'france') {
-            countryFit.pros.push('ℹ️ Aligns with cost-critical priority: low/free tuition and low cost of living');
-          } else if(countryKey === 'us' || countryKey === 'uk') {
-            countryFit.cons.push('ℹ️ Cost higher than EU options, but strong scholarship availability may help');
+          const tuiYou = Math.round(getCostTuition(countryKey) || 0);
+          if(tuiYou <= 5000) {
+            countryFit.pros.push('Fits a cost-critical plan: tuition is about $' + tuiYou.toLocaleString() + '/yr for you');
+          } else if(tuiYou >= 20000) {
+            countryFit.cons.push('Tuition is about $' + tuiYou.toLocaleString() + '/yr for you, high for a cost-critical plan; compare the lower-fee countries');
           }
         }
 
-        // Add context about vision fit
-        if(S.vision === 'In Europe' && (countryKey === 'sweden' || countryKey === 'germany' || countryKey === 'netherlands' || countryKey === 'france' || countryKey === 'italy' || countryKey === 'spain' || countryKey === 'denmark' || countryKey === 'ireland')) {
-          countryFit.pros.push('ℹ️ Supports your Europe-focused vision with EU work rights and career mobility');
-        } else if(S.vision === 'In the US' && (countryKey === 'us' || countryKey === 'canada')) {
-          countryFit.pros.push('ℹ️ Supports your US-focused vision with strong US employment pathway');
+        // Vision fit: EU work rights come from citizenship, not from where you study
+        const euWideK = countryKey !== 'us' && countryKey !== 'uk' && countryKey !== 'canada';
+        if(S.vision === 'In Europe' && euWideK) {
+          if(S.citizen && S.citizen.includes('EU')) countryFit.pros.push('ℹ️ As an EU citizen you can work across the EU after graduating');
+          else countryFit.pros.push('ℹ️ Working in Europe after graduating needs a permit: see the graduate permit above');
+        } else if(S.vision === 'In the US' && countryKey === 'us') {
+          countryFit.pros.push('ℹ️ Studying in the US fits your plan to work there');
         }
       }
     });
@@ -3212,7 +3171,7 @@ function renderInsights(){
         const livingCosts = room + personal;
         const dormTypicalCountries = ['us', 'uk', 'canada', 'ireland']; // Countries where dorms are common for undergrads
         if(livingCosts > 8000 && dormTypicalCountries.includes(k)) {
-          pros.push('Living in university dorms can reduce housing costs by 20-40% compared to private rentals');
+          pros.push('University housing (dorms) is common for first-year students here and can be cheaper than renting privately');
         }
       }
 
@@ -3229,47 +3188,7 @@ function renderInsights(){
                                  (S.subCareers.length > 0 && S.costCC.length > 0) ||
                                  (S.cc.length > 0 && S.costCC.length > 0);
 
-  // 1. CAREER-COUNTRY MATCH ANALYSIS
-  if(S.subCareers.length > 0 && S.cc.length > 0) {
-    const careerCountryMatches = [];
-    S.subCareers.forEach(career => {
-      const careerShort = career.split(' - ')[0];
-
-      S.cc.forEach(country => {
-        const sal = country === 'us' ? getCareerSalaryUS(career) : getCareerSalaryEU(career);
-        const salary = sal && sal.min && sal.max ? formatMoneyRange(sal.min, sal.max) + ' a year' + (country === 'us' ? '' : ' (European estimate)') : 'varies';
-        const countryName = COUNTRIES[country].name;
-        // Check if country has strong market for this career
-        const strongMarkets = {
-          'us': ['Engineering', 'Computer Science', 'Finance', 'Business', 'Law'],
-          'uk': ['Finance', 'Business', 'Law', 'Medicine'],
-          'germany': ['Engineering', 'Computer Science', 'Environmental Science'],
-          'canada': ['Engineering', 'Computer Science', 'Business'],
-          'netherlands': ['Engineering', 'Computer Science'],
-          'sweden': ['Engineering', 'Technology', 'Environmental Science']
-        };
-
-        const isStrong = strongMarkets[country] && strongMarkets[country].some(m => careerShort.includes(m) || m.includes(careerShort));
-        if(isStrong) {
-          careerCountryMatches.push({
-            career: careerShort,
-            country: countryName,
-            salary: salary
-          });
-        }
-      });
-    });
-
-    if(careerCountryMatches.length > 0) {
-      const match = careerCountryMatches[0];
-      crossTabInsights.push({
-        type: 'career-country',
-        title: 'Career-Country Match',
-        pros: [match.career + ' is in strong demand in ' + match.country + ', with typical salaries around ' + match.salary + '. This country is well-suited for your career choice.'],
-        cons: []
-      });
-    }
-  }
+  // (Career-country "strong market" table removed in v1.29.0: it was an invented ranking)
 
   // 2. COST-CAREER ROI ANALYSIS
   if(S.subCareers.length > 0 && S.costCC.length > 0) {
@@ -3282,15 +3201,14 @@ function renderInsights(){
         if(!salRange || !(salRange.min > 0) || !(salRange.max > 0)) return;
         const avgEarnings = Math.round((salRange.min + salRange.max) / 2);
         const totalCost = costResults.yearAfterSupportTotal || costResults.total4yr;
-        const yearlyNet = avgEarnings - (totalCost / (parseFloat(getCountryDuration(country)) || 4));
-        const payoffYears = totalCost > 0 ? Math.round(totalCost / (avgEarnings * 0.6)) : 0; // Rough estimate accounting for taxes/living
+        const ratio = totalCost / avgEarnings;
 
-        if(payoffYears > 0 && payoffYears < 20) {
+        if(totalCost > 0) {
           const countryName = getCountryName(country);
           crossTabInsights.push({
             type: 'cost-career-roi',
             title: 'Career ROI Analysis',
-            pros: [careerShort + ' degree costs ~$' + Math.round(totalCost).toLocaleString() + ' in ' + countryName + ' (with your plan). Typical graduate earnings: $' + avgEarnings.toLocaleString() + '/yr. Net ROI timeline: approximately ' + payoffYears + ' years. Based on your current financial inputs.'],
+            pros: [careerShort + ': your degree in ' + countryName + ' costs about $' + Math.round(totalCost).toLocaleString() + ' after your funding, about ' + (ratio < 1 ? 'less than one year' : ratio.toFixed(1) + ' years') + ' of typical pay in this career ($' + avgEarnings.toLocaleString() + '/yr, ' + (country === 'us' ? 'US figure' : 'European estimate') + ', before tax).'],
             cons: []
           });
         }
@@ -3298,68 +3216,7 @@ function renderInsights(){
     });
   }
 
-  // 3. PROGRAM STRUCTURE-CAREER ALIGNMENT
-  if(S.subCareers.length > 0 && S.cc.length > 0) {
-    const rigorousCareerTypes = ['Medicine', 'Engineering', 'Law', 'Architecture', 'Pharmacy'];
-    const hasRigorousCareer = S.subCareers.some(c => rigorousCareerTypes.some(t => c.includes(t)));
-
-    if(hasRigorousCareer) {
-      S.cc.forEach(country => {
-        const changePolicy = getCountryChangePolicy(country);
-        if(changePolicy) {
-          const countryName = getCountryName(country);
-          const programStructure = changePolicy.toLowerCase().includes('easy') ? 'flexible' : 'structured/rigid';
-          const alignment = programStructure === 'flexible' ? 'allows electives alongside required coursework' : 'ensures all prerequisites are covered';
-
-          crossTabInsights.push({
-            type: 'program-structure',
-            title: 'Course Requirements',
-            pros: [],
-            cons: ['Jobs in ' + S.subCareers[0].split(' - ')[0] + ' may require specific courses. ' + countryName + ' offers ' + programStructure + ' programs. Verify your chosen university offers the courses or specializations needed for your career.']
-          });
-        }
-      });
-    }
-  }
-
-  // 4. FINANCIAL PATHWAY PLANNING
-  if(S.cc.length > 0 && S.costCC.length > 0) {
-    S.cc.forEach(country => {
-      const costResults = computeCountryCostResults(country, schol, savings, work, family, rate, years);
-      if(costResults) {
-        const countryName = getCountryName(country);
-        const totalCost = costResults.yearAfterSupportTotal;
-
-        // Estimate post-study work income
-        const postStudyEarnings = {
-          'us': 0, 'uk': 3000, 'canada': 2500, 'ireland': 2800,
-          'germany': 2200, 'netherlands': 2400, 'sweden': 2600,
-          'france': 2000, 'spain': 1800, 'italy': 1600, 'denmark': 2800
-        };
-
-        const monthlyPostStudyIncome = postStudyEarnings[country] || 2000;
-        const yearsOfWork = 2; // Typical post-study work period
-        const incomeFromWork = monthlyPostStudyIncome * 12 * yearsOfWork;
-        const percentageCovered = totalCost > 0 ? Math.round((incomeFromWork / totalCost) * 100) : 0;
-
-        if(percentageCovered > 0 && percentageCovered < 100) {
-          crossTabInsights.push({
-            type: 'financial-pathway',
-            title: 'Financial Pathway',
-            pros: ['In ' + countryName + ', total cost is ~$' + Math.round(totalCost).toLocaleString() + '. Post-study work typically pays ~$' + monthlyPostStudyIncome.toLocaleString() + '/month. Working 2 years covers ~' + percentageCovered + '% of costs while building professional experience. Your scholarships/savings/work plan covers the remaining balance.'],
-            cons: []
-          });
-        } else if(percentageCovered >= 100) {
-          crossTabInsights.push({
-            type: 'financial-pathway',
-            title: 'Financial Pathway',
-            pros: ['In ' + countryName + ', post-study work earnings (~$' + monthlyPostStudyIncome.toLocaleString() + '/month for 2 years) can fully offset your education costs. Combined with your current plan, you\'ll have financial flexibility after graduation.'],
-            cons: []
-          });
-        }
-      }
-    });
-  }
+  // (Generic "Course Requirements" and invented "Financial Pathway" earnings removed in v1.29.0; Country Fit has country-specific entry notes)
 
   // FALLBACK: If no cross-tab insights generated but user made relevant selections, add a general insight
   if(crossTabInsights.length === 0 && hasCrossTabSelections) {
@@ -3501,26 +3358,8 @@ function renderInsights(){
     }
   }
 
-  // 5. Language readiness
-  if(S.lang && (S.cc.includes('germany') || S.cc.includes('france') || S.cc.includes('spain') || S.cc.includes('italy'))) {
-    if(S.lang === 'Normal language learner' || S.lang === 'Just starting') {
-      const countries = [];
-      if(S.cc.includes('germany')) countries.push('Germany');
-      if(S.cc.includes('france')) countries.push('France');
-      if(S.cc.includes('spain')) countries.push('Spain');
-      if(S.cc.includes('italy')) countries.push('Italy');
-      
-      countries.forEach(country => {
-        universityInsights.push({
-          type: 'country',
-          country: country,
-          pro: false,
-          msg: `B2+ language proficiency typical. Plan 1-2 years language prep as "${S.lang}".`
-        });
-      });
-    }
-  }
-  
+  // (5. Language readiness moved to Country Fit, which uses each country's englishBachelors and level)
+
   // 6. Work rights after graduation (EU/EEA citizens only; others need a visa, see the Transition tab)
   if(S.cc.length > 0 && S.citizen && S.citizen.includes('EU')) {
     const freeMovement = ['sweden', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'no', 'ch'];

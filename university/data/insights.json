@@ -7,7 +7,7 @@
       },
       "Tech/Engineering": {
         "align": false,
-        "msg": "Tech/Engineering isn't the typical path for creative thinkers, but they can motivation innovation in design, UX, and human-centered tech."
+        "msg": "Tech/Engineering isn't the typical path for creative thinkers, but they can drive innovation in design, UX, and human-centered tech."
       },
       "Business/Finance": {
         "align": false,
@@ -71,7 +71,7 @@
       },
       "Tech/Engineering": {
         "align": true,
-        "msg": "Tech/Engineering can motivation significant societal impact through innovation."
+        "msg": "Tech/Engineering can drive significant societal impact through innovation."
       },
       "Business/Finance": {
         "align": false,
@@ -87,43 +87,51 @@
       },
       "sweden": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
       },
       "canada": {
         "align": true,
-        "msg": "Canada study keeps you close to the US market."
+        "msg": "Canada is close to home and English-speaking, so coming back to the US is easy."
       },
       "uk": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. UK degrees are well known to US employers, though most are 3 years and more specialised than a US degree."
       },
       "germany": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
       },
       "netherlands": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
       },
       "france": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
       },
       "italy": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
       },
       "spain": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
       },
       "denmark": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
       },
       "ireland": {
         "align": false,
-        "msg": "You prefer staying in the US long-term, but studying in an EU country offers EU access if plans change."
+        "msg": "You prefer staying in the US long-term. A European degree can be a lower-cost route back to a US job, but check that US employers in your field recognise it (and it gives a US citizen no right to work in the EU)."
+      },
+      "no": {
+        "align": false,
+        "msg": "You prefer staying in the US long-term. A Norwegian degree can be a route back to a US job, but check that US employers in your field recognise it."
+      },
+      "ch": {
+        "align": false,
+        "msg": "You prefer staying in the US long-term. A Swiss degree can be a route back to a US job, but check that US employers in your field recognise it."
       }
     },
     "In Europe": {
@@ -133,43 +141,51 @@
       },
       "sweden": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
       },
       "canada": {
         "align": false,
-        "msg": "Canada doesn't position you as well for working abroad compared to EU options."
+        "msg": "Canada gives you no work route in Europe. Studying in a European country, with its graduate permit, is the more direct path."
       },
       "uk": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "The UK is not in the EU. Non-UK graduates can use the Graduate Route permit to work there (18 months for most graduates from 1 January 2027)."
       },
       "germany": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
       },
       "netherlands": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
       },
       "france": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
       },
       "italy": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
       },
       "spain": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
       },
       "denmark": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
       },
       "ireland": {
         "align": true,
-        "msg": "Studying in an EU country positions you well for European work."
+        "msg": "EU/EEA citizens can work anywhere in the EU after graduating. Others, including US citizens, need the country's graduate permit."
+      },
+      "no": {
+        "align": true,
+        "msg": "Norway is in the EEA but not the EU. Non-EU graduates can apply for a 1-year permit to look for work there."
+      },
+      "ch": {
+        "align": true,
+        "msg": "Switzerland is in neither the EU nor the EEA. Non-EU graduates get 6 months to look for a job there."
       }
     },
     "Anywhere globally": {
@@ -179,43 +195,51 @@
       },
       "sweden": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
       },
       "canada": {
         "align": true,
-        "msg": "Canada provides a flexible base for international work."
+        "msg": "After graduating you can use Canada's Post-Graduation Work Permit (up to 3 years) to work there. Work rights in Europe or elsewhere depend on each country's rules, so Canada gives no special route to Europe."
       },
       "uk": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A UK degree opens UK options, and non-UK graduates can use the Graduate Route permit (18 months for most graduates from 1 January 2027). Work rights elsewhere depend on each country's rules. Some fields license professionals by country, so check that your degree travels."
       },
       "germany": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
       },
       "netherlands": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
       },
       "france": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
       },
       "italy": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
       },
       "spain": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
       },
       "denmark": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
       },
       "ireland": {
         "align": true,
-        "msg": "Studying in an EU country opens both European and international opportunities. Certain fields have credential lock-in, so research portability."
+        "msg": "A European degree opens European options, but work rights depend on your citizenship: EU/EEA citizens can work anywhere in the EU, and others need the country's graduate permit. Some fields license professionals by country, so check that your degree travels."
+      },
+      "no": {
+        "align": true,
+        "msg": "A Norwegian degree opens Norwegian options (non-EU graduates can apply for a 1-year permit to look for work). Norway is in the EEA but not the EU, and work rights elsewhere depend on each country's rules."
+      },
+      "ch": {
+        "align": true,
+        "msg": "A Swiss degree opens Swiss options (non-EU graduates get 6 months to look for a job). Switzerland is in neither the EU nor the EEA, and work rights elsewhere depend on each country's rules."
       }
     }
   },
@@ -243,7 +267,7 @@
     "Critical factor": {
       "expensive": {
         "align": false,
-        "msg": "Cost is critical for you, but you've selected expensive countries - strongly consider EU or other ways to reduce cost."
+        "msg": "Cost is critical for you, but you've selected expensive countries - look at lower-cost countries or other ways to reduce cost. Some European countries cost much less (for non-EU students, Germany, France, Italy and Spain are the low-fee ones)."
       },
       "affordable": {
         "align": true,
@@ -291,13 +315,13 @@
       },
       "eu": {
         "align": false,
-        "msg": "As a US citizen, EU countries may charge international rates - research visa and work permit options."
+        "msg": "As a US citizen, you pay non-EU rates in most European countries - research fees, visa and work permit options."
       }
     },
     "EU": {
       "eu": {
         "align": true,
-        "msg": "As an EU citizen, EU study gives you tuition advantages and mobility."
+        "msg": "As an EU citizen, EU study gives you tuition advantages and the right to live and work in other EU countries."
       },
       "us": {
         "align": false,

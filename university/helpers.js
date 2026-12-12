@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.28.10';window.VERSION=VERSION;
+const VERSION='v1.29.0';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -1126,10 +1126,10 @@ function getLanguageInsight(country, aptitude) {
 
 function getCitizenshipInsight(country, citizenship) {
   if (!country || !citizenship) return null;
-  const countryKey = ['sweden', 'uk', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'no', 'ch'].includes(country) ? 'eu' : 'us';
-  const dualKey = 'dual_us_eu';
-  const key = countryKey === 'eu' ? dualKey : countryKey;
-  return INSIGHTS.citizenship[citizenship]?.[key];
+  // EU/EEA + Switzerland share EU-citizen rules; the UK and Canada don't, so no message there
+  const euEea = ['sweden', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'no', 'ch'];
+  const key = country === 'us' ? 'us' : euEea.includes(country) ? 'eu' : null;
+  return key ? INSIGHTS.citizenship[citizenship]?.[key] : null;
 }
 
 function getDebtInsight(selectedCountries, debtYears) {
@@ -1209,6 +1209,7 @@ function buildNarrative() {
     if (S.vision) {
       const visionMap = {
         'In the US': 'living and working in the US in 5 years',
+        'In Europe': 'living and working in Europe in 5 years',
         'Abroad': 'living and working abroad in 5 years',
         'Anywhere globally': 'living and working anywhere in 5 years'
       };
@@ -1287,7 +1288,6 @@ function updateNarrative() {
 }
 
 function validateSelections(){const issues=[];if(!S.cats||S.cats.length===0)issues.push('No careers selected');if(!S.cc||S.cc.length===0)issues.push('No countries selected');if(S.cost===null)issues.push('Cost preference not set');return issues;}
-function generateCareersInsights(){const insights=[];if(!S.cats||S.cats.length===0)return insights;if(S.motivations&&S.motivations.length>0){if(S.motivations.includes('Making real impact'))insights.push({align:true,msg:'💡 Jobs in social good, healthcare, education align with your impact motivation.'});if(S.motivations.includes('Financial security'))insights.push({align:true,msg:'💰 Tech, finance, engineering offer strong earning potential.'});if(S.motivations.includes('Creative expression'))insights.push({align:true,msg:'🎨 Creative/Arts careers support your expression needs.'});if(S.motivations.includes('Intellectual challenge'))insights.push({align:true,msg:'🧠 Research, science, advanced tech provide intellectual challenge.'})}if(S.vision==='In Europe'&&S.cats.some(c=>['tech','eng','sci'].includes(c)))insights.push({align:true,msg:'🌍 Tech/science careers are globally portable for working abroad.'});if(S.lang==='Slower language learner')insights.push({align:false,msg:'⚠️ Many international careers need multilingual skills. Consider this.'});if(S.lang==='Slower language learner'&&S.cc.some(c=>['france','spain','germany'].includes(c)))insights.push({align:false,msg:'⚠️ France/Spain/Germany often require native language skills'});return insights}function generateCountriesInsights(){const insights=[];if(!S.cc||S.cc.length===0)return insights;const eu=['sweden','uk','germany','netherlands','france','italy','spain','denmark','ireland','no','ch'];const hasEU=S.cc.some(c=>eu.includes(c));const hasUS=S.cc.some(c=>c==='us');if(S.vision==='In Europe'&&hasEU)insights.push({align:true,msg:'✅ EU countries align with your vision to work abroad in 5 years.'});if(S.vision==='In the US'&&hasEU)insights.push({align:false,msg:'⚠️ You prefer staying in the US, but selected EU countries. Reconsider alignment.'});if(S.vision==='In the US'&&!hasUS)insights.push({align:false,msg:'⚠️ You want to stay in US but haven\'t selected US universities'});if(S.cost==='Critical')insights.push({align:false,msg:'💡 Cost is critical. Compare tuition carefully across countries.'});if(S.lang==='Slower language learner'&&S.cc.some(c=>['sweden','netherlands'].includes(c)))insights.push({align:true,msg:'✅ Sweden & Netherlands offer English-taught programs.'});return insights}function generateCostsInsights(){const insights=[];if(!S.cost)return insights;if(S.cost==='Critical')insights.push({align:false,msg:'🎯 Cost is critical. Focus on scholarships and financial aid.'});else if(S.cost==='Not critical')insights.push({align:true,msg:'✅ With flexibility on cost, you have more university options'});else if(S.cost==='Balanced with other factors')insights.push({align:true,msg:'💰 Balance cost with program quality and career outcomes.'});if(S.debtYrs==='5 years')insights.push({align:true,msg:'💡 With 5-year debt tolerance, prioritize scholarships and lower-cost programs.'});return insights}function generateFilterInsights(){const insights=[];if(!S.prac||S.prac.length===0)return insights;const practiceLocation=S.prac;const careerPortability=S.subCareers.length>0;if(S.vision==='In Europe'&&careerPortability)insights.push({align:true,msg:'✅ Your portable careers support working in '+practiceLocation+' long-term.'});if(S.motivations.includes('Independence & flexibility'))insights.push({align:true,msg:'✅ Portable credentials give you the flexibility and independence you seek.'});return insights}function generateScholarshipInsights(){const insights=[];if(!S.cc||S.cc.length===0)return insights;if(S.citizen&&S.citizen.length>0){const hasEU=S.citizen.includes('EU');const hasUS=S.citizen.includes('US');if(hasEU)insights.push({align:true,msg:'✅ EU citizens often qualify for tuition-free or reduced programs in European universities.'});if(hasUS)insights.push({align:false,msg:'⚠️ As a US citizen, you typically pay international rates. Focus on merit scholarships.'})}if(S.cost==='Critical')insights.push({align:false,msg:'🎯 Cost is critical for you. Maximize scholarships and financial aid to reduce out-of-pocket costs.'});return insights}
 
 function displayTabInsights(tabName){
 // Removed - insights now shown in table columns
@@ -1509,11 +1509,6 @@ window.getCostInsight = getCostInsight;
 window.getLanguageInsight = getLanguageInsight;
 window.getCitizenshipInsight = getCitizenshipInsight;
 window.getDebtInsight = getDebtInsight;
-window.generateCareersInsights = generateCareersInsights;
-window.generateCountriesInsights = generateCountriesInsights;
-window.generateCostsInsights = generateCostsInsights;
-window.generateFilterInsights = generateFilterInsights;
-window.generateScholarshipInsights = generateScholarshipInsights;
 window.updateInsights = updateInsights;
 window.saveState = saveState;
 window.loadState = loadState;
