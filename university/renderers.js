@@ -779,12 +779,14 @@ function renderCareerTable(){
   const sel=S.subCareers;
   const el=document.getElementById('career-table');
   if(sel.length<1){el.innerHTML=guidanceMsg('Select a career to view details');return}
-  const attrs=[['Education','education'],['Market Demand','dem'],['Total Cost (US)','costUS'],['Total Cost (EU)','costEU'],['Salary (US)','salaryUS'],['Salary (EU)','salaryEU'],['Growth','growth'],['Portability','portability'],['Licensing','licensing'],['Resources',null]];
+  const attrs=[['Education','education'],['Years of study (US)','yearsUS'],['Years of study (Europe)','yearsEU'],['Market Demand','dem'],['Total tuition, whole path (US)','costUS'],['Total tuition, whole path (Europe)','costEU'],['Salary (US)','salaryUS'],['Salary (EU)','salaryEU'],['Growth','growth'],['Portability','portability'],['Licensing','licensing'],['Resources',null]];
   const rows=attrs.map(([l,a])=>[l,(f)=>{
     if(a===null){const d=getSub(f);return (d?.resources?.map(r=>`<a href="${r.url}" target="_blank">${r.title}</a>`).join(', ')||'—');}
     let v='—';
     if(a==='dem'){v=demandCell(getDemandForCareer(f));}
     else if(a==='education'){v=formatEducationSummary(getCareerEducation(f));}
+    else if(a==='yearsUS'){v=formatStudyYears(getCareerStudyYears(f,'us'));}
+    else if(a==='yearsEU'){v=formatStudyYears(getCareerStudyYears(f,'eu'));}
     else if(a==='costUS'){const range=getCareerCostUS(f);v=range?'$'+(Math.round((range.min+range.max)/2)/1000).toFixed(0)+'k Average':'—';}
     else if(a==='costEU'){const range=getCareerCostEU(f);v=range?'$'+(Math.round((range.min+range.max)/2)/1000).toFixed(0)+'k Average':'—';}
     else if(a==='salaryUS'){const d=getSub(f);if(d?.salaryNote){v=d.salaryNote;}else{const range=getCareerSalaryUS(f);v=range?'$'+(Math.round((range.min+range.max)/2)/1000).toFixed(0)+'k Average':'—';}}
@@ -801,6 +803,8 @@ function renderCareerTable(){
     let v='—';
     if(a==='dem'){v=demandCell(getDemandForCareer(f));}
     else if(a==='education'){v=formatEducationSummary(getCareerEducation(f));}
+    else if(a==='yearsUS'){v=formatStudyYears(getCareerStudyYears(f,'us'));}
+    else if(a==='yearsEU'){v=formatStudyYears(getCareerStudyYears(f,'eu'));}
     else if(a==='costUS'){const range=getCareerCostUS(f);v=range?'$'+(Math.round((range.min+range.max)/2)/1000).toFixed(0)+'k Average':'—';}
     else if(a==='costEU'){const range=getCareerCostEU(f);v=range?'$'+(Math.round((range.min+range.max)/2)/1000).toFixed(0)+'k Average':'—';}
     else if(a==='salaryUS'){const d=getSub(f);if(d?.salaryNote){v=d.salaryNote;}else{const range=getCareerSalaryUS(f);v=range?'$'+(Math.round((range.min+range.max)/2)/1000).toFixed(0)+'k Average':'—';}}
@@ -813,7 +817,8 @@ function renderCareerTable(){
     return `<div${cls}>${v}</div>`;
   }]);
   const carousel=buildCarouselHTML(carouselRows,sel,(f)=>f,'career-carousel');
-  el.innerHTML=t+carousel;
+  const costNote='<div style="font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.5">Total tuition covers every degree on the path, from cheaper public to private schools (shown as the average). Science PhDs are usually funded (no tuition, plus a small salary), and medical residencies are paid training, so they add years but not tuition.</div>';
+  el.innerHTML=t+carousel+costNote;
   setTimeout(()=>initCarousel('career-carousel'),50);
 }
 function renderFilterSubPills(){const el=document.getElementById('filter-sub-pills');if(!S.cats.length){el.innerHTML='';return}let h='';S.cats.forEach(ck=>{Object.keys(getCategorySubjects(ck)).forEach(fn=>{h+=`<div class="pill${S.subCareers.includes(fn)?' on':''}\" onclick=\"togSub('${fn}',null);renderFilterSubPills();renderFilterAnalysis()\">${fn}</div>`})});el.innerHTML=h}

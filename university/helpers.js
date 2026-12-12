@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.29.0';window.VERSION=VERSION;
+const VERSION='v1.29.1';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -794,6 +794,32 @@ function getCareerCostEU(name) {
   return { min: data.costEU_min, max: data.costEU_max };
 }
 
+// Years of study for a career's path, from education.degrees (us_years / eu_years; "3-7" ranges allowed).
+// Required degrees make the total; 'typical' degrees are reported as extra years. In Europe, MD/DDS/PharmD/DVM/JD
+// start straight after school, so the bachelor's isn't counted when one of them is required.
+function getCareerStudyYears(name, region) {
+  const edu = getCareerEducation(name);
+  if (!edu || !edu.degrees) return null;
+  const key = region === 'eu' ? 'eu_years' : 'us_years';
+  const span = v => typeof v === 'string' && v.includes('-') ? v.split('-').map(Number) : [Number(v) || 0, Number(v) || 0];
+  const direct = ['MD', 'DDS', 'PharmD', 'DVM', 'JD'];
+  const skipBachelor = region === 'eu' && edu.degrees.some(d => d.norm === 'required' && d.names.some(n => direct.includes(n)));
+  const out = {min: 0, max: 0, extraMin: 0, extraMax: 0, extraNames: []};
+  edu.degrees.forEach(d => {
+    if (skipBachelor && d.names.includes('Bachelor')) return;
+    const [lo, hi] = span(d[key]);
+    if (d.norm === 'required') { out.min += lo; out.max += hi; }
+    else if (d.norm === 'typical') { out.extraMin += lo; out.extraMax += hi; out.extraNames.push(d.names[0]); }
+  });
+  return out;
+}
+function formatStudyYears(y) {
+  if (!y) return '—';
+  const r = (a, b) => a === b ? String(a) : a + '–' + b;
+  let s = r(y.min, y.max) + ' years';
+  if (y.extraNames.length) s += ' (+' + r(y.extraMin, y.extraMax) + ' with the usual ' + y.extraNames.join(' and ') + ')';
+  return s;
+}
 function getCareerSalaryUS(name) {
   const career = getCareerByName(name);
   if (!career) return null;
@@ -1495,6 +1521,8 @@ window.getCareerEducation = getCareerEducation;
 window.getCareerCostUS = getCareerCostUS;
 window.getCareerCostEU = getCareerCostEU;
 window.getCareerSalaryUS = getCareerSalaryUS;
+window.getCareerStudyYears = getCareerStudyYears;
+window.formatStudyYears = formatStudyYears;
 window.getCareerSalaryEU = getCareerSalaryEU;
 window.getCareerGrowth = getCareerGrowth;
 window.getCareerPortability = getCareerPortability;

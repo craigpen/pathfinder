@@ -732,6 +732,7 @@ if(isEU && uni.tuition_eu !== undefined) {
   - If a career's degrees change, recompute its costs with the same rule
 - Display via `formatMoneyRange(min, max)` → `"$48k–$180k"`
 - Use min/max to show range; average for category summaries
+- Careers table rows say "Total tuition, whole path". Funded PhDs and paid residencies add years, not tuition, so careers that differ only by a PhD show the same tuition; the "Years of study" rows (`getCareerStudyYears(name, 'us'|'eu')` + `formatStudyYears`, helpers.js) show the difference. Required degrees are summed; typical ones show as "+N with the usual X"; in Europe MD/DDS/PharmD/DVM/JD skip the bachelor's (direct entry)
 
 #### Education Field (structured, prerequisite-aware)
 ```json
