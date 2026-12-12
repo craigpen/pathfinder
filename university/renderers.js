@@ -467,276 +467,6 @@ function getAvgSalary(min, max) {
   return Math.round((min + max) / 2);
 }
 
-function buildTransitionCarousel(scenarios, workTarget) {
-  const careers = window.CAREERS || {};
-  const countries = window.COUNTRIES || {};
-  const isUS = workTarget === 'US';
-
-  // Group scenarios by career
-  const careerGroups = {};
-  Object.entries(scenarios).forEach(([idx, scenario]) => {
-    const career = scenario.career;
-    if(!careerGroups[career]) careerGroups[career] = [];
-    careerGroups[career].push({idx, scenario});
-  });
-
-  // Build metric calculation functions
-  const metrics = [
-    {label: 'Annual salary', fn: (scenario) => {
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      return salRange ? formatMoneyRange(salRange.min, salRange.max) : '—';
-    }},
-    {label: 'Taxes (~20-22%)', fn: (scenario) => {
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      return `$${Math.round(salary * taxRate).toLocaleString()}`;
-    }},
-    {label: 'After-tax monthly', fn: (scenario) => {
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      const monthly = Math.round(salary * (1 - taxRate) / 12);
-      return `$${monthly.toLocaleString()}`;
-    }},
-    {label: 'Cost of living/mo', fn: (scenario) => {
-      const monthly = getMonthlyLivingCost(scenario.studyCountry);
-      if(monthly === null) return '—';
-      return `$${Math.round(monthly).toLocaleString()}`;
-    }},
-    {label: 'Monthly loan payment', fn: (scenario) => `$${Math.round(scenario.monthlyDebt).toLocaleString()}`},
-    {label: 'Debt-to-Income', fn: (scenario) => {
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      const monthly = salary * (1 - taxRate) / 12;
-      return `${(scenario.monthlyDebt / monthly * 100).toFixed(1)}%`;
-    }},
-    {label: 'Surplus/Deficit/mo', fn: (scenario) => {
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      const monthlyIncome = salary * (1 - taxRate) / 12;
-      const colMonthly = getMonthlyLivingCost(scenario.studyCountry);
-      if(colMonthly === null) return '—';
-      const surplus = monthlyIncome - colMonthly - scenario.monthlyDebt;
-      const color = surplus >= 500 ? 'var(--ok)' : surplus >= 0 ? 'var(--tx)' : 'var(--bad)';
-      return {html: `<span style="color:${color}">$${Math.round(surplus).toLocaleString()}</span>`};
-    }}
-  ];
-
-  // Custom carousel (not using .carousel-wrap/.carousel-card to avoid flex constraints)
-  // Hidden on desktop, shown on mobile via media query
-  let html = '<div style="display:none;overflow-x:auto;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;gap:12px;padding:0 12px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding:12px;margin:0 -12px" id="transition-carousel">';
-
-  Object.entries(careerGroups).forEach(([career, items]) => {
-    html += '<div style="flex:0 0 100vw;display:flex;flex-direction:column;background:#fff;border:none;border-radius:0;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;box-shadow:none;margin:0 -12px">';
-
-    // Blue career header
-    html += `<div style="background:var(--pri);color:white;text-align:center;font-weight:600;padding:8px 16px">${career}</div>`;
-
-    // Combined grid: labels | country1 [| country2] (includes flags and data)
-    const colCount = items.length + 1;
-    const gridCols = '1fr ' + Array(items.length).fill('1fr').join(' ');
-    html += `<div style="font-size:12px;line-height:1.5;display:grid;grid-template-columns:${gridCols};gap:0;padding:16px;align-items:center">`;
-
-    // Flags row
-    html += '<div></div>';
-    items.forEach(({scenario}) => {
-      const country = countries[scenario.studyCountry];
-      const flag = country ? `<img src="${country.flag}" style="height:0.9em;vertical-align:middle">` : '';
-      html += `<div style="text-align:center;font-weight:500;padding:4px;border-bottom:2px solid var(--bdr)">${flag}</div>`;
-    });
-
-    // Metric rows
-    metrics.forEach(({label, fn}) => {
-      html += `<div style="font-weight:500;font-size:11px;padding:6px 4px;border-bottom:1px solid var(--bdr)">${label}</div>`;
-      items.forEach(({scenario}) => {
-        const result = fn(scenario);
-        const content = result.html ? result.html : result;
-        html += `<div style="text-align:center;font-size:11px;padding:6px 4px;border-bottom:1px solid var(--bdr)">${content}</div>`;
-      });
-    });
-
-    html += '</div></div>';
-  });
-
-  html += '</div>';
-  html += `<div style="text-align:center;padding:8px 0;font-size:12px;color:var(--tx2)">Card 1 of ${Object.keys(careerGroups).length}</div>`;
-
-  return html;
-}
-function buildTransitionTable(scenarios, workTarget) {
-  const careers = window.CAREERS || {};
-  const countries = window.COUNTRIES || {};
-  const isUS = workTarget === 'US';
-
-  // Generate rows for metrics
-  const rows = [
-    ['Annual salary', (key) => {
-      const scenario = scenarios[key];
-      if(!scenario) return '—';
-      const sub = getSub(scenario.career);
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      return salRange ? formatMoneyRange(salRange.min, salRange.max) : '—';
-    }],
-    ['Taxes (~20-22%)', (key) => {
-      const scenario = scenarios[key];
-      if(!scenario) return '—';
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      const taxes = Math.round(salary * taxRate);
-      return `$${taxes.toLocaleString()}`;
-    }],
-    ['After-tax monthly income', (key) => {
-      const scenario = scenarios[key];
-      if(!scenario) return '—';
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      const afterTax = salary * (1 - taxRate);
-      const monthly = Math.round(afterTax / 12);
-      return `$${monthly.toLocaleString()}`;
-    }],
-    ['Cost of living/month', (key) => {
-      const scenario = scenarios[key];
-      if(!scenario) return '—';
-      const monthly = getMonthlyLivingCost(scenario.studyCountry);
-      if(monthly === null) return '—';
-      return `$${Math.round(monthly).toLocaleString()}`;
-    }],
-    ['Monthly loan payment', (key) => {
-      const scenario = scenarios[key];
-      if(!scenario) return '—';
-      const payment = scenario.monthlyDebt;
-      return `$${Math.round(payment).toLocaleString()}`;
-    }],
-    ['Debt-to-Income Ratio', (key) => {
-      const scenario = scenarios[key];
-      if(!scenario) return '—';
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      const afterTax = salary * (1 - taxRate);
-      const monthly = afterTax / 12;
-      const dti = (scenario.monthlyDebt / monthly * 100).toFixed(1);
-      return `${dti}%`;
-    }],
-    ['Surplus/Deficit/month', (key) => {
-      const scenario = scenarios[key];
-      if(!scenario) return '—';
-      const salRange = isUS ? getCareerSalaryUS(scenario.career) : getCareerSalaryEU(scenario.career);
-      if(!salRange) return '—';
-      const salary = getAvgSalary(salRange.min, salRange.max);
-      if(!salary) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
-      const afterTax = salary * (1 - taxRate);
-      const monthlyIncome = afterTax / 12;
-      const colMonthly = getMonthlyLivingCost(scenario.studyCountry);
-      if(colMonthly === null) return '—';
-      const surplus = monthlyIncome - colMonthly - scenario.monthlyDebt;
-      const color = surplus >= 500 ? 'color:var(--ok)' : surplus >= 0 ? 'color:var(--tx)' : 'color:var(--bad)';
-      return { content: `$${Math.round(surplus).toLocaleString()}`, className: `style="${color}"` };
-    }]
-  ];
-
-  // Column keys are the scenario indices
-  const columnKeys = Object.keys(scenarios);
-
-  // Build table with custom header (career colspan + flags)
-  let html = `<table class="ct" id="transition-table"><thead>`;
-
-  // Group scenarios by career to calculate colspan
-  const careerGroups = {};
-  columnKeys.forEach(key => {
-    const scenario = scenarios[key];
-    const career = scenario.career;
-    if(!careerGroups[career]) careerGroups[career] = [];
-    careerGroups[career].push(key);
-  });
-
-  // Identify last column index of each career group for border styling
-  const careerLastColumnIndex = {};
-  let currentIndex = 0;
-  Object.entries(careerGroups).forEach(([career, keys]) => {
-    careerLastColumnIndex[career] = currentIndex + keys.length - 1;
-    currentIndex += keys.length;
-  });
-
-  // Header row 1: Career names with colspan
-  html += '<tr><th></th>';
-  let addedCareers = new Set();
-  columnKeys.forEach(key => {
-    const scenario = scenarios[key];
-    const career = scenario.career;
-    if(!addedCareers.has(career)) {
-      const careerCount = careerGroups[career].length;
-      const rightBorder = careerCount < columnKeys.length && careerLastColumnIndex[career] < columnKeys.length - 1 ? 'border-right:1px solid rgba(0,0,0,0.08)' : '';
-      html += `<th class="ch" colspan="${careerCount}" style="vertical-align:middle;text-align:center;${rightBorder}">${career}</th>`;
-      addedCareers.add(career);
-    }
-  });
-  html += '</tr>';
-
-  // Header row 2: Flags
-  html += '<tr><th></th>';
-  columnKeys.forEach((key, idx) => {
-    const scenario = scenarios[key];
-    const country = countries[scenario.studyCountry];
-    const flag = country ? `<img src="${country.flag}" style="height:0.9em;vertical-align:middle">` : '';
-    const rightBorder = idx < columnKeys.length - 1 && Object.values(careerLastColumnIndex).includes(idx) ? 'border-right:1px solid rgba(0,0,0,0.08)' : '';
-    html += `<th class="ch" style="text-align:center;${rightBorder}">${flag}</th>`;
-  });
-  html += '</tr>';
-
-  html += '</thead><tbody>';
-
-  // Add data rows
-  rows.forEach(row => {
-    const [label, dataFn] = row;
-    html += '<tr><td class="al">' + label + '</td>';
-
-    columnKeys.forEach((key, idx) => {
-      let cellData = dataFn ? dataFn(key) : '—';
-      let cellClass = '';
-      let cellStyle = '';
-
-      if (typeof cellData === 'object' && cellData !== null && cellData.content !== undefined) {
-        cellClass = cellData.className ? ` class="${cellData.className}"` : '';
-        cellData = cellData.content;
-      }
-
-      // Add border to last column of each career group
-      if(idx < columnKeys.length - 1 && Object.values(careerLastColumnIndex).includes(idx)) {
-        cellStyle = ' style="border-right:1px solid rgba(0,0,0,0.08)"';
-      }
-
-      html += `<td${cellClass}${cellStyle}>${cellData}</td>`;
-    });
-
-    html += '</tr>';
-  });
-
-  html += '</tbody></table>';
-
-  return html;
-}
-
 // ===== TABLE RENDERING =====
 function renderCatTable(){
   const sel=S.cats;
@@ -2042,8 +1772,13 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
   // Make salary values available to metrics functions (either formatted string for display, or numeric for calculations)
   const salaryDisplayUS = formatMoneyRange(sub.salaryUS_min, sub.salaryUS_max);
   const salaryDisplayEU = formatMoneyRange(sub.salaryEU_min, sub.salaryEU_max);
-  const usAfterTax = usAvgSalary ? Math.round(usAvgSalary * (1 - 0.20) / 12) : 0;
-  const euAfterTax = euAvgSalary ? Math.round(euAvgSalary * (1 - 0.22) / 12) : 0;
+  // Tax + employee social contributions from OECD Taxing Wages 2025 at this salary (getTaxRate, helpers.js);
+  // Europe = average over the same countries as the living cost (euBasisCodes)
+  const usTaxRate = usAvgSalary ? getTaxRate('us', usAvgSalary) : 0;
+  const euTaxRate = euAvgSalary ? euBasisCodes.reduce((s, cc) => s + getTaxRate(cc, euAvgSalary), 0) / euBasisCodes.length : 0;
+  const usAfterTax = usAvgSalary ? Math.round(usAvgSalary * (1 - usTaxRate) / 12) : 0;
+  const euAfterTax = euAvgSalary ? Math.round(euAvgSalary * (1 - euTaxRate) / 12) : 0;
+  const taxSub = 'Income tax and employee social contributions for a single person at this pay, from OECD Taxing Wages 2025 (includes state/local tax). US ' + Math.round(usTaxRate * 100) + '%, Europe ' + Math.round(euTaxRate * 100) + '% (' + euBasis + ')';
   const usSurplus = usAfterTax - usColMonthly - monthlyDebt;
   const euSurplus = euAfterTax - euColMonthly - monthlyDebt;
 
@@ -2056,18 +1791,18 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
 
   const metrics = [
     {label: 'Annual salary', sublabel: 'Typical pay for people in this career (middle half of workers, not starting pay). The midpoint is used for calculations', us: salaryDisplayUS, eu: salaryDisplayEU, color: 'var(--ok)'},
-    {label: 'Taxes (rough: 20% US, 22% Europe)', sublabel: 'A flat rough rate; real taxes vary by country and income, and are often higher in Europe', us: usAvgSalary, eu: euAvgSalary, color: 'var(--bad)', fn: (salary, isUS) => {
+    {label: 'Taxes', sublabel: taxSub, us: usAvgSalary, eu: euAvgSalary, color: 'var(--bad)', fn: (salary, isUS) => {
       if(!salary) return '—';
       const s = parseSalary(salary);
       if(!s) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
+      const taxRate = isUS ? usTaxRate : euTaxRate;
       return `$${Math.round(s * taxRate).toLocaleString()}`;
     }},
     {label: 'Monthly income after taxes', sublabel: 'Your estimated monthly take home pay after taxes', us: usAvgSalary, eu: euAvgSalary, color: 'var(--ok)', fn: (salary, isUS) => {
       if(!salary) return '—';
       const s = parseSalary(salary);
       if(!s) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
+      const taxRate = isUS ? usTaxRate : euTaxRate;
       const monthly = Math.round(s * (1 - taxRate) / 12);
       return `$${monthly.toLocaleString()}`;
     }},
@@ -2080,7 +1815,7 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
       if(!salary) return '—';
       const s = parseSalary(salary);
       if(!s) return '—';
-      const taxRate = isUS ? 0.20 : 0.22;
+      const taxRate = isUS ? usTaxRate : euTaxRate;
       const monthly = s * (1 - taxRate) / 12;
       return `${(monthlyDebt / monthly * 100).toFixed(1)}%`;
     }},
@@ -2088,7 +1823,7 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
       if(!salary) return {label: '—', html: '—'};
       const s = parseSalary(salary);
       if(!s) return {label: '—', html: '—'};
-      const taxRate = isUS ? 0.20 : 0.22;
+      const taxRate = isUS ? usTaxRate : euTaxRate;
       const monthlyIncome = s * (1 - taxRate) / 12;
       const col = isUS ? usColMonthly : euColMonthly;
       const surplus = monthlyIncome - col - monthlyDebt;
@@ -2189,14 +1924,14 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
        if(!min || !max) return '—';
        return `<span style="color:var(--ok);font-weight:600">${formatMoneyRange(min, max)}</span>`;
      }],
-    [labelWithSub('Taxes (rough: 20% US, 22% Europe)', 'A flat rough rate; real taxes vary by country and income, and are often higher in Europe'),
+    [labelWithSub('Taxes', taxSub),
      (key) => {
        const min = key === 'us' ? sub.salaryUS_min : sub.salaryEU_min;
        const max = key === 'us' ? sub.salaryUS_max : sub.salaryEU_max;
        if(!min || !max) return '—';
        const s = getAvgSalary(min, max);
        if(!s) return '—';
-       const taxRate = key === 'us' ? 0.20 : 0.22;
+       const taxRate = key === 'us' ? usTaxRate : euTaxRate;
        return `<span style="color:var(--bad);font-weight:600">$${Math.round(s * taxRate).toLocaleString()}</span>`;
      }],
     [labelWithSub('Monthly income after taxes', 'Your estimated monthly take home pay after taxes'),
@@ -2206,7 +1941,7 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
        if(!min || !max) return '—';
        const s = getAvgSalary(min, max);
        if(!s) return '—';
-       const taxRate = key === 'us' ? 0.20 : 0.22;
+       const taxRate = key === 'us' ? usTaxRate : euTaxRate;
        const monthly = Math.round(s * (1 - taxRate) / 12);
        return `<span style="color:var(--ok);font-weight:600">$${monthly.toLocaleString()}</span>`;
      }],
@@ -2226,7 +1961,7 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
        if(!min || !max) return '—';
        const s = getAvgSalary(min, max);
        if(!s) return '—';
-       const taxRate = key === 'us' ? 0.20 : 0.22;
+       const taxRate = key === 'us' ? usTaxRate : euTaxRate;
        const monthly = s * (1 - taxRate) / 12;
        const pct = (monthlyDebt / monthly * 100).toFixed(1);
        return `<span style="color:var(--bad);font-weight:600">${pct}%</span>`;

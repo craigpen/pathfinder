@@ -1,6 +1,7 @@
 {
   "us": {
     "name": "United States",
+    "taxOECD": {"year": 2025, "avgWageUSD": 73500, "rates": {"67": 21.45, "100": 24.31, "167": 29.18}},
     "livingAfterGrad": {"monthly": 3990, "url": "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2025.xlsx", "asOf": "2026-12", "basis": "BLS Consumer Expenditure Survey 2025, one-person households: average annual spending $50,479 minus personal insurance and pensions $4,615, per month; includes health insurance; raised by CPI-U to Nov 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NDEwIDM5MDAiPjxyZWN0IHdpZHRoPSI3NDEwIiBoZWlnaHQ9IjM5MDAiIGZpbGw9IiNiMjIyMzQiLz48cGF0aCBkPSJNMCAzMDBoNzQxMG0wIDYwMEgwbTAgNjAwaDc0MTBtMCA2MDBIMG0wIDYwMGg3NDEwbTAgNjAwSDBtMCA2MDBoNzQxMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMwMCIvPjxyZWN0IHdpZHRoPSIyOTY0IiBoZWlnaHQ9IjIxMDAiIGZpbGw9IiMzYzNiNmIiLz48L3N2Zz4=",
     "tuition": "$12k–$45k/yr",
@@ -130,6 +131,7 @@
   },
   "uk": {
     "name": "United Kingdom",
+    "taxOECD": {"year": 2025, "avgWageUSD": 72500, "rates": {"67": 18.62, "100": 23.14, "167": 30.71}},
     "livingAfterGrad": {"monthly": 2710, "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook2expenditurebyincome", "asOf": "2026-12", "basis": "ONS Family Spending FYE2025, table A23, non-retired one-person households: GBP 446.90/week x 52 / 12; includes council tax; raised by CPIH to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCAzMCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjMDEyMTY5Ii8+PHBhdGggZD0iTTAgMEw2MCAzME02MCAwTDAgMzAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTMwIDB2MzBNMCAxNWg2MCIgc3Ryb2tlPSIjYzgxMDJlIiBzdHJva2Utd2lkdGg9IjQiLz48L3N2Zz4=",
     "tuition": "~$28.5k/yr (international, incl. EU)",
@@ -253,6 +255,7 @@
   },
   "sweden": {
     "name": "Sweden",
+    "taxOECD": {"year": 2025, "avgWageUSD": 53400, "rates": {"67": 19.59, "100": 22.64, "167": 32.73}},
     "livingAfterGrad": {"monthly": 2830, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2015 (no later wave), one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAyMiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjIyIiBmaWxsPSIjMDA2QUE3Ii8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjIiIHg9IjgiIGZpbGw9IiNGRkNEMDAiLz48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iNiIgeT0iOCIgZmlsbD0iI0ZGQ0QwMCIvPjwvc3ZnPg==",
     "tuition": "Free (EU) · ~$12.4k/yr (non-EU)",
@@ -381,6 +384,7 @@
   },
   "germany": {
     "name": "Germany",
+    "taxOECD": {"year": 2025, "avgWageUSD": 72200, "rates": {"67": 34.14, "100": 38.68, "167": 42.31}},
     "livingAfterGrad": {"monthly": 2520, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDMiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiMwMDAiLz48cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSIxIiB5PSIxIiBmaWxsPSIjZDAwIi8+PHJlY3Qgd2lkdGg9IjUiIGhlaWdodD0iMSIgeT0iMiIgZmlsbD0iI2ZmY2UwMCIvPjwvc3ZnPg==",
     "tuition": "Mostly free (~$650/yr semester fees)",
@@ -501,6 +505,7 @@
   },
   "netherlands": {
     "name": "Netherlands",
+    "taxOECD": {"year": 2025, "avgWageUSD": 74700, "rates": {"67": 18.34, "100": 27.86, "167": 37.23}},
     "livingAfterGrad": {"monthly": 3060, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5IDYiPjxyZWN0IHdpZHRoPSI5IiBoZWlnaHQ9IjIiIGZpbGw9IiNBRTFDMjgiLz48cmVjdCB3aWR0aD0iOSIgaGVpZ2h0PSIyIiB5PSIyIiBmaWxsPSJ3aGl0ZSIvPjxyZWN0IHdpZHRoPSI5IiBoZWlnaHQ9IjIiIHk9IjQiIGZpbGw9IiMyMTQ2OEIiLz48L3N2Zz4=",
     "tuition": "~$2.9k/yr (EU) · ~$16k/yr (non-EU)",
@@ -625,6 +630,7 @@
   },
   "france": {
     "name": "France",
+    "taxOECD": {"year": 2025, "avgWageUSD": 49700, "rates": {"67": 23.7, "100": 27.98, "167": 33.76}},
     "livingAfterGrad": {"monthly": 2290, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDIzOTUiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2VjMTQxZSIvPjwvc3ZnPg==",
     "tuition": "~$200/yr (EU) · ~$3.1k/yr (non-EU)",
@@ -753,6 +759,7 @@
   },
   "italy": {
     "name": "Italy",
+    "taxOECD": {"year": 2025, "avgWageUSD": 39600, "rates": {"67": 19.12, "100": 28.63, "167": 39.85}},
     "livingAfterGrad": {"monthly": 2350, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDkyNDYiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2NlMmIzNyIvPjwvc3ZnPg==",
     "tuition": "~$2.2k/yr (EU, income-based) · ~$1–3k/yr (non-EU)",
@@ -873,6 +880,7 @@
   },
   "spain": {
     "name": "Spain",
+    "taxOECD": {"year": 2025, "avgWageUSD": 35400, "rates": {"67": 18.86, "100": 23.54, "167": 29.72}},
     "livingAfterGrad": {"monthly": 2120, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMiA4Ij48cmVjdCB3aWR0aD0iMTIiIGhlaWdodD0iMiIgZmlsbD0iI0M2MEIxRSIvPjxyZWN0IHdpZHRoPSIxMiIgaGVpZ2h0PSI0IiB5PSIyIiBmaWxsPSIjRkZDNDAwIi8+PHJlY3Qgd2lkdGg9IjEyIiBoZWlnaHQ9IjIiIHk9IjYiIGZpbGw9IiNDNjBCMUUiLz48L3N2Zz4=",
     "tuition": "~$2k/yr (EU) · ~$1.6k–8.5k/yr (non-EU)",
@@ -989,6 +997,7 @@
   },
   "denmark": {
     "name": "Denmark",
+    "taxOECD": {"year": 2025, "avgWageUSD": 77700, "rates": {"67": 32.49, "100": 35.33, "167": 41.6}},
     "livingAfterGrad": {"monthly": 2970, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAyMiI+PHJlY3Qgd2lkdGg9IjM3IiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzgxMDJlIi8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjIiIHg9IjEyIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjM3IiBoZWlnaHQ9IjYiIHk9IjgiIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
     "tuition": "Free (EU) · ~$12k/yr (non-EU)",
@@ -1105,6 +1114,7 @@
   },
   "ireland": {
     "name": "Ireland",
+    "taxOECD": {"year": 2025, "avgWageUSD": 65200, "rates": {"67": 16.07, "100": 25.1, "167": 35.45}},
     "livingAfterGrad": {"monthly": 3170, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMxNjliNjIiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2ZmODgwMCIvPjwvc3ZnPg==",
     "tuition": "~$2.7k/yr (EU) · ~$12k–31k/yr (non-EU)",
@@ -1225,6 +1235,7 @@
   },
   "canada": {
     "name": "Canada",
+    "taxOECD": {"year": 2025, "avgWageUSD": 64400, "rates": {"67": 22.13, "100": 25.61, "167": 31.14}},
     "livingAfterGrad": {"monthly": 2780, "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110022401", "asOf": "2026-12", "basis": "Statistics Canada table 11-10-0224-01, 2023, one-person households, total current consumption per month; raised by CPI to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDMiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZjAwMDAiLz48cmVjdCB3aWR0aD0iMyIgaGVpZ2h0PSIzIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHBvbHlnb24gcG9pbnRzPSIyLjUsMC43NSAyLjksMS45NSA0LjEsMS45NSAzLjIsMi42NSAzLjYsMy44NSAyLjUsMy4xNSAxLjQsMy44NSAxLjgsMi42NSAwLjksMS45NSAyLjEsMS45NSIgZmlsbD0iI2ZmMDAwMCIvPjwvc3ZnPg==",
     "tuition": "~$29k/yr (international)",
@@ -1345,6 +1356,7 @@
   },
   "no": {
     "name": "Norway",
+    "taxOECD": {"year": 2025, "avgWageUSD": 80900, "rates": {"67": 23.49, "100": 28.12, "167": 35.14}},
     "livingAfterGrad": {"monthly": 3820, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMiAxNiI+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjZWYyYjJkIi8+PHJlY3Qgd2lkdGg9IjQiIGhlaWdodD0iMTYiIHg9IjYiIGZpbGw9IiMwMDI4NjgiLz48cmVjdCB3aWR0aD0iMjIiIGhlaWdodD0iNCIgeT0iNiIgZmlsbD0iIzAwMjg2OCIvPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjE2IiB4PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjIiIHk9IjciIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
     "tuition": "Free (EU) · ~$13.5k/yr (non-EU)",
@@ -1460,6 +1472,7 @@
   },
   "ch": {
     "name": "Switzerland",
+    "taxOECD": {"year": 2025, "avgWageUSD": 117200, "rates": {"67": 14.96, "100": 18.05, "167": 22.9}},
     "livingAfterGrad": {"monthly": 4830, "url": "https://statistik.admin.ch/de/news/2026-0498", "asOf": "2026-12", "basis": "Swiss FSO Household Budget Survey 2022-24, single persons under 65: consumption CHF 3,618.60/month plus compulsory health insurance CHF 396/month (counted, as US figures include health insurance); raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZmYwMDAwIi8+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjYiIHg9IjYiIHk9IjEzIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjAiIHg9IjEzIiB5PSI2IiBmaWxsPSIjZmZmIi8+PC9zdmc+",
     "tuition": "~$1–5k/yr",

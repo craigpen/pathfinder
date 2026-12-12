@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.30.0';window.VERSION=VERSION;
+const VERSION='v1.31.0';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -131,6 +131,22 @@ function getMonthlyLivingCost(code) {
   const l = window.COUNTRIES?.[code]?.livingAfterGrad;
   return l ? l.monthly : null;
 }
+
+// Share of gross pay lost to income tax + employee social contributions (0-1), single person, no children.
+// OECD Taxing Wages 2025 (countries.json taxOECD): rates at 67%, 100% and 167% of the country's average
+// wage; linear in between, the 67-100 slope continued below 67% (not below 0), flat above 167%.
+function getTaxRate(code, salaryUSD) {
+  const t = window.COUNTRIES?.[code]?.taxOECD;
+  if (!t || !salaryUSD) return 0.25;
+  const x = salaryUSD / t.avgWageUSD * 100;
+  const P = [[67, t.rates['67']], [100, t.rates['100']], [167, t.rates['167']]];
+  let rate;
+  if (x >= 167) rate = P[2][1];
+  else if (x >= 100) rate = P[1][1] + (P[2][1] - P[1][1]) * (x - 100) / 67;
+  else rate = P[0][1] + (P[1][1] - P[0][1]) * (x - 67) / 33;
+  return Math.max(0, rate) / 100;
+}
+window.getTaxRate = getTaxRate;
 
 // Admit rate as "12.3%" where one exists (US); otherwise the school's admission_note
 // (European schools mostly admit on grades/exams, so a single rate misleads).
