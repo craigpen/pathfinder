@@ -2991,7 +2991,7 @@ function renderInsights(){
         'us': {text: 'International students get little federal or state aid; some colleges give merit scholarships, and a few private colleges give need-based aid'},
         'uk': {text: 'Few scholarships for international students, usually a partial fee discount rather than full tuition', few: true},
         'sweden': {text: 'Free for EU citizens. Non-EU students pay fees; universities offer some fee scholarships (often part of the fee), and the main government scholarship is for master\'s students only', few: true},
-        'germany': {text: 'Tuition is already nearly free; the Deutschlandstipendium (€300/month, merit-based, any nationality) and DAAD scholarships (mostly for graduate students) can help with living costs'},
+        'germany': {text: 'Tuition is already nearly free; the Deutschlandstipendium (about $320/month, merit-based, any nationality) and DAAD scholarships (mostly for graduate students) can help with living costs'},
         'netherlands': {text: 'EU citizens pay the low statutory fee; for non-EU students some universities offer partial fee scholarships', few: true},
         'france': {text: 'Fees are low; international students can usually get government housing aid (CAF), and most national scholarships are for master\'s and PhD students'},
         'italy': {text: 'Regional scholarships (DSU), based on family income, are open to international students and can cover fees, housing and meals'},
