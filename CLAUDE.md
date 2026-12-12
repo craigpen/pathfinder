@@ -271,6 +271,7 @@ insights.push({
    - Function: `careerFits` array → `renderInsightsTable('Career Insights', ...)`
    
 2. **Country Insights** — Location/citizenship recommendations
+   - Shown as the "Country Fit" section (after Career Fit) since v1.28.4; before that `countryFits` was built but never displayed
    - Use when insight relates to specific countries, tuition, visa policy, language requirements
    - Function: `countryFits` array + `countryInsightsByCountry` (country-specific nested insights)
    

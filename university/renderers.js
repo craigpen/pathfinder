@@ -3157,9 +3157,12 @@ function renderInsights(){
 
         // Tuition - aligned tiers: Free, Inexpensive (<5k), Affordable (5-15k), Moderate (15-35k), Expensive to Very Expensive (35k+)
         const yearlyTuition = Math.round(tuition);   // costResults.tuition is already per year
-        const tuitionContext = k !== 'us' ? ' — similar to public universities in US' : '';
-        if(tuition === 0){
+        const tuitionContext = (k !== 'us' ? ' — similar to public universities in US' : '') + (schol > 0 ? ' after your scholarships' : '');
+        const stickerTuition = Math.round(getCostTuition(k) || 0);
+        if(stickerTuition === 0){
           pros.push('Tuition-free — eliminates largest cost barrier');
+        } else if(tuition === 0){
+          pros.push('Your scholarships cover the full tuition ($' + stickerTuition.toLocaleString() + '/yr)');
         } else if(yearlyTuition < 5000){
           pros.push('Inexpensive tuition ($' + yearlyTuition.toLocaleString() + '/yr)' + tuitionContext);
         } else if(yearlyTuition < 15000){
@@ -3174,7 +3177,9 @@ function renderInsights(){
         // Use yearAfterSupportTotal (cost after scholarships/savings/work applied) for consistency with Costs tab
         const adjustedCost = yearAfterSupportTotal;
         const costLabel = progDuration !== 4 ? progDuration + '-year' : '4-year';
-        if(adjustedCost < 50000){
+        if(adjustedCost === 0){
+          pros.push('Your savings, scholarships and income cover the full ' + costLabel + ' cost');
+        } else if(adjustedCost < 50000){
           pros.push('Total ' + costLabel + ' cost: inexpensive ($' + Math.round(adjustedCost/progDuration).toLocaleString() + '/yr average)');
         } else if(adjustedCost < 100000){
           pros.push('Total ' + costLabel + ' cost: affordable ($' + Math.round(adjustedCost/progDuration).toLocaleString() + '/yr average)');
@@ -3703,6 +3708,13 @@ function renderInsights(){
       html += '</tbody></table></div></div>';
     }
 
+    // SECTION 2b: COUNTRY FIT (language, scholarships, degree length, career context per study country)
+    if(countryFits.length > 0){
+      html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Country Fit</h2>';
+      html += '<div style="font-size:13px;color:var(--tx2);margin-bottom:10px;line-height:1.5">How each country you are considering fits your plans: language, scholarships and degree length. Adjust your choices on the various tabs to refine these insights.</div>';
+      html += renderInsightsTable('', '', 'Country', countryFits, 'countryfit-carousel');
+    }
+
     // SECTION 3: FINANCIAL IMPACT
     if(costAnalysis.length > 0 || universityInsights.length > 0){
       html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Country &amp; Cost Fit</h2>';
@@ -3749,6 +3761,7 @@ function renderInsights(){
     if(document.getElementById('conflicts-carousel')) initCarousel('conflicts-carousel', '.insights-carousel-container');
     if(document.getElementById('bestfits-carousel')) initCarousel('bestfits-carousel', '.insights-carousel-container');
     if(document.getElementById('cost-carousel')) initCarousel('cost-carousel', '.insights-carousel-container');
+    if(document.getElementById('countryfit-carousel')) initCarousel('countryfit-carousel', '.insights-carousel-container');
   }, 50);
 }
 
