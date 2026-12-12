@@ -67,7 +67,7 @@ ALIAS = {
 # (the rate countries.json uses for its EUR figures), rounded to the nearest $100.
 # tuition = fee for non-EU students; tuition_eu = fee for EU students (same where the school doesn't distinguish).
 # 'extra' = programs the school's own fee table lists that EHESO's field sizes can't show (Dentistry).
-FX = 1.15
+FX = 1.082  # ECB reference rate, 2026-12-11
 PRIVATE = {
     # https://www.unibocconi.it/en/current-students/fees/bsc-and-law-programs (2026-27: EUR 17,000, one fee for BSc and Law; checked 2026-12-11)
     'Università Bocconi': {'eur': 17000, 'eur_eu': 17000, 'note': '(private: same for all)'},

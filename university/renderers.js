@@ -503,9 +503,8 @@ function buildTransitionCarousel(scenarios, workTarget) {
       return `$${monthly.toLocaleString()}`;
     }},
     {label: 'Cost of living/mo', fn: (scenario) => {
-      const country = countries[scenario.studyCountry];
-      if(!country || !country.costBreakdown) return '—';
-      const monthly = (country.costBreakdown.room + country.costBreakdown.personal + country.costBreakdown.travel) / 12;
+      const monthly = getMonthlyLivingCost(scenario.studyCountry);
+      if(monthly === null) return '—';
       return `$${Math.round(monthly).toLocaleString()}`;
     }},
     {label: 'Monthly loan payment', fn: (scenario) => `$${Math.round(scenario.monthlyDebt).toLocaleString()}`},
@@ -525,9 +524,8 @@ function buildTransitionCarousel(scenarios, workTarget) {
       if(!salary) return '—';
       const taxRate = isUS ? 0.20 : 0.22;
       const monthlyIncome = salary * (1 - taxRate) / 12;
-      const country = countries[scenario.studyCountry];
-      if(!country || !country.costBreakdown) return '—';
-      const colMonthly = (country.costBreakdown.room + country.costBreakdown.personal + country.costBreakdown.travel) / 12;
+      const colMonthly = getMonthlyLivingCost(scenario.studyCountry);
+      if(colMonthly === null) return '—';
       const surplus = monthlyIncome - colMonthly - scenario.monthlyDebt;
       const color = surplus >= 500 ? 'var(--ok)' : surplus >= 0 ? 'var(--tx)' : 'var(--bad)';
       return {html: `<span style="color:${color}">$${Math.round(surplus).toLocaleString()}</span>`};
@@ -615,11 +613,8 @@ function buildTransitionTable(scenarios, workTarget) {
     ['Cost of living/month', (key) => {
       const scenario = scenarios[key];
       if(!scenario) return '—';
-      const cc = scenario.studyCountry;
-      const country = countries[cc];
-      if(!country || !country.costBreakdown) return '—';
-      const col = country.costBreakdown;
-      const monthly = (col.room + col.books + col.personal) / 12;
+      const monthly = getMonthlyLivingCost(scenario.studyCountry);
+      if(monthly === null) return '—';
       return `$${Math.round(monthly).toLocaleString()}`;
     }],
     ['Monthly loan payment', (key) => {
@@ -651,11 +646,8 @@ function buildTransitionTable(scenarios, workTarget) {
       const taxRate = isUS ? 0.20 : 0.22;
       const afterTax = salary * (1 - taxRate);
       const monthlyIncome = afterTax / 12;
-      const cc = scenario.studyCountry;
-      const country = countries[cc];
-      if(!country || !country.costBreakdown) return '—';
-      const col = country.costBreakdown;
-      const colMonthly = (col.room + col.books + col.personal) / 12;
+      const colMonthly = getMonthlyLivingCost(scenario.studyCountry);
+      if(colMonthly === null) return '—';
       const surplus = monthlyIncome - colMonthly - scenario.monthlyDebt;
       const color = surplus >= 500 ? 'color:var(--ok)' : surplus >= 0 ? 'color:var(--tx)' : 'color:var(--bad)';
       return { content: `$${Math.round(surplus).toLocaleString()}`, className: `style="${color}"` };
@@ -2030,15 +2022,13 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
   const monthlyDebt = costData.monthlyPayment;
 
   // Cost of living varies by work location
-  const usBreakdown = countries['us'].costBreakdown || {room: 0, personal: 0, travel: 0};
-  const usColMonthly = Math.round((usBreakdown.room + usBreakdown.personal + usBreakdown.travel) / 12);
+  const usColMonthly = Math.round(getMonthlyLivingCost('us') || 0);
 
   // EU COL: average of selected EU countries from Costs tab
   const euCountries = (S.cc || []).filter(cc => cc !== 'us');
   let euColTotal = 0;
   euCountries.forEach(cc => {
-    const breakdown = countries[cc].costBreakdown || {room: 0, personal: 0, travel: 0};
-    euColTotal += (breakdown.room + breakdown.personal + breakdown.travel) / 12;
+    euColTotal += getMonthlyLivingCost(cc) || 0;
   });
   const euColMonthly = euCountries.length > 0 ? Math.round(euColTotal / euCountries.length) : 0;
 
@@ -3059,31 +3049,29 @@ function renderInsights(){
       }
       
       // Scholarships - add availability info for all countries
+      // Undergraduate scholarships for students from outside the country (no invented percentages; see CLAUDE.md)
       const scholMap = {
-        'us': {info: 'Merit + need-based scholarships', pct: '80% of international undergrads receive aid', coverage: 'typically 10-40% of tuition'},
-        'uk': {info: 'Limited merit scholarships for internationals', pct: '5-15% of intl undergrads', coverage: 'typically 25-50% of tuition'},
-        'sweden': {info: 'Tuition-free for all; limited merit scholarships', pct: '~3% receive additional merit aid', coverage: 'living expenses only (~$12K/yr)'},
-        'germany': {info: 'DAAD + foundation scholarships', pct: '10-20% of intl undergrads', coverage: 'typically 50-100% of tuition + living'},
-        'netherlands': {info: 'Limited merit; low tuition main advantage', pct: '5-10% receive scholarships', coverage: 'living expenses + tuition support'},
-        'france': {info: 'CROUS + housing aid; limited merit scholarships', pct: '8-12% of intl undergrads', coverage: 'typically housing/living (~$6-8K/yr)'},
-        'italy': {info: 'Regional scholarships + housing aid; means-tested', pct: '5-8% of intl undergrads', coverage: 'typically $3.3-5.5K annually'},
-        'spain': {info: 'National + regional scholarships; merit + need', pct: '10-15% of intl undergrads', coverage: 'typically $3.3-6.6K annually'},
-        'denmark': {info: 'Tuition-free; SU grants if work 10-12 hrs/week', pct: '~100% can access via work', coverage: 'living expenses (~$1K/month)'},
-        'ireland': {info: 'SUSI grants + merit scholarships', pct: '20-30% of intl undergrads', coverage: 'typically 25-75% of tuition'},
-        'canada': {info: 'Merit scholarships common; co-op work earnings', pct: '30-50% receive merit aid', coverage: 'typically 15-50% of tuition; co-op adds $8-12K/yr'},
-        'no': {info: 'Tuition-free for all; limited merit scholarships', pct: '~5% receive merit aid', coverage: 'living expenses only (~$13K/yr)'},
-        'ch': {info: 'Low tuition (~$1K/yr); Swiss Excellence + merit scholarships', pct: '~8-12% receive merit aid', coverage: 'CHF 5K-25K/yr tuition + living support'}
+        'us': {text: 'International students get little federal or state aid; some colleges give merit scholarships, and a few private colleges give need-based aid'},
+        'uk': {text: 'Few scholarships for international students, usually a partial fee discount rather than full tuition', few: true},
+        'sweden': {text: 'Free for EU citizens. Non-EU students pay fees; universities offer some fee scholarships (often part of the fee), and the main government scholarship is for master\'s students only', few: true},
+        'germany': {text: 'Tuition is already nearly free; the Deutschlandstipendium (€300/month, merit-based, any nationality) and DAAD scholarships (mostly for graduate students) can help with living costs'},
+        'netherlands': {text: 'EU citizens pay the low statutory fee; for non-EU students some universities offer partial fee scholarships', few: true},
+        'france': {text: 'Fees are low; international students can usually get government housing aid (CAF), and most national scholarships are for master\'s and PhD students'},
+        'italy': {text: 'Regional scholarships (DSU), based on family income, are open to international students and can cover fees, housing and meals'},
+        'spain': {text: 'Government scholarships usually need residence in Spain, so non-EU undergraduates have few options beyond the occasional university scholarship', few: true},
+        'denmark': {text: 'Free for EU citizens, who can also get the SU grant if they work 10-12 hours a week. Non-EU students pay fees, with a few government fee scholarships at some universities', few: true},
+        'ireland': {text: 'SUSI grants are only for EU students who have lived in Ireland; international students can apply for partial merit scholarships at some universities', few: true},
+        'canada': {text: 'Many universities give international students entrance scholarships, often a one-time or partial amount; co-op programs add paid work terms'},
+        'no': {text: 'Free for EU citizens. Non-EU students have paid fees since 2023, and very few scholarships exist for them', few: true},
+        'ch': {text: 'Fees are already low; government scholarships are for researchers, and university aid for bachelor\'s students is limited and need-based'}
       };
       const scholInfo = scholMap[k];
       if(scholInfo){
-        pros.push('Scholarships: ' + scholInfo.info);
-        // Only show international-specific percentage for non-US countries or non-US citizens
         const isUSCitizen = S.citizen && S.citizen.includes('US');
-        if(k !== 'us' || !isUSCitizen) {
-          pros.push('Realistic availability: ' + scholInfo.pct + ' — typically covers ' + scholInfo.coverage);
+        if(k === 'us' && isUSCitizen) {
+          pros.push('As a US citizen: federal, state and college aid based on your FAFSA');
         } else {
-          // For US citizens in US - show domestic context
-          pros.push('As a US citizen: Federal aid, state aid, institutional aid available based on FAFSA');
+          (scholInfo.few ? cons : pros).push('Scholarships: ' + scholInfo.text);
         }
       }
       

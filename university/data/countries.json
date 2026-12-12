@@ -125,8 +125,8 @@
   "uk": {
     "name": "United Kingdom",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCAzMCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjMDEyMTY5Ii8+PHBhdGggZD0iTTAgMEw2MCAzME02MCAwTDAgMzAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTMwIDB2MzBNMCAxNWg2MCIgc3Ryb2tlPSIjYzgxMDJlIiBzdHJva2Utd2lkdGg9IjQiLz48L3N2Zz4=",
-    "tuition": "~$29k/yr (international, incl. EU)",
-    "tuitionNote": "International students (EU citizens included since Brexit) pay about £11,400–£38,000/yr, typically ~£22,000 (~$29k); medicine and top London universities cost more. Irish citizens pay home fees.",
+    "tuition": "~$28.5k/yr (international, incl. EU)",
+    "tuitionNote": "International students (EU citizens included since Brexit) pay about £11,400–£38,000/yr, typically ~£22,000 (~$28.5k); medicine and top London universities cost more. Irish citizens pay home fees.",
     "duration": "3",
     "language": "English",
     "changePolicy": "Difficult — you commit at application",
@@ -136,7 +136,7 @@
     "culture": "College system, tutorials, independent study, pub culture",
     "portal": "ucas.com",
     "costBreakdown": {
-      "tui": 29000,
+      "tui": 28500,
       "room": 12800,
       "books": 490,
       "personal": 3000,
@@ -191,7 +191,7 @@
       },
       {
         "q": "International cost vs US?",
-        "a": "A 3-year degree at ~$29k/yr is about $87k in tuition, versus ~$128k for 4 years at a US public university out of state or ~$180k at a US private one."
+        "a": "A 3-year degree at ~$28.5k/yr is about $85k in tuition, versus ~$128k for 4 years at a US public university out of state or ~$180k at a US private one."
       }
     ],
     "need": {
@@ -210,7 +210,7 @@
       "notes": "External scholarships for undergrad internationals are rare. More opportunities for postgraduate study."
     },
     "free": {
-      "what": "No free tuition for international students (EU citizens included). Tuition is about $15,000–50,000/yr, typically ~$29k. Scholarships can reduce this; Chevening is the main full-funding option. The 3-year degree keeps total cost lower than in the US.",
+      "what": "No free tuition for international students (EU citizens included). Tuition is about $15,000–49,000/yr, typically ~$28.5k. Scholarships can reduce this; Chevening is the main full-funding option. The 3-year degree keeps total cost lower than in the US.",
       "apply": "Apply for scholarships (above). Consider student loans from home country if available. Work part-time (students can work 20 hrs/wk during term).",
       "notes": "Part-time work (minimum wage ~$14.50/hr) can offset ~$6,400–8,900/yr in living costs over the year."
     },
@@ -246,8 +246,8 @@
   "sweden": {
     "name": "Sweden",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAyMiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjIyIiBmaWxsPSIjMDA2QUE3Ii8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjIiIHg9IjgiIGZpbGw9IiNGRkNEMDAiLz48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iNiIgeT0iOCIgZmlsbD0iI0ZGQ0QwMCIvPjwvc3ZnPg==",
-    "tuition": "Free (EU) · ~$13.5k/yr (non-EU)",
-    "tuitionNote": "Free for EU/EEA and Swiss citizens. Non-EU students pay SEK 80,000–295,000/yr, average about SEK 129,000 (~$13.5k), plus a SEK 900 application fee.",
+    "tuition": "Free (EU) · ~$12.4k/yr (non-EU)",
+    "tuitionNote": "Free for EU/EEA and Swiss citizens. Non-EU students pay SEK 80,000–295,000/yr, average about SEK 129,000 (~$12.4k), plus a SEK 900 application fee.",
     "duration": "3",
     "language": "Some English programs; Swedish helps",
     "changePolicy": "Difficult — locked into program",
@@ -257,7 +257,7 @@
     "culture": "Independent, student nations (social clubs), fika culture, equality-focused",
     "portal": "universityadmissions.se",
     "costBreakdown": {
-      "tui": 13500,
+      "tui": 12400,
       "room": 6300,
       "books": 540,
       "personal": 3200,
@@ -368,7 +368,7 @@
   "germany": {
     "name": "Germany",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDMiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiMwMDAiLz48cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSIxIiB5PSIxIiBmaWxsPSIjZDAwIi8+PHJlY3Qgd2lkdGg9IjUiIGhlaWdodD0iMSIgeT0iMiIgZmlsbD0iI2ZmY2UwMCIvPjwvc3ZnPg==",
-    "tuition": "Mostly free (~$700/yr semester fees)",
+    "tuition": "Mostly free (~$650/yr semester fees)",
     "tuitionNote": "Public universities are tuition-free for most students, including non-EU, in 15 of 16 states; you pay a semester fee of about €150–400 (often includes a transit pass). Exceptions for non-EU students: Baden-Württemberg charges €1,500/semester and TUM (Munich) charges €2,000–6,000/semester.",
     "duration": "3",
     "language": "Growing English options; German typical",
@@ -379,7 +379,7 @@
     "culture": "Independent study, research-oriented, affordable student cities, beer gardens",
     "portal": "daad.de",
     "costBreakdown": {
-      "tui": 700,
+      "tui": 650,
       "room": 6800,
       "books": 610,
       "personal": 3100,
@@ -481,8 +481,8 @@
   "netherlands": {
     "name": "Netherlands",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5IDYiPjxyZWN0IHdpZHRoPSI5IiBoZWlnaHQ9IjIiIGZpbGw9IiNBRTFDMjgiLz48cmVjdCB3aWR0aD0iOSIgaGVpZ2h0PSIyIiB5PSIyIiBmaWxsPSJ3aGl0ZSIvPjxyZWN0IHdpZHRoPSI5IiBoZWlnaHQ9IjIiIHk9IjQiIGZpbGw9IiMyMTQ2OEIiLz48L3N2Zz4=",
-    "tuition": "~$3.1k/yr (EU) · ~$17k/yr (non-EU)",
-    "tuitionNote": "EU/EEA and Swiss students pay the statutory fee: €2,694 for 2026-27 (~$3.1k). Non-EU students pay an institutional fee, typically €12,300–18,400/yr (~$14k–21k); medicine and some programmes cost up to ~€35,000.",
+    "tuition": "~$2.9k/yr (EU) · ~$16k/yr (non-EU)",
+    "tuitionNote": "EU/EEA and Swiss students pay the statutory fee: €2,694 for 2026-27 (~$2.9k). Non-EU students pay an institutional fee, typically €12,300–18,400/yr (~$13k–20k); medicine and some programmes cost up to ~€35,000.",
     "duration": "3",
     "language": "Many programs in English",
     "changePolicy": "Difficult",
@@ -492,12 +492,12 @@
     "culture": "International atmosphere, cycling everywhere, direct communication",
     "portal": "studyinholland.nl",
     "costBreakdown": {
-      "tui": 17400,
+      "tui": 16400,
       "room": 10500,
       "books": 530,
       "personal": 4800,
       "travel": 900,
-      "tui_eu": 3100
+      "tui_eu": 2900
     },
     "resources": [
       {
@@ -599,7 +599,7 @@
   "france": {
     "name": "France",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDIzOTUiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2VjMTQxZSIvPjwvc3ZnPg==",
-    "tuition": "~$200/yr (EU) · ~$3.4k/yr (non-EU)",
+    "tuition": "~$200/yr (EU) · ~$3.1k/yr (non-EU)",
     "tuitionNote": "Public universities 2026-27: €178/yr for a bachelor (licence) for EU students; €2,902/yr for non-EU students. Since 2026 most universities can no longer waive the non-EU fee. Grandes écoles and private schools cost more.",
     "duration": "3",
     "language": "French typical; some English programs",
@@ -610,7 +610,7 @@
     "culture": "Intellectual tradition, café culture, long lunches, rich history",
     "portal": "campusfrance.org",
     "costBreakdown": {
-      "tui": 3400,
+      "tui": 3100,
       "room": 6200,
       "books": 410,
       "personal": 2600,
@@ -721,7 +721,7 @@
   "italy": {
     "name": "Italy",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDkyNDYiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2NlMmIzNyIvPjwvc3ZnPg==",
-    "tuition": "~$2.3k/yr (EU, income-based) · ~$1–3k/yr (non-EU)",
+    "tuition": "~$2.2k/yr (EU, income-based) · ~$1–3k/yr (non-EU)",
     "tuitionNote": "EU students pay on an income (ISEE) scale, from near zero up to ~€4,000/yr. Non-EU students whose family lives abroad usually pay a flat fee of about €700–2,900/yr, depending on the university and home country.",
     "duration": "3",
     "language": "Italian typical; some English options",
@@ -732,12 +732,12 @@
     "culture": "Historic universities (Bologna 1088), social life, regional food",
     "portal": "universitaly.it",
     "costBreakdown": {
-      "tui": 1800,
+      "tui": 1700,
       "room": 5900,
       "books": 470,
       "personal": 2300,
       "travel": 2300,
-      "tui_eu": 2300
+      "tui_eu": 2200
     },
     "resources": [
       {
@@ -835,7 +835,7 @@
   "spain": {
     "name": "Spain",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMiA4Ij48cmVjdCB3aWR0aD0iMTIiIGhlaWdodD0iMiIgZmlsbD0iI0M2MEIxRSIvPjxyZWN0IHdpZHRoPSIxMiIgaGVpZ2h0PSI0IiB5PSIyIiBmaWxsPSIjRkZDNDAwIi8+PHJlY3Qgd2lkdGg9IjEyIiBoZWlnaHQ9IjIiIHk9IjYiIGZpbGw9IiNDNjBCMUUiLz48L3N2Zz4=",
-    "tuition": "~$2.1k/yr (EU) · ~$1.7k–9k/yr (non-EU)",
+    "tuition": "~$2k/yr (EU) · ~$1.6k–8.5k/yr (non-EU)",
     "tuitionNote": "EU students at public universities pay about €700–2,500/yr depending on region and subject. Non-EU students pay the same in some regions but much more in others: Madrid charges non-resident non-EU bachelor students about €6,800–8,200/yr. Spanish bachelor degrees take 4 years.",
     "duration": "4",
     "language": "Spanish typical; some English",
@@ -846,12 +846,12 @@
     "culture": "Social, late schedule (dinner at 10pm), vibrant nightlife, fiestas, regional pride",
     "portal": "universidades.gob.es",
     "costBreakdown": {
-      "tui": 4500,
+      "tui": 4200,
       "room": 6100,
       "books": 480,
       "personal": 2700,
       "travel": 2400,
-      "tui_eu": 2100
+      "tui_eu": 2000
     },
     "resources": [
       {
@@ -949,7 +949,7 @@
   "denmark": {
     "name": "Denmark",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAyMiI+PHJlY3Qgd2lkdGg9IjM3IiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzgxMDJlIi8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjIiIHg9IjEyIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjM3IiBoZWlnaHQ9IjYiIHk9IjgiIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
-    "tuition": "Free (EU) · ~$13k/yr (non-EU)",
+    "tuition": "Free (EU) · ~$12k/yr (non-EU)",
     "tuitionNote": "Free for EU/EEA and Swiss citizens, who can also get the SU grant (~$1,050/mo) if they work 10–12 hrs/wk. Non-EU students pay about €6,000–16,000/yr (DKK 45,000–120,000).",
     "duration": "3",
     "language": "Danish typical; many English programs",
@@ -960,7 +960,7 @@
     "culture": "Hygge, work-life balance, design-oriented, cycling, flat hierarchy",
     "portal": "optagelse.dk",
     "costBreakdown": {
-      "tui": 12800,
+      "tui": 12000,
       "room": 7400,
       "books": 460,
       "personal": 2800,
@@ -996,7 +996,7 @@
     "faqs": [
       {
         "q": "Why Denmark?",
-        "a": "For EU citizens, free tuition + the SU grant make Denmark the cheapest option overall (non-EU students pay ~$13k/yr). Strong in sustainability, design, technology. Highest quality of life in Europe. English widely spoken."
+        "a": "For EU citizens, free tuition + the SU grant make Denmark the cheapest option overall (non-EU students pay ~$12k/yr). Strong in sustainability, design, technology. Highest quality of life in Europe. English widely spoken."
       },
       {
         "q": "SU grant?",
@@ -1059,8 +1059,8 @@
   "ireland": {
     "name": "Ireland",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMxNjliNjIiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2ZmODgwMCIvPjwvc3ZnPg==",
-    "tuition": "~$2.9k/yr (EU) · ~$13k–33k/yr (non-EU)",
-    "tuitionNote": "EU students pay the €2,500 student contribution for 2026-27 (~$2.9k). Non-EU students pay about €10,950–28,340/yr depending on course; pharmacy and medicine are at the top.",
+    "tuition": "~$2.7k/yr (EU) · ~$12k–31k/yr (non-EU)",
+    "tuitionNote": "EU students pay the €2,500 student contribution for 2026-27 (~$2.7k). Non-EU students pay about €10,950–28,340/yr depending on course; pharmacy and medicine are at the top.",
     "duration": "3",
     "language": "English",
     "changePolicy": "Moderate",
@@ -1070,12 +1070,12 @@
     "culture": "Social, literary tradition, music scene, tech boom, friendly",
     "portal": "cao.ie",
     "costBreakdown": {
-      "tui": 20900,
+      "tui": 19700,
       "room": 6700,
       "books": 420,
       "personal": 2100,
       "travel": 1700,
-      "tui_eu": 2900
+      "tui_eu": 2700
     },
     "resources": [
       {
@@ -1173,8 +1173,8 @@
   "canada": {
     "name": "Canada",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDMiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZjAwMDAiLz48cmVjdCB3aWR0aD0iMyIgaGVpZ2h0PSIzIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHBvbHlnb24gcG9pbnRzPSIyLjUsMC43NSAyLjksMS45NSA0LjEsMS45NSAzLjIsMi42NSAzLjYsMy44NSAyLjUsMy4xNSAxLjQsMy44NSAxLjgsMi42NSAwLjksMS45NSAyLjEsMS45NSIgZmlsbD0iI2ZmMDAwMCIvPjwvc3ZnPg==",
-    "tuition": "~$30k/yr (international)",
-    "tuitionNote": "International undergraduates pay CAD $41,746/yr on average in 2025-26 (~$30k; Statistics Canada). Some programs with co-op add paid work terms. Canada has capped new study permits since 2024.",
+    "tuition": "~$29k/yr (international)",
+    "tuitionNote": "International undergraduates pay CAD $41,746/yr on average in 2025-26 (~$29k; Statistics Canada). Some programs with co-op add paid work terms. Canada has capped new study permits since 2024.",
     "duration": "4",
     "language": "English (French in Québec)",
     "changePolicy": "Moderate",
@@ -1184,7 +1184,7 @@
     "culture": "Multicultural, safe, outdoorsy, sports, welcoming",
     "portal": "universitystudy.ca",
     "costBreakdown": {
-      "tui": 30000,
+      "tui": 29100,
       "room": 11300,
       "books": 550,
       "personal": 2800,
@@ -1254,7 +1254,7 @@
       "notes": "EduCanada database lists provincial and institutional scholarships."
     },
     "free": {
-      "what": "No free tuition. International tuition averages ~$30k/yr (CAD $41,746), offset by merit scholarships, co-op earnings, and lower living costs than the US. The post-grad work permit + PR pathway is a significant advantage.",
+      "what": "No free tuition. International tuition averages ~$29k/yr (CAD $41,746), offset by merit scholarships, co-op earnings, and lower living costs than the US. The post-grad work permit + PR pathway is a significant advantage.",
       "apply": "Apply for merit scholarships. Join co-op program if available. Work part-time after first year.",
       "notes": "Total cost is higher than many EU countries but co-op earnings and PR pathway provide unique value."
     },
@@ -1286,8 +1286,8 @@
   "no": {
     "name": "Norway",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMiAxNiI+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjZWYyYjJkIi8+PHJlY3Qgd2lkdGg9IjQiIGhlaWdodD0iMTYiIHg9IjYiIGZpbGw9IiMwMDI4NjgiLz48cmVjdCB3aWR0aD0iMjIiIGhlaWdodD0iNCIgeT0iNiIgZmlsbD0iIzAwMjg2OCIvPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjE2IiB4PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjIiIHk9IjciIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
-    "tuition": "Free (EU) · ~$13k/yr (non-EU)",
-    "tuitionNote": "Free for EU/EEA and Swiss students (semester fee ~$150/yr). Since 2023 non-EU students pay tuition, about NOK 67,000–234,000/yr (~$6.5k–23k) for 2026-27; from August 2026 each university sets its own rate.",
+    "tuition": "Free (EU) · ~$13.5k/yr (non-EU)",
+    "tuitionNote": "Free for EU/EEA and Swiss students (semester fee ~$150/yr). Since 2023 non-EU students pay tuition, about NOK 67,000–234,000/yr (~$6.8k–23.6k) for 2026-27; from August 2026 each university sets its own rate.",
     "duration": "3",
     "language": "English/Norwegian",
     "changePolicy": "Moderate — can switch programs but requires planning",
@@ -1297,7 +1297,7 @@
     "culture": "Outdoor recreation, outdoor lifestyle, research-focused",
     "portal": "studyinnorway.no",
     "costBreakdown": {
-      "tui": 13000,
+      "tui": 13500,
       "room": 8200,
       "books": 580,
       "personal": 4900,
@@ -1349,7 +1349,7 @@
       },
       {
         "q": "Is it free?",
-        "a": "For EU/EEA and Swiss students, yes: public universities charge no tuition, only a semester fee of about $75. Since 2023 students from outside the EU/EEA (including the US) pay tuition, about $6.5k–23k/yr. Private universities charge everyone ($8k–25k/yr)."
+        "a": "For EU/EEA and Swiss students, yes: public universities charge no tuition, only a semester fee of about $75. Since 2023 students from outside the EU/EEA (including the US) pay tuition, about $6.8k–23.6k/yr. Private universities charge everyone ($8k–25k/yr)."
       },
       {
         "q": "How do I fund living costs?",
@@ -1376,7 +1376,7 @@
       "notes": "Erasmus+ is the best-funded option for EU/EEA students. Check Erasmus Mundus Joint Masters for full funding."
     },
     "free": {
-      "what": "Tuition is free at public universities for EU/EEA and Swiss students. Non-EU students have paid tuition since 2023 (about $6.5k–23k/yr).",
+      "what": "Tuition is free at public universities for EU/EEA and Swiss students. Non-EU students have paid tuition since 2023 (about $6.8k–23.6k/yr).",
       "apply": "Enroll in any public university program.",
       "notes": "Everyone pays living expenses (~$17,300/yr) plus one-time fees (visa, residence permit); non-EU students also pay tuition."
     },
@@ -1395,7 +1395,7 @@
   "ch": {
     "name": "Switzerland",
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZmYwMDAwIi8+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjYiIHg9IjYiIHk9IjEzIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjAiIHg9IjEzIiB5PSI2IiBmaWxsPSIjZmZmIi8+PC9zdmc+",
-    "tuition": "~$1–5.5k/yr",
+    "tuition": "~$1–5k/yr",
     "tuitionNote": "Most cantonal universities charge CHF 800–2,500/yr. Since 2025, ETH Zurich and EPFL charge CHF 4,380/yr (CHF 2,190/semester) to students with a foreign school diploma; St. Gallen and USI charge non-Swiss students about CHF 6,700–8,000/yr.",
     "duration": "3",
     "language": "German/French/Italian/English (varies by region)",
@@ -1406,7 +1406,7 @@
     "culture": "Research-intensive, precision engineering, mountain lifestyle",
     "portal": "swissuniversities.ch",
     "costBreakdown": {
-      "tui": 4800,
+      "tui": 4400,
       "room": 15600,
       "books": 1090,
       "personal": 8600,
@@ -1457,7 +1457,7 @@
       },
       {
         "q": "How expensive is Switzerland?",
-        "a": "Very expensive. Living costs are about $23k–$30k/year (ETH Zurich suggests CHF 20,000–26,000). Tuition is reasonable ($4.8k–$5.6k/yr public) but total budget is high. Budget $28k–$36k/year in total."
+        "a": "Very expensive. Living costs are about $23k–$30k/year (ETH Zurich suggests CHF 20,000–26,000). Tuition is reasonable ($1k–$5.1k/yr public) but total budget is high. Budget $28k–$36k/year in total."
       },
       {
         "q": "Can I work while studying?",
@@ -1465,7 +1465,7 @@
       },
       {
         "q": "What scholarships are available?",
-        "a": "Swiss Government Excellence Scholarships ($1,920/month), ETH Excellence, university-specific merit awards. Highly competitive; apply early."
+        "a": "Swiss Government Excellence Scholarships (CHF 1,920/month, about $2,200) and ETH Excellence are for postgraduate students; bachelor's students have fewer, mostly need-based options. Highly competitive; apply early."
       }
     ],
     "need": {
@@ -1474,7 +1474,7 @@
       "notes": "Most need-based aid targets Swiss/EU residents. International students should prioritize merit scholarships or family support."
     },
     "merit": {
-      "what": "Merit-based scholarships are competitive and well-funded. Swiss Government Excellence Scholarships offer $1,920/month plus travel. ETH Excellence, University Excellence programs, and cantonal scholarships available.",
+      "what": "Merit-based scholarships are competitive and well-funded. Swiss Government Excellence Scholarships (CHF 1,920/month, about $2,200) and ETH Excellence are for postgraduate students; for bachelor's students, cantonal grants and university aid are limited.",
       "apply": "Apply through university admissions or directly to scholarship offices. Include strong academic record, motivation letter, language proficiency.",
       "notes": "ETH Zurich, EPFL, and University of Zurich offer the most generous merit packages. Plan 3–6 months for application processing."
     },
@@ -1484,7 +1484,7 @@
       "notes": "Erasmus+ access for Swiss universities depends on bilateral agreements. Research your home country's funding programs."
     },
     "free": {
-      "what": "Switzerland has affordable tuition ($4.8k–$5.6k/yr at public universities) but high living costs offset this. No tuition waivers for international students.",
+      "what": "Switzerland has affordable tuition ($1k–$5.1k/yr at public universities) but high living costs offset this. No tuition waivers for international students.",
       "apply": "Enroll in any public university program.",
       "notes": "The real cost is living expenses. Total budget ~$28k–$36k/year. This is expensive compared to Germany or Austria but reasonable for quality."
     },

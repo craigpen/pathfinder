@@ -56,7 +56,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Computer Science": {
         "growth": {
@@ -108,7 +108,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Electrical Engineering": {
         "growth": {
@@ -170,7 +170,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Mechanical Engineering": {
         "growth": {
@@ -232,7 +232,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Data Science / AI": {
         "growth": {
@@ -294,7 +294,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Cybersecurity": {
         "growth": {
@@ -347,7 +347,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Engineering": {
         "growth": {
@@ -409,7 +409,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Game Development": {
         "growth": {
@@ -465,7 +465,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       }
     }
   },
@@ -522,7 +522,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Accounting": {
         "growth": {
@@ -574,7 +574,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Marketing / Management": {
         "growth": {
@@ -624,7 +624,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Economics": {
         "growth": {
@@ -696,7 +696,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Human Resources": {
         "growth": {
@@ -748,7 +748,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Operations / Supply Chain": {
         "growth": {
@@ -800,7 +800,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Management Consulting": {
         "growth": {
@@ -852,7 +852,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Real Estate / Property Management": {
         "growth": {
@@ -906,7 +906,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Hospitality / Hotel Management": {
         "growth": {
@@ -958,7 +958,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Actuarial Science": {
         "growth": {
@@ -1012,7 +1012,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       }
     }
   },
@@ -1079,7 +1079,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Chemistry": {
         "growth": {
@@ -1141,7 +1141,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Physics": {
         "growth": {
@@ -1203,7 +1203,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Environmental / Climate": {
         "growth": {
@@ -1263,7 +1263,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Math / Statistics": {
         "growth": {
@@ -1325,7 +1325,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Zoology": {
         "growth": {
@@ -1391,7 +1391,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Astronomy": {
         "growth": {
@@ -1453,7 +1453,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Microbiology": {
         "growth": {
@@ -1515,7 +1515,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Genetics / Genomics": {
         "growth": {
@@ -1577,7 +1577,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Marine Biology": {
         "growth": {
@@ -1639,7 +1639,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Geology / Earth Sciences": {
         "growth": {
@@ -1701,7 +1701,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Anthropology": {
         "growth": {
@@ -1773,7 +1773,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Archaeology": {
         "growth": {
@@ -1845,7 +1845,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Linguistics": {
         "growth": {
@@ -1907,7 +1907,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       }
     }
   },
@@ -1962,7 +1962,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Film / Media Production": {
         "growth": {
@@ -2012,7 +2012,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Theater & Performing Arts": {
         "growth": {
@@ -2062,7 +2062,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Technical Theater / Live Events": {
         "growth": {
@@ -2112,7 +2112,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Architecture": {
         "growth": {
@@ -2176,7 +2176,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Writing / Communications": {
         "growth": {
@@ -2226,7 +2226,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Music (Performance/Production)": {
         "growth": {
@@ -2278,7 +2278,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Photography": {
         "growth": {
@@ -2330,7 +2330,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Interior Design": {
         "growth": {
@@ -2384,7 +2384,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Fashion Design": {
         "growth": {
@@ -2436,7 +2436,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Animation": {
         "growth": {
@@ -2492,7 +2492,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Landscape Architecture": {
         "growth": {
@@ -2546,7 +2546,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       }
     }
   },
@@ -2626,7 +2626,7 @@
         "costUS_min": 198000,
         "costUS_max": 453000,
         "costEU_min": 4000,
-        "costEU_max": 104000
+        "costEU_max": 98000
       },
       "Nursing": {
         "growth": {
@@ -2678,7 +2678,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Pharmacy": {
         "growth": {
@@ -2742,7 +2742,7 @@
         "costUS_min": 150000,
         "costUS_max": 372000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Physical Therapy": {
         "growth": {
@@ -2806,7 +2806,7 @@
         "costUS_min": 123000,
         "costUS_max": 330000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Psychology (Clinical)": {
         "growth": {
@@ -2871,7 +2871,7 @@
         "costUS_min": 48000,
         "costUS_max": 380000,
         "costEU_min": 5000,
-        "costEU_max": 122000
+        "costEU_max": 115000
       },
       "Veterinary Medicine": {
         "growth": {
@@ -2939,7 +2939,7 @@
         "costUS_min": 192000,
         "costUS_max": 460000,
         "costEU_min": 4000,
-        "costEU_max": 104000
+        "costEU_max": 98000
       },
       "Dentistry": {
         "growth": {
@@ -3008,7 +3008,7 @@
         "costUS_min": 228000,
         "costUS_max": 540000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Public Health": {
         "growth": {
@@ -3074,7 +3074,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Physician Assistant / Nurse Practitioner": {
         "growth": {
@@ -3143,7 +3143,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Social Work": {
         "growth": {
@@ -3211,7 +3211,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Occupational Therapy": {
         "growth": {
@@ -3279,7 +3279,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Optometry": {
         "growth": {
@@ -3347,7 +3347,7 @@
         "costUS_min": 168000,
         "costUS_max": 396000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Dietetics / Nutrition": {
         "growth": {
@@ -3416,7 +3416,7 @@
         "costUS_min": 74000,
         "costUS_max": 240000,
         "costEU_min": 4000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       }
     }
   },
@@ -3485,7 +3485,7 @@
         "costUS_min": 138000,
         "costUS_max": 360000,
         "costEU_min": 5000,
-        "costEU_max": 122000
+        "costEU_max": 115000
       },
       "European Law": {
         "growth": {
@@ -3539,7 +3539,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "International Relations": {
         "growth": {
@@ -3599,7 +3599,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Public Policy": {
         "growth": {
@@ -3649,7 +3649,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       }
     }
   },
@@ -3712,7 +3712,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       },
       "Higher Education Administration": {
         "growth": {
@@ -3774,7 +3774,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Curriculum & Instructional Design": {
         "growth": {
@@ -3836,7 +3836,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       }
     }
   },
@@ -3903,7 +3903,7 @@
         "costUS_min": 48000,
         "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 87000
+        "costEU_max": 82000
       },
       "Agricultural Engineering": {
         "growth": {
@@ -3957,7 +3957,7 @@
         "costUS_min": 48000,
         "costUS_max": 180000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 49000
       }
     }
   }

@@ -89,7 +89,7 @@ for geo, n in ug.items():
     if not c:
         missing_city.append(name)
     added.append({'name': name, 'country': 'ca', 'city': c or prov, 'province': prov, 'type': 'Public', 'qs_rank': '',
-                  'acceptance_rate': '', 'student_pop': str(pop[geo] or n), 'tuition': 30000,
+                  'acceptance_rate': '', 'student_pop': str(pop[geo] or n), 'tuition': 29100,
                   'language': 'French' if FRENCH.match(name) else 'English/French' if name in ('University of Ottawa', 'Laurentian University') else 'English',
                   'strengths': [], 'selectivity': '', 'programs': sorted(progs),
                   'admission_note': 'Grades-based (high school average); some programs add a supplementary application'})
