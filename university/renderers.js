@@ -325,7 +325,7 @@ function renderPathfinderTab(id) {
     if (window.initRes) window.initRes();
   }
 }
-function startOver(){S.cats=[];S.motivations=[];S.subCareers=[];S.prac=[];S.cc=[];S.costCC=[];S.expl=null;S.playlist=null;S.flex=null;S.cost=null;S.vision=null;S.lang=null;S.postGrad=null;S.citizen=[];S.debtYrs=null;S.languages=[];S.stateOfResidency=null;S.inStateTuitionPref=null;S.uniSelectivity=null;S.usUniversityType=null;S.inStateToggle=false;S.scholarshipAmount=null;S.collegeSavings=null;S.partTimeWork=null;S.familySupport=null;S.loanRate=null;S.loanRepaymentYears=null;document.getElementById('sl-schol').value=0;document.getElementById('sl-savings').value=0;document.getElementById('sl-work').value=0;document.getElementById('sl-parent').value=0;document.getElementById('sl-rate').value=5.5;document.getElementById('sl-yrs').value=10;localStorage.removeItem('univPathfinderState');document.querySelectorAll('.pill').forEach(o=>o.classList.remove('on'));document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));document.getElementById('playlist-pills').classList.remove('show');document.getElementById('spotify-wrap').classList.remove('show');document.getElementById('transition-content').innerHTML='';go('discover')}
+function startOver(){S.cats=[];S.motivations=[];S.subCareers=[];S.prac=[];S.cc=[];S.costCC=[];S.transitionWork=[];S.expl=null;S.playlist=null;S.flex=null;S.cost=null;S.vision=null;S.lang=null;S.postGrad=null;S.citizen=[];S.debtYrs=null;S.languages=[];S.stateOfResidency=null;S.inStateTuitionPref=null;S.uniSelectivity=null;S.usUniversityType=null;S.inStateToggle=false;S.scholarshipAmount=null;S.collegeSavings=null;S.partTimeWork=null;S.familySupport=null;S.loanRate=null;S.loanRepaymentYears=null;document.getElementById('sl-schol').value=0;document.getElementById('sl-savings').value=0;document.getElementById('sl-work').value=0;document.getElementById('sl-parent').value=0;document.getElementById('sl-rate').value=5.5;document.getElementById('sl-yrs').value=10;localStorage.removeItem('univPathfinderState');document.querySelectorAll('.pill').forEach(o=>o.classList.remove('on'));document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));document.getElementById('playlist-pills').classList.remove('show');document.getElementById('spotify-wrap').classList.remove('show');document.getElementById('transition-content').innerHTML='';go('discover')}
 function renderDiscoverySelectorOptions() {
   const opts = window.SELECTOR_OPTIONS || {};
 
@@ -1623,305 +1623,156 @@ function renderCostTable(){
     if(langInsight)insights.push(langInsight);
   }
 }
-// Track the selected country for transition view (local toggle, not persisted)
-let transitionSelectedCountry = null;
+// ===== Transition tab =====
+// Where you study decides ONLY the monthly loan payment (Costs tab). Where you work decides pay, tax and living cost.
+const transitionSel = {};   // per career: the study x work cell whose breakdown is shown (local, not persisted)
+let transitionCtx = null;   // {careers, studyCodes, workCodes, loans} for the last render
 
-function setTransitionCountry(cc) {
-  transitionSelectedCountry = cc;
+function isEuropeanCc(cc) { return cc !== 'us' && cc !== 'canada' && getMonthlyLivingCost(cc) != null; }
+
+// Monthly budget for one career if you work in workCountry: pay, tax, take-home, living cost and money left after the loan.
+// Pay is the US midpoint in careers.json for 'us', else the Europe midpoint (careers.json has no Canada figures, so Canada uses it too).
+function workBudget(career, workCountry, monthlyDebt) {
+  const sub = getSub(career);
+  if (!sub) return null;
+  const pay = (workCountry === 'us' ? getAvgSalary(sub.salaryUS_min, sub.salaryUS_max) : getAvgSalary(sub.salaryEU_min, sub.salaryEU_max)) || 0;
+  const taxRate = pay ? getTaxRate(workCountry, pay) : 0;
+  const takeHome = pay ? Math.round(pay * (1 - taxRate) / 12) : 0;
+  const living = Math.round(getMonthlyLivingCost(workCountry) || 0);
+  return {pay, taxRate, takeHome, living, left: takeHome - living - monthlyDebt};
+}
+
+// Work countries shown as columns: the student's saved picks, else a default from "where do you see yourself" and the Countries tab. Never empty.
+function transitionWorkCodes() {
+  const C = window.COUNTRIES || {};
+  const ok = cc => C[cc] && getMonthlyLivingCost(cc) != null;
+  const saved = (S.transitionWork || []).filter(ok);
+  if (saved.length) return saved;
+  const eu = (S.cc || []).filter(cc => ok(cc) && isEuropeanCc(cc));
+  const codes = S.vision === 'In the US' ? ['us'] : S.vision === 'In Europe' ? eu : ['us'].concat(eu);
+  return codes.length ? codes : ['us'];
+}
+
+function setTransitionWork(cc) {
+  const cur = transitionWorkCodes();
+  let next = cur.includes(cc) ? cur.filter(x => x !== cc) : cur.concat(cc);
+  if (!next.length) next = ['us'];
+  const order = Object.keys(window.COUNTRIES || {});
+  S.transitionWork = next.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  saveState();
   renderTransition();
 }
 
+function setTransitionCell(i, study, work) {
+  const ctx = transitionCtx;
+  if (!ctx || !ctx.careers[i]) return;
+  transitionSel[ctx.careers[i]] = {study, work};
+  document.getElementById('tr-block-' + i).innerHTML = buildTransitionBlock(i);
+  initCarousel('tc-' + i);
+}
+
+// Money amount with a real minus sign for negatives, e.g. −$250
+function signedUsd(n) { return (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString(); }
+
+// Same thresholds as the Insights tab: red below 0, amber under 10% of take-home pay, else green
+function budgetTone(b) { return !b.takeHome ? 'var(--tx2)' : b.left < 0 ? 'var(--bad)' : b.left < b.takeHome * 0.1 ? 'var(--warn)' : 'var(--ok)'; }
+
 function renderTransition(){
-  const countries = window.COUNTRIES || {};
+  const C = window.COUNTRIES || {};
+  const el = document.getElementById('transition-content');
 
   if(!COUNTRIES_LOADED) {
-    document.getElementById('transition-content').innerHTML = '<p>Loading...</p>';
+    el.innerHTML = '<p>Loading...</p>';
     setTimeout(renderTransition, 100);
     return;
   }
 
-  const validCareers = (S.subCareers || []).filter(c => c);
-  const validCountries = (S.cc || []).filter(c => c);
-
-  if(validCareers.length === 0 || validCountries.length === 0) {
-    document.getElementById('transition-content').innerHTML = guidanceMsg('Select at least one career on the Careers tab and one country on the Countries tab to view post-graduation scenarios');
+  const careers = (S.subCareers || []).filter(c => c && getSub(c));
+  if(careers.length === 0 || (S.cc || []).filter(c => c).length === 0) {
+    el.innerHTML = guidanceMsg('Select at least one career on the Careers tab and one country on the Countries tab to view post-graduation scenarios');
     return;
   }
 
-  // Initialize selected country to first in list if not set
-  if(!transitionSelectedCountry || !validCountries.includes(transitionSelectedCountry)) {
-    transitionSelectedCountry = validCountries[0];
-  }
+  const f = insightFunding();
+  const studyCodes = (S.costCC && S.costCC.length ? S.costCC : S.cc).filter(cc => C[cc]);
+  const loans = {};
+  studyCodes.forEach(k => { loans[k] = calculateCostData(k, f.schol, f.savings, f.work, f.family, f.rate, f.years).monthlyPayment || 0; });
+  const workCodes = transitionWorkCodes();
+  transitionCtx = {careers, studyCodes, workCodes, loans};
 
-  const rate = +(document.getElementById('sl-rate')?.value || 5.5) / 100 / 12;
-  const yrs = +(document.getElementById('sl-yrs')?.value || 10);
-  const months = yrs * 12;
-
-  let html = '';
-
-  // Add country selector
-  html += `<div class="qb"><div class="ql">Filter by university location</div><div class="qt">Select a university location to model post-graduation budgets below</div><div class="qs">The university locations and funding sources you've chosen on the <a href="javascript:void(0)" onclick="go('costs')" style="color:var(--ac);cursor:pointer;text-decoration:underline">Costs tab</a> model what your monthly loan payment would be post-graduation.   Choose one of those scenarios here to visualize.</div></div>`;
-  html += `<div class="pills" style="margin-bottom:20px">`;
-  validCountries.forEach(cc => {
-    const country = countries[cc];
-    if(!country) return;
-    html += `<div class="pill${transitionSelectedCountry === cc ? ' on' : ''}" onclick="setTransitionCountry('${cc}')" style="cursor:pointer"><img src="${country.flag}" style="height:0.9em;vertical-align:middle;margin-right:6px">${country.name}</div>`;
+  let html = `<div class="qb"><div class="ql">Where will you work?</div><div class="qt">Pick one or more places to compare</div><div class="qs">Where you study only decides your monthly loan payment (set up on the <a href="javascript:void(0)" onclick="go('costs')" style="color:var(--ac);cursor:pointer;text-decoration:underline">Costs tab</a>). Where you work decides your pay, your taxes and what living costs. Each table below shows the money left each month for every study and work combination. Click a number to see how it adds up.</div></div>`;
+  html += `<div class="pills" style="margin-bottom:12px">`;
+  Object.keys(C).filter(cc => getMonthlyLivingCost(cc) != null).forEach(cc => {
+    html += `<div class="pill${workCodes.includes(cc) ? ' on' : ''}" onclick="setTransitionWork('${cc}')" style="cursor:pointer"><img src="${C[cc].flag}" style="height:0.9em;vertical-align:middle;margin-right:6px">${C[cc].name}</div>`;
   });
   html += `</div>`;
+  html += `<div style="font-size:12px;color:var(--tx2);line-height:1.6;margin-bottom:8px">Money left each month after taxes, living costs and your loan payment: <b style="color:var(--ok)">green</b> = comfortable, <b style="color:var(--warn)">amber</b> = under 10% of your take-home pay, <b style="color:var(--bad)">red</b> = you would be short. Pay is typical pay for the career (the middle half of workers, not starting pay). Taxes are from the OECD (Taxing Wages 2025). Living costs are averages for people living alone from national surveys, and young people often spend less. All amounts are in US dollars.</div>`;
 
-  // Post-grad disclaimer
   html += `<div style="background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.2);border-radius:6px;padding:16px;margin:16px 0;font-size:13px;line-height:1.6"><div style="color:var(--warn);font-weight:600;margin-bottom:8px">⚠️ Post-graduate degree costs not estimated below</div><div style="color:var(--tx1)">The scenarios below show undergraduate/bachelor\'s degree costs only. If you pursue graduate or postgraduate studies, plan for additional years of tuition and living costs. PhD programs are often paid for via assistantships, but this varies by field and by school.</div></div>`;
 
-  // Get the selected country data
-  const selectedCountry = countries[transitionSelectedCountry];
-  if(!selectedCountry) {
-    document.getElementById('transition-content').innerHTML = html + '<p style="color:var(--tx2)">Country data not available</p>';
-    return;
-  }
-
-  const costData = calculateCostData(transitionSelectedCountry, S.scholarshipAmount || 0, S.collegeSavings || 0, S.partTimeWork || 0, S.familySupport || 0, S.loanRate || 5.5, yrs);
-
-  // Generate one table per career for the selected country
-  validCareers.forEach(career => {
-    html += `<h4 style="margin:16px 0 8px 0;color:var(--tx1);font-size:14px;font-weight:600"><b>Career:</b> ${career}</h4>`;
-    html += buildTransitionCareerTable(career, transitionSelectedCountry, costData);
+  careers.forEach((career, i) => {
+    html += `<h4 style="margin:16px 0 8px 0;color:var(--tx1);font-size:14px;font-weight:600"><b>Career:</b> ${career}</h4><div id="tr-block-${i}">${buildTransitionBlock(i)}</div>`;
   });
-
-  document.getElementById('transition-content').innerHTML = html;
-
-  // Initialize carousels for each career
-  setTimeout(() => {
-    validCareers.forEach(career => {
-      const carouselId = 'tc-' + career.replace(/\W+/g, '-').toLowerCase();
-      if(document.getElementById(carouselId)) {
-        initCarousel(carouselId);
-      }
-    });
-  }, 50);
+  el.innerHTML = html;
+  careers.forEach((c, i) => initCarousel('tc-' + i));
 }
 
-function buildTransitionCareerTable(career, studyCountry, costData) {
-  const countries = window.COUNTRIES || {};
-  const sub = getSub(career);
-  const country = countries[studyCountry];
+// One career: the study x work grid (table on desktop, card on mobile portrait) and the breakdown of the selected cell
+function buildTransitionBlock(i) {
+  const C = window.COUNTRIES || {};
+  const {careers, studyCodes, workCodes, loans} = transitionCtx;
+  const career = careers[i];
+  let sel = transitionSel[career];
+  if (!sel || !studyCodes.includes(sel.study) || !workCodes.includes(sel.work)) sel = transitionSel[career] = {study: studyCodes[0], work: workCodes[0]};
 
-  if(!sub || !country) return '—';
+  const B = {};
+  studyCodes.forEach(k => { B[k] = {}; workCodes.forEach(w => { B[k][w] = workBudget(career, w, loans[k]); }); });
+  const flagName = cc => `<img src="${C[cc].flag}" style="height:0.9em;vertical-align:middle;margin-right:4px">${C[cc].name}`;
+  const loanText = k => loans[k] > 0 ? '$' + Math.round(loans[k]).toLocaleString() + '/mo loan payment' : 'No loan needed';
+  const rowLabel = k => `<div style="font-weight:700">${flagName(k)}</div><div style="font-size:12px;color:var(--tx2);font-weight:400;margin-top:2px">${loanText(k)}</div>`;
+  const moneyLeft = (k, w) => { const b = B[k][w]; return b.takeHome ? signedUsd(b.left) : '—'; };
+  const isSel = (k, w) => sel.study === k && sel.work === w;
+  const pick = (k, w) => `onclick="setTransitionCell(${i},'${k}','${w}')"`;
 
-  const monthlyDebt = costData.monthlyPayment;
-
-  // Same budget as the Insights tab (afterGradBudget): OECD tax at this pay, household-survey living costs.
-  // Europe column: the study country if European, else the European countries picked, else all; never 0.
-  const B = afterGradBudget(career, studyCountry, monthlyDebt);
-  const euBasis = B.euBasis;
-  const usColMonthly = B.us.living, euColMonthly = B.eu.living;
-  const colSub = 'What people living alone typically spend: rent, food, transport, health and everything else (national surveys; young people often spend less). Europe: ' + euBasis;
-  const usAvgSalary = B.us.pay, euAvgSalary = B.eu.pay;
-  const salaryDisplayUS = formatMoneyRange(sub.salaryUS_min, sub.salaryUS_max);
-  const salaryDisplayEU = formatMoneyRange(sub.salaryEU_min, sub.salaryEU_max);
-  const usTaxRate = B.us.taxRate, euTaxRate = B.eu.taxRate;
-  const usAfterTax = B.us.takeHome, euAfterTax = B.eu.takeHome;
-  const taxSub = 'Income tax and employee social contributions for a single person at this pay, from OECD Taxing Wages 2025 (includes state/local tax). US ' + Math.round(usTaxRate * 100) + '%, Europe ' + Math.round(euTaxRate * 100) + '% (' + euBasis + ')';
-  const usSurplus = B.us.left, euSurplus = B.eu.left;
-
-  // Values for bar chart (extracted from table calculations above)
-  const chartData = {
-    us: {income: usAfterTax, living: usColMonthly, loan: monthlyDebt, surplus: usSurplus},
-    eu: {income: euAfterTax, living: euColMonthly, loan: monthlyDebt, surplus: euSurplus},
-    maxIncome: Math.max(usAfterTax, euAfterTax)
-  };
-
-  const metrics = [
-    {label: 'Annual salary', sublabel: 'Typical pay for people in this career (middle half of workers, not starting pay). The midpoint is used for calculations', us: salaryDisplayUS, eu: salaryDisplayEU, color: 'var(--ok)'},
-    {label: 'Taxes', sublabel: taxSub, us: usAvgSalary, eu: euAvgSalary, color: 'var(--bad)', fn: (salary, isUS) => {
-      if(!salary) return '—';
-      const s = parseSalary(salary);
-      if(!s) return '—';
-      const taxRate = isUS ? usTaxRate : euTaxRate;
-      return `$${Math.round(s * taxRate).toLocaleString()}`;
-    }},
-    {label: 'Monthly income after taxes', sublabel: 'Your estimated monthly take home pay after taxes', us: usAvgSalary, eu: euAvgSalary, color: 'var(--ok)', fn: (salary, isUS) => {
-      if(!salary) return '—';
-      const s = parseSalary(salary);
-      if(!s) return '—';
-      const taxRate = isUS ? usTaxRate : euTaxRate;
-      const monthly = Math.round(s * (1 - taxRate) / 12);
-      return `$${monthly.toLocaleString()}`;
-    }},
-    {label: 'Monthly cost of living', sublabel: colSub, us: null, eu: null, color: 'var(--bad)', fn: (salary, isUS) => {
-      const col = isUS ? usColMonthly : euColMonthly;
-      return `$${col.toLocaleString()}`;
-    }},
-    {label: 'Monthly loan payment', sublabel: 'Amount you would owe to repay loans each month', us: null, eu: null, color: 'var(--bad)', fn: () => `$${monthlyDebt.toLocaleString()}`},
-    {label: 'Debt-to-Income', sublabel: 'How much of your monthly pay goes to repaying loans?', us: usAvgSalary, eu: euAvgSalary, color: 'var(--bad)', fn: (salary, isUS) => {
-      if(!salary) return '—';
-      const s = parseSalary(salary);
-      if(!s) return '—';
-      const taxRate = isUS ? usTaxRate : euTaxRate;
-      const monthly = s * (1 - taxRate) / 12;
-      return `${(monthlyDebt / monthly * 100).toFixed(1)}%`;
-    }},
-    {label: null, sublabel: null, us: usAvgSalary, eu: euAvgSalary, fn: (salary, isUS) => {
-      if(!salary) return {label: '—', html: '—'};
-      const s = parseSalary(salary);
-      if(!s) return {label: '—', html: '—'};
-      const taxRate = isUS ? usTaxRate : euTaxRate;
-      const monthlyIncome = s * (1 - taxRate) / 12;
-      const col = isUS ? usColMonthly : euColMonthly;
-      const surplus = monthlyIncome - col - monthlyDebt;
-      const label = surplus >= 0 ? 'Surplus or deficit/mo' : 'Surplus or deficit/mo';
-      const color = surplus >= 0 ? 'var(--ok)' : 'var(--bad)';
-      return {label, sublabel: 'Money left over after expenses and loan payments each month', html: `<span style="color:${color}">$${Math.round(Math.abs(surplus)).toLocaleString()}</span>`};
-    }}
-  ];
-
-  let html = '<table class="ct" style="margin-bottom:16px"><thead><tr style="background:var(--lt)"><th style="padding:8px 10px;text-align:left;width:40%">Metric</th><th style="padding:8px 10px;text-align:center">Live/Work in US</th><th style="padding:8px 10px;text-align:center">Live/Work in EU</th></tr></thead><tbody>';
-
-  metrics.forEach(({label, sublabel, us, eu, color, fn}) => {
-    let usVal = us || '';
-    let euVal = eu || '';
-    let rowLabel = label;
-    let rowSublabel = sublabel;
-
-    if(fn) {
-      const usResult = fn(us, true);
-      usVal = usResult.html ? usResult.html : usResult;
-      const euResult = fn(eu, false);
-      euVal = euResult.html ? euResult.html : euResult;
-      // For dynamic labels, use the label from the result
-      if(usResult.label && euResult.label) {
-        // If both have labels, use the US label (they should be the same)
-        rowLabel = usResult.label;
-        rowSublabel = usResult.sublabel;
-      }
-    }
-
-    if(rowLabel) {
-      html += `<tr style="border-bottom:1px solid var(--bdr)">`;
-      const labelHtml = rowSublabel ? `<div style="font-weight:700">${rowLabel}</div><div style="font-size:12px;color:var(--tx2);font-weight:400;margin-top:4px">${rowSublabel}</div>` : `<div style="font-weight:700">${rowLabel}</div>`;
-      html += `<td style="padding:8px 10px;font-size:13px;background:rgba(241,245,249,.5)">${labelHtml}</td>`;
-      const cellStyle = color ? `color:${color};font-weight:600` : '';
-      html += `<td style="padding:8px 10px;text-align:center;font-size:13px;${cellStyle}">${usVal}</td>`;
-      html += `<td style="padding:8px 10px;text-align:center;font-size:13px;${cellStyle}">${euVal}</td>`;
-      html += `</tr>`;
-    }
+  let html = '<table class="ct" style="margin-bottom:16px"><thead><tr><th>Study in (monthly loan payment)</th>';
+  workCodes.forEach(w => { html += `<th class="ch" style="text-align:center">Work in ${flagName(w)}</th>`; });
+  html += '</tr></thead><tbody>';
+  studyCodes.forEach(k => {
+    html += `<tr><td class="al">${rowLabel(k)}</td>`;
+    workCodes.forEach(w => {
+      html += `<td ${pick(k, w)} style="text-align:center;vertical-align:middle;cursor:pointer;font-weight:700;font-size:15px;color:${budgetTone(B[k][w])};${isSel(k, w) ? 'outline:2px solid var(--ac);outline-offset:-2px;background:rgba(37,99,235,.06)' : ''}">${moneyLeft(k, w)}<div style="font-size:11px;font-weight:400;color:var(--tx2)">a month</div></td>`;
+    });
+    html += '</tr>';
   });
-
-  // Bar chart visualization row (uses values from table above)
-  const maxIncome = Math.max(chartData.us.income, chartData.eu.income);
-
-  const buildHorizontalBar = (income, living, loan, surplus) => {
-    if(income <= 0) return '<div style="font-size:11px;color:var(--tx2)">No data</div>';
-
-    const expenses = living + loan;
-
-    // Scale bars relative to max income (max income = 100% column width)
-    const incomeBarWidth = (income / maxIncome) * 100;
-    const expensesBarWidth = (expenses / maxIncome) * 100;
-
-    const surplusLabel = surplus >= 0 ? 'Surplus' : 'Deficit';
-
-    return `<div style="display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;width:100%">
-      <div style="text-align:left;width:100%">
-        <div style="width:${incomeBarWidth}%;height:28px;border:1px solid var(--bdr);border-radius:4px;background:#2563eb;display:flex;align-items:center;padding-left:8px;color:white;font-size:11px;font-weight:500">Monthly take home pay: $${income.toFixed(0)}</div>
-
-        <div style="margin-top:12px;width:${expensesBarWidth}%;height:28px;border:1px solid var(--bdr);border-radius:4px;background:${surplus >= 0 ? '#16a34a' : '#dc2626'};display:flex;align-items:center;padding-left:8px;color:white;font-size:11px;font-weight:500">Expenses: $${expenses.toFixed(0)}/mo</div>
-      </div>
-    </div>`;
-  };
-
-  html += `<tr style="border-top:2px solid var(--bdr)">`;
-  const monthlyBudgetLabel = `<div style="font-weight:700">Monthly budget</div><div style="font-size:12px;color:var(--tx2);font-weight:400;margin-top:4px">Income vs. expenses. Green means you can afford it, red means you may struggle.</div>`;
-  html += `<td style="padding:12px 10px;background:rgba(241,245,249,.5)">${monthlyBudgetLabel}</td>`;
-  html += `<td style="padding:12px 10px;text-align:center">${buildHorizontalBar(chartData.us.income, chartData.us.living, chartData.us.loan, chartData.us.surplus)}</td>`;
-  html += `<td style="padding:12px 10px;text-align:center">${buildHorizontalBar(chartData.eu.income, chartData.eu.living, chartData.eu.loan, chartData.eu.surplus)}</td>`;
-  html += `</tr>`;
-
   html += '</tbody></table>';
 
-  // Build mobile carousel with same data
-  const carouselId = 'tc-' + career.replace(/\W+/g, '-').toLowerCase();
+  // Mobile portrait: one card per career, one block per study country (the shared carousel wrapper is for many cards and would clip a single one)
+  html += `<div class="carousel-wrap" id="tc-${i}"><div class="carousel-container"><div class="carousel-card" style="display:block;max-width:100%;cursor:default"><div class="carousel-card-header">Money left each month</div>` + studyCodes.map(k =>
+    `<div style="padding:8px 12px;border-top:1px solid var(--bdr)"><div style="font-weight:700;font-size:13px">${flagName(k)}</div><div style="font-size:12px;color:var(--tx2);margin-bottom:6px">${loanText(k)}</div><div style="display:flex;flex-wrap:wrap;gap:6px">` + workCodes.map(w =>
+      `<div ${pick(k, w)} style="cursor:pointer;text-align:center;padding:4px 8px;border-radius:4px;border:1px solid var(--bdr);min-width:84px;${isSel(k, w) ? 'outline:2px solid var(--ac);background:rgba(37,99,235,.06)' : ''}"><div style="font-size:11px;color:var(--tx2)">Work in ${C[w].name}</div><b style="color:${budgetTone(B[k][w])}">${moneyLeft(k, w)}</b></div>`).join('') + '</div></div>').join('') + '</div></div></div>';
 
-  // Helper to format label with sublabel (10px smaller)
-  const labelWithSub = (title, sub) => `<b>${title}</b><div style="font-size:10px;color:var(--tx2);font-weight:400;margin-top:4px">${sub}</div>`;
-
-  // Helper for single-scenario bar chart
-  const buildSingleBar = (data) => {
-    const income = data.income;
-    const expenses = data.living + data.loan;
-    const incomeW = (income / chartData.maxIncome) * 100;
-    const expensesW = (expenses / chartData.maxIncome) * 100;
-    const surplus = data.surplus;
-    return `<div style="display:flex;flex-direction:column;gap:12px">
-      <div style="width:${incomeW}%;height:28px;border:1px solid var(--bdr);border-radius:4px;background:#2563eb;display:flex;align-items:center;padding-left:8px;color:white;font-size:11px;font-weight:500">Monthly take home: $${income.toFixed(0)}</div>
-      <div style="width:${expensesW}%;height:28px;border:1px solid var(--bdr);border-radius:4px;background:${surplus >= 0 ? '#16a34a' : '#dc2626'};display:flex;align-items:center;padding-left:8px;color:white;font-size:11px;font-weight:500">Expenses: $${expenses.toFixed(0)}/mo</div>
-    </div>`;
-  };
-
-  const carouselRows = [
-    [labelWithSub('Annual salary', 'Typical pay for people in this career (middle half of workers, not starting pay). The midpoint is used for calculations'),
-     (key) => {
-       const min = key === 'us' ? sub.salaryUS_min : sub.salaryEU_min;
-       const max = key === 'us' ? sub.salaryUS_max : sub.salaryEU_max;
-       if(!min || !max) return '—';
-       return `<span style="color:var(--ok);font-weight:600">${formatMoneyRange(min, max)}</span>`;
-     }],
-    [labelWithSub('Taxes', taxSub),
-     (key) => {
-       const min = key === 'us' ? sub.salaryUS_min : sub.salaryEU_min;
-       const max = key === 'us' ? sub.salaryUS_max : sub.salaryEU_max;
-       if(!min || !max) return '—';
-       const s = getAvgSalary(min, max);
-       if(!s) return '—';
-       const taxRate = key === 'us' ? usTaxRate : euTaxRate;
-       return `<span style="color:var(--bad);font-weight:600">$${Math.round(s * taxRate).toLocaleString()}</span>`;
-     }],
-    [labelWithSub('Monthly income after taxes', 'Your estimated monthly take home pay after taxes'),
-     (key) => {
-       const min = key === 'us' ? sub.salaryUS_min : sub.salaryEU_min;
-       const max = key === 'us' ? sub.salaryUS_max : sub.salaryEU_max;
-       if(!min || !max) return '—';
-       const s = getAvgSalary(min, max);
-       if(!s) return '—';
-       const taxRate = key === 'us' ? usTaxRate : euTaxRate;
-       const monthly = Math.round(s * (1 - taxRate) / 12);
-       return `<span style="color:var(--ok);font-weight:600">$${monthly.toLocaleString()}</span>`;
-     }],
-    [labelWithSub('Monthly cost of living', colSub),
-     (key) => {
-       const col = key === 'us' ? usColMonthly : euColMonthly;
-       return `<span style="color:var(--bad);font-weight:600">$${col.toLocaleString()}</span>`;
-     }],
-    [labelWithSub('Monthly loan payment', 'Amount you would owe to repay loans each month'),
-     (key) => {
-       return `<span style="color:var(--bad);font-weight:600">$${monthlyDebt.toLocaleString()}</span>`;
-     }],
-    [labelWithSub('Debt-to-Income', 'How much of your monthly pay goes to repaying loans?'),
-     (key) => {
-       const min = key === 'us' ? sub.salaryUS_min : sub.salaryEU_min;
-       const max = key === 'us' ? sub.salaryUS_max : sub.salaryEU_max;
-       if(!min || !max) return '—';
-       const s = getAvgSalary(min, max);
-       if(!s) return '—';
-       const taxRate = key === 'us' ? usTaxRate : euTaxRate;
-       const monthly = s * (1 - taxRate) / 12;
-       const pct = (monthlyDebt / monthly * 100).toFixed(1);
-       return `<span style="color:var(--bad);font-weight:600">${pct}%</span>`;
-     }],
-    [labelWithSub('Surplus or deficit/mo', 'Money left over after expenses and loan payments each month'),
-     (key) => {
-       const data = key === 'us' ? chartData.us : chartData.eu;
-       const color = data.surplus >= 0 ? 'var(--ok)' : 'var(--bad)';
-       return `<span style="color:${color};font-weight:600">$${Math.round(Math.abs(data.surplus)).toLocaleString()}</span>`;
-     }],
-    [labelWithSub('Monthly budget', 'Money left over after expenses and loan payments each month. Green means you can afford it, red means you can\'t.'),
-     (key) => buildSingleBar(key === 'us' ? chartData.us : chartData.eu)]
-  ];
-
-  const carousel = buildCarouselHTML(carouselRows, ['us', 'eu'], (key) => key === 'us' ? 'Live/Work in US' : 'Live/Work in EU', carouselId);
-  html += carousel;
-
-  return html;
+  return html + buildTransitionBreakdown(career, sel.study, sel.work, loans[sel.study], B[sel.study][sel.work]);
 }
+
+function buildTransitionBreakdown(career, study, work, loan, b) {
+  const C = window.COUNTRIES || {};
+  const sub = getSub(career);
+  const us = work === 'us';
+  const wName = C[work].name, sName = C[study].name;
+  const range = us ? formatMoneyRange(sub.salaryUS_min, sub.salaryUS_max) : formatMoneyRange(sub.salaryEU_min, sub.salaryEU_max);
+  const row = (label, subtext, value, color) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 12px;border-top:1px solid var(--bdr)"><div><div style="font-weight:700;font-size:13px">${label}</div><div style="font-size:12px;color:var(--tx2);margin-top:2px;line-height:1.5">${subtext}</div></div><div style="font-weight:600;font-size:13px;text-align:right;${color ? 'color:' + color : ''}">${value}</div></div>`;
+  let html = `<div style="border:1px solid var(--bdr);border-radius:6px;margin-bottom:16px;overflow:hidden"><div style="background:var(--lt);padding:8px 12px;font-weight:700;font-size:13px">Study in ${sName}, work in ${wName}</div>`;
+  if (!b.pay) return html + row('Annual salary', 'We have no pay figure for this career here, so the budget cannot be worked out.', '—') + '</div>';
+  html += row('Annual salary', 'Typical pay for people in this career (middle half of workers, not starting pay). The midpoint, ' + usd(b.pay) + ', is used for calculations.' + (us ? '' : ' Pay outside the US uses our Europe estimate' + (work === 'canada' ? ' (we have no Canada pay figures)' : '') + '.'), range, 'var(--ok)');
+  html += row('Taxes', 'Income tax and employee social contributions for a single person at this pay, from OECD Taxing Wages 2025 (includes state/local tax). ' + wName + ': ' + Math.round(b.taxRate * 100) + '% of pay.', usd(b.pay * b.taxRate), 'var(--bad)');
+  html += row('Monthly income after taxes', 'Your estimated monthly take-home pay after taxes', usd(b.takeHome), 'var(--ok)');
+  html += row('Monthly cost of living', 'What people living alone typically spend in ' + wName + ': rent, food, transport, health and everything else (national surveys; young people often spend less).', usd(b.living), 'var(--bad)');
+  html += row('Monthly loan payment', 'What you would owe each month after studying in ' + sName + ', from your choices on the Costs tab', loan > 0 ? usd(loan) : 'No loan needed', 'var(--bad)');
+  html += row('Debt-to-income', 'How much of your monthly take-home pay goes to repaying loans?', b.takeHome ? (loan / b.takeHome * 100).toFixed(1) + '%' : '—', 'var(--bad)');
+  html += row('Money left each month', 'What is left after living costs and loan payments', signedUsd(b.left), budgetTone(b));
+  return html + '</div>';
+}
+
 function renderExChips(){const el=document.getElementById('ex-chips');if(!COUNTRIES_LOADED){el.innerHTML='Loading...';setTimeout(renderExChips,100);return;}let h='';Object.entries(COUNTRIES).forEach(([k,v])=>{h+=`<div class="pill${S.expl===k?' on':''}" onclick="selEx('${k}')"><img src="${v.flag}" style="height:0.9em;vertical-align:middle"> ${v.name}</div>`});el.innerHTML=h}
 function selEx(k){S.expl=k;saveState();renderExChips();updateHdrCarousel();renderPath(k)}
 let carouselTimer=null;
@@ -2110,29 +1961,23 @@ function insightFunding() {
     family: v('sl-parent', S.familySupport, 0), rate: v('sl-rate', S.loanRate, 5.5), years: v('sl-yrs', S.loanRepaymentYears, 10)};
 }
 
-// Monthly budget after graduating, the same numbers as the Transition tab (shared with buildTransitionCareerTable).
-// Europe = the study country if European, else the European countries picked on the Countries tab, else all of them.
+// Monthly budget after graduating, the same numbers as the Transition tab (both use workBudget).
+// Europe = average over the European countries picked on the Countries tab, else all of them; where you study does not change it.
 function afterGradBudget(career, studyCountry, monthlyDebt) {
   const countries = window.COUNTRIES || {};
-  const sub = getSub(career);
-  if (!sub) return null;
-  const isEurope = cc => cc !== 'us' && cc !== 'canada' && getMonthlyLivingCost(cc) != null;
-  const picked = (S.cc || []).filter(isEurope);
-  const euBasisCodes = isEurope(studyCountry) ? [studyCountry] : picked.length ? picked : Object.keys(countries).filter(isEurope);
-  const euBasis = isEurope(studyCountry) ? countries[studyCountry].name + ', where you studied'
-    : picked.length ? 'average of ' + picked.map(cc => countries[cc].name).join(', ')
+  if (!getSub(career)) return null;
+  const picked = (S.cc || []).filter(isEuropeanCc);
+  const euBasisCodes = picked.length ? picked : Object.keys(countries).filter(isEuropeanCc);
+  const euBasis = picked.length ? 'average of ' + picked.map(cc => countries[cc].name).join(', ')
     : 'average of the ' + euBasisCodes.length + ' European countries on this site';
-  const avg = f => euBasisCodes.reduce((s, cc) => s + f(cc), 0) / euBasisCodes.length;
-  const side = (pay, taxRate, living) => {
-    const takeHome = pay ? Math.round(pay * (1 - taxRate) / 12) : 0;
-    return {pay, taxRate, takeHome, living, left: takeHome - living - monthlyDebt};
-  };
-  const usPay = getAvgSalary(sub.salaryUS_min, sub.salaryUS_max);
-  const euPay = getAvgSalary(sub.salaryEU_min, sub.salaryEU_max);
+  const parts = euBasisCodes.map(cc => workBudget(career, cc, monthlyDebt));
+  const avg = f => parts.reduce((s, p) => s + f(p), 0) / parts.length;
+  const pay = parts[0].pay, taxRate = pay ? avg(p => p.taxRate) : 0, living = Math.round(avg(p => p.living));
+  const takeHome = pay ? Math.round(pay * (1 - taxRate) / 12) : 0;
   return {
     euBasisCodes, euBasis,
-    us: side(usPay, usPay ? getTaxRate('us', usPay) : 0, Math.round(getMonthlyLivingCost('us') || 0)),
-    eu: side(euPay, euPay ? avg(cc => getTaxRate(cc, euPay)) : 0, Math.round(avg(cc => getMonthlyLivingCost(cc))))
+    us: workBudget(career, 'us', monthlyDebt),
+    eu: {pay, taxRate, takeHome, living, left: takeHome - living - monthlyDebt}
   };
 }
 

@@ -61,6 +61,7 @@ const universityPathfinderConfig = {
     'stateOfResidency',
     'cc',
     'costCC',
+    'transitionWork',
     'expl',
     'uniSelectivity',
     'scholarshipAmount',

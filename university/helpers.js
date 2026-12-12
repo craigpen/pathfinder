@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.32.1';window.VERSION=VERSION;
+const VERSION='v1.33.0';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -445,6 +445,7 @@ async function loadCountriesData() {
     const validCodes = Object.keys(data);
     if (S.cc) S.cc = S.cc.filter(k => validCodes.includes(k));
     if (S.costCC) S.costCC = S.costCC.filter(k => validCodes.includes(k));
+    if (S.transitionWork) S.transitionWork = S.transitionWork.filter(k => validCodes.includes(k));
     if (S.expl && !validCodes.includes(S.expl)) S.expl = null;
 
     return true;
@@ -618,6 +619,7 @@ window.S = {
   prac: [],
   cc: [],
   costCC: [],
+  transitionWork: [],
   expl: null,
   playlist: null,
   flex: [],
@@ -662,6 +664,7 @@ function saveState() {
     stateOfResidency: S.stateOfResidency,
     cc: S.cc,
     costCC: S.costCC,
+    transitionWork: S.transitionWork,
     expl: S.expl,
     uniSelectivity: S.uniSelectivity,
     scholarshipAmount: S.scholarshipAmount,
