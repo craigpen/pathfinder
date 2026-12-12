@@ -2024,13 +2024,16 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
   // Cost of living varies by work location
   const usColMonthly = Math.round(getMonthlyLivingCost('us') || 0);
 
-  // EU COL: average of selected EU countries from Costs tab
-  const euCountries = (S.cc || []).filter(cc => cc !== 'us');
-  let euColTotal = 0;
-  euCountries.forEach(cc => {
-    euColTotal += getMonthlyLivingCost(cc) || 0;
-  });
-  const euColMonthly = euCountries.length > 0 ? Math.round(euColTotal / euCountries.length) : 0;
+  // Europe column: the study country if it's in Europe; else the European countries picked on the
+  // Countries tab; else every European country we have. Never 0 (before v1.29.5 it was 0 with none picked).
+  const isEurope = cc => cc !== 'us' && cc !== 'canada' && getMonthlyLivingCost(cc) != null;
+  const picked = (S.cc || []).filter(isEurope);
+  const euBasisCodes = isEurope(studyCountry) ? [studyCountry] : picked.length ? picked : Object.keys(countries).filter(isEurope);
+  const euColMonthly = Math.round(euBasisCodes.reduce((s, cc) => s + getMonthlyLivingCost(cc), 0) / euBasisCodes.length);
+  const euBasis = isEurope(studyCountry) ? countries[studyCountry].name + ', where you studied'
+    : picked.length ? 'average of ' + picked.map(cc => countries[cc].name).join(', ')
+    : 'average of the ' + euBasisCodes.length + ' European countries on this site';
+  const colSub = 'Housing, food, local travel and personal spending. US: national figure. Europe: ' + euBasis;
 
   // Calculate table values once (source of truth for both table and bar chart)
   const usAvgSalary = getAvgSalary(sub.salaryUS_min, sub.salaryUS_max);
@@ -2068,7 +2071,7 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
       const monthly = Math.round(s * (1 - taxRate) / 12);
       return `$${monthly.toLocaleString()}`;
     }},
-    {label: 'Monthly cost of living', sublabel: 'Estimate of housing, food, travel, and personal experiences', us: null, eu: null, color: 'var(--bad)', fn: (salary, isUS) => {
+    {label: 'Monthly cost of living', sublabel: colSub, us: null, eu: null, color: 'var(--bad)', fn: (salary, isUS) => {
       const col = isUS ? usColMonthly : euColMonthly;
       return `$${col.toLocaleString()}`;
     }},
@@ -2207,7 +2210,7 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
        const monthly = Math.round(s * (1 - taxRate) / 12);
        return `<span style="color:var(--ok);font-weight:600">$${monthly.toLocaleString()}</span>`;
      }],
-    [labelWithSub('Monthly cost of living', 'Estimate of housing, food, travel, and personal expenses'),
+    [labelWithSub('Monthly cost of living', colSub),
      (key) => {
        const col = key === 'us' ? usColMonthly : euColMonthly;
        return `<span style="color:var(--bad);font-weight:600">$${col.toLocaleString()}</span>`;
