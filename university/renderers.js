@@ -417,22 +417,14 @@ function renderDiscoveryPills() {
   });
 
   // Update slider display values
-  if (S.scholarshipAmount) {
-    document.getElementById('sl-schol').value = S.scholarshipAmount;
-    document.getElementById('sl-schol-v').textContent = '$' + parseInt(S.scholarshipAmount).toLocaleString();
-  }
-  if (S.collegeSavings) {
-    document.getElementById('sl-savings').value = S.collegeSavings;
-    document.getElementById('sl-savings-v').textContent = '$' + parseInt(S.collegeSavings).toLocaleString();
-  }
-  if (S.partTimeWork) {
-    document.getElementById('sl-work').value = S.partTimeWork;
-    document.getElementById('sl-work-v').textContent = '$' + parseInt(S.partTimeWork).toLocaleString() + '/yr';
-  }
-  if (S.familySupport) {
-    document.getElementById('sl-parent').value = S.familySupport;
-    document.getElementById('sl-parent-v').textContent = '$' + parseInt(S.familySupport).toLocaleString() + '/yr';
-  }
+  document.getElementById('sl-schol').value = S.scholarshipAmount || 0;
+  document.getElementById('sl-schol-v').textContent = '$' + parseInt(S.scholarshipAmount || 0).toLocaleString();
+  document.getElementById('sl-savings').value = S.collegeSavings || 0;
+  document.getElementById('sl-savings-v').textContent = '$' + parseInt(S.collegeSavings || 0).toLocaleString();
+  document.getElementById('sl-work').value = S.partTimeWork || 0;
+  document.getElementById('sl-work-v').textContent = '$' + parseInt(S.partTimeWork || 0).toLocaleString() + '/yr';
+  document.getElementById('sl-parent').value = S.familySupport || 0;
+  document.getElementById('sl-parent-v').textContent = '$' + parseInt(S.familySupport || 0).toLocaleString() + '/yr';
   if (S.loanRate) {
     document.getElementById('sl-rate').value = S.loanRate;
     document.getElementById('sl-rate-v').textContent = S.loanRate + '%';
@@ -3225,9 +3217,9 @@ function renderInsights(){
           const route = getCommunityCollegeRoute(baseTui);
           if(route) pros.push('Starting at a community college for 2 years, then transferring to finish your bachelor\'s, could save ~$' + route.savings.toLocaleString() + ' in tuition. Check that your credits will transfer before you enroll');
         }
-        if(baseTui > 0 && S.scholarshipAmount && S.scholarshipAmount < baseTui * 0.3) {
-          cons.push('Your scholarship estimate ($' + S.scholarshipAmount.toLocaleString() + ') covers less than 30% of tuition ($' + baseTui.toLocaleString() + '/yr) — consider researching additional scholarships to reduce loans');
-        } else if(baseTui > 0 && !S.scholarshipAmount) {
+        if(baseTui > 0 && schol && schol < baseTui * 0.3) {
+          cons.push('Your scholarship estimate ($' + schol.toLocaleString() + ') covers less than 30% of tuition ($' + baseTui.toLocaleString() + '/yr) — consider researching additional scholarships to reduce loans');
+        } else if(baseTui > 0 && !schol) {
           cons.push('No scholarships or grants estimated yet — consider researching funding opportunities to reduce tuition costs');
         }
 
