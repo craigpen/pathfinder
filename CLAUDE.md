@@ -246,7 +246,7 @@ The Insights tab reads the student's choices from every earlier tab as **one pla
 4. How you'll pay: funding sliders, amount to borrow, repayment
 5. After you graduate: where the student wants to live and work
 
-Each chapter = a **narrative lead-in** (`narr[key]`, one or two sentences that interpret the choices, with `makePill()` highlights) followed by its insights. A chapter with no narrative and no insights is skipped; one with no insights shows only its narrative (no filler). The page ends with "The bottom line": the pro and the conflict/con with the highest `weight`.
+Each chapter = a **narrative lead-in** (`narr[key]`, one or two sentences that interpret the choices, with `makePill()` highlights) followed by its insights. Chapter headings are unnumbered (v1.32.1). A chapter with no narrative and no insights is skipped; one with no insights shows only its narrative (no filler). The page ends with "The bottom line": the pro and the conflict/con with the highest `weight`.
 
 **Insight types & emoji:** `pro` ✅ green `var(--ok)`; `neutral` ℹ️ gray `var(--tx2)`; `con` ⚠️ orange `var(--warn)`; `conflict` 💥 red `var(--bad)` (two choices directly contradict, e.g. "only a bachelor's" × a career that requires a PhD). Shown as cards (`renderInsightItem`) with a coloured left border, ordered pro → neutral → con → conflict. One layout for desktop and mobile (stacked cards, no table/carousel).
 

@@ -2530,7 +2530,7 @@ function renderInsights(){
     const items = ch[key].slice().sort((a, b) => order[a.type] - order[b.type]);
     if (!narr[key] && !items.length) return;
     n++;
-    html += '<h2 style="margin:28px 0 6px;color:var(--dk);font-size:20px">' + n + '. ' + title + '</h2>';
+    html += '<h2 style="margin:28px 0 6px;color:var(--dk);font-size:20px">' + title + '</h2>';
     if (narr[key]) html += '<p style="line-height:1.6;color:var(--tx1);margin:6px 0 10px;font-size:14px">' + narr[key] + '</p>';
     items.forEach(it => { html += renderInsightItem(it); });
   });
