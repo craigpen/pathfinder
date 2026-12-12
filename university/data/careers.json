@@ -644,6 +644,16 @@
               "norm": "required"
             },
             {
+              "level": "graduate",
+              "names": [
+                "Master"
+              ],
+              "prerequisite": "Bachelor",
+              "us_years": 2,
+              "eu_years": 2,
+              "norm": "typical"
+            },
+            {
               "level": "doctoral",
               "names": [
                 "PhD"
@@ -654,7 +664,7 @@
               "norm": "optional"
             }
           ],
-          "requirement_summary": "Bachelor required, PhD optional"
+          "requirement_summary": "Bachelor required, Master typical, PhD optional"
         },
         "portability": {
           "level": "HIGH",
@@ -666,6 +676,8 @@
           "scope": "us",
           "qualifier": null
         },
+        "postGraduateFunded": false,
+        "typicalPostGraduateYears": 2,
         "resources": [
           {
             "title": "AEA",
@@ -682,9 +694,9 @@
         "salaryEU_min": 52000,
         "salaryEU_max": 102000,
         "costUS_min": 48000,
-        "costUS_max": 180000,
+        "costUS_max": 240000,
         "costEU_min": 2000,
-        "costEU_max": 52000
+        "costEU_max": 87000
       },
       "Human Resources": {
         "growth": {
@@ -1156,10 +1168,10 @@
               "prerequisite": "Bachelor",
               "us_years": 5,
               "eu_years": 4,
-              "norm": "optional"
+              "norm": "required"
             }
           ],
-          "requirement_summary": "Bachelor required, PhD optional"
+          "requirement_summary": "Bachelor required, PhD required"
         },
         "portability": {
           "level": "HIGH",

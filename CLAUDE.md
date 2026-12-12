@@ -775,6 +775,7 @@ if(isEU && uni.tuition_eu !== undefined) {
 - EU salary = new US value × that career's previous EU/US ratio, so the EU estimate tracks the US one
 - Growth/demand = BLS 2025–35 employment projections from `data/bls/projections-2025-35.tsv` (copied from the BLS projections table; the XLSX link refuses scripts, so read the table in a browser)
 - Pay is not refreshed where BLS has no annual wage (actors, musicians) or where it misleads (Medicine: OEWS top-codes physician pay) — see `KEEP_SALARY`
+- SOC check (Dec 2026): Physics 19-2012, Astronomy 19-2011, Economics 19-3011 are already the right codes; OEWS May 2025 25th–75th: physicists $111,720–$222,760, astronomers $99,920–$166,000, economists $89,330–$174,720 (matches careers.json). Education follows BLS OOH "typical entry-level education": physicists and astronomers = doctoral (Physics and Astronomy PhD `required`; federal jobs can take a bachelor's), economists = master's (Economics Master `typical`, PhD optional; costs recomputed per the Cost Fields rule)
 - Run yearly: refresh the TSV, run `python university/data/bls/refresh_bls.py`, review the before/after, bump version
 
 #### Licensing Field (structured, scope-aware)
@@ -1418,4 +1419,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-11 (sourced living costs for all 13 countries)
+**Last Updated:** 2026-12-11 (Physics/Economics education matches BLS OOH)
