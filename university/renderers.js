@@ -2997,49 +2997,31 @@ function renderInsights(){
         if(S.motivations && S.motivations.includes('Independence & flexibility')) pros.push('Aligns with flexibility motivation');
       }
       
-      // Language - provide nuanced feedback based on actual options AND user language proficiency
-      if(lang){
-        const langLower = lang.toLowerCase();
-        // Map country keys to language names for proficiency check
-        const countryLangMap = {'sweden': 'Swedish', 'germany': 'German', 'france': 'French', 'spain': 'Spanish', 'italy': 'Italian', 'denmark': 'Danish', 'netherlands': 'Dutch'};
-        const userHasLanguage = S.languages && S.languages.length > 0 && countryLangMap[k] && S.languages.includes(countryLangMap[k]);
-
-        // Full English instruction
-        if(k === 'us' || k === 'uk' || k === 'ireland' || k === 'canada'){
-          pros.push('All instruction in English — no language barrier for studies');
-        }
-        // Many/substantial English options
-        else if(langLower.includes('many') || langLower.includes('several')){
-          pros.push('80+ English-taught programs available; electives can be in local language');
-          if(S.lang === 'Slower language learner') {
-            pros.push('Wide English availability reduces language pressure — can focus on local language skills gradually');
-          } else {
-            pros.push('Prepare with A2-B1 local language proficiency for daily life and some coursework');
-          }
-        }
-        // Growing/some English options
-        else if(langLower.includes('growing') || langLower.includes('some')){
-          pros.push('30-50 English-taught programs; most require B1-B2 local language proficiency');
-          if(S.lang === 'Slower language learner' && !userHasLanguage) {
-            cons.push('Limited English programs require significant local language study (B1-B2 level = 6-12 months intensive)');
-          }
-          else if(userHasLanguage) {
-            pros.push('Your conversational proficiency gives advantage; can strengthen to B1-B2 during studies');
-          }
-        }
-        // Primarily local language
-        else if(langLower.includes('typical') || langLower.includes('primary')){
-          cons.push('B2-C1 local language proficiency required for most programs (12-18 months intensive study)');
-          if(S.lang === 'Slower language learner' && !userHasLanguage) {
-            cons.push('Significant language barrier — require dedicated 1-2 years language prep before university');
-          }
-          else if(userHasLanguage) {
-            pros.push('Your conversational foundation helpful; strengthen to B2 for academic success');
-          }
-          pros.push('Universities typically offer language support and prep courses for international students');
+      // Language of teaching for bachelor's degrees (countries.json: englishBachelors, localLanguages, localLanguageLevel, languageNote)
+      const cInfo = COUNTRIES[k] || {};
+      const engLevel = cInfo.englishBachelors;
+      const locals = cInfo.localLanguages || [];
+      const localStr = locals.length > 1 ? locals.slice(0, -1).join(', ') + ' or ' + locals[locals.length - 1] : (locals[0] || '');
+      const spoken = locals.filter(l => S.languages && S.languages.includes(l));
+      const lvl = cInfo.localLanguageLevel ? ' (about ' + cInfo.localLanguageLevel.replace('-', '–') + ')' : '';
+      if(engLevel === 'all'){
+        pros.push('Taught in English — no language barrier for studies');
+      } else if(engLevel === 'many'){
+        pros.push('Many bachelor\'s degrees are taught in English');
+        pros.push(localStr + ' helps with daily life and part-time jobs, but you don\'t need it to study');
+      } else if(engLevel){
+        const engText = engLevel === 'some' ? 'some subjects are taught in English' : engLevel === 'few' ? 'only a few are taught in English' : 'very few are taught in English';
+        cons.push('Most bachelor\'s degrees are taught in ' + localStr + lvl + '; ' + engText);
+        if(spoken.length > 0){
+          pros.push('You speak ' + spoken.join(' and ') + ' — build it up' + lvl.replace(' (about ', ' to about ').replace(')', '') + ' to open up most programs');
+        } else if(S.lang === 'Slower language learner'){
+          cons.push('Reaching that level from scratch usually takes one to two years of study, so look for English-taught programs or plan time to learn ' + localStr);
+        } else {
+          pros.push('Many universities offer language courses before and during your degree');
         }
       }
-      
+      if(cInfo.languageNote) pros.push('ℹ️ ' + cInfo.languageNote);
+
       // Scholarships - add availability info for all countries
       // Undergraduate scholarships for students from outside the country (no invented percentages; see CLAUDE.md)
       const scholMap = {

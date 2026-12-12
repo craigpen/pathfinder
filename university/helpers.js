@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.28.7';window.VERSION=VERSION;
+const VERSION='v1.28.8';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -1118,7 +1118,8 @@ function getCostInsight(selectedCountries, cost) {
 
 function getLanguageInsight(country, aptitude) {
   if (!country || !aptitude) return null;
-  const isEnglish = (getCountryLanguage(country) || '').toLowerCase().includes('english');
+  const eng = window.COUNTRIES?.[country]?.englishBachelors;
+  const isEnglish = eng === 'all' || eng === 'many';  // most bachelor's can be studied in English
   const key = isEnglish ? 'english' : 'non_english';
   return INSIGHTS.languageAptitude[aptitude]?.[key];
 }
