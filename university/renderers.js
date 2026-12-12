@@ -1758,13 +1758,14 @@ function buildTransitionBreakdown(career, study, work, loan, b) {
   const C = window.COUNTRIES || {};
   const sub = getSub(career);
   const us = work === 'us';
-  const wName = C[work].name, sName = C[study].name;
+  const the = k => ['us', 'uk', 'netherlands'].includes(k) ? 'the ' : '';  // "the United States" in a sentence
+  const wName = the(work) + C[work].name, sName = the(study) + C[study].name;
   const range = us ? formatMoneyRange(sub.salaryUS_min, sub.salaryUS_max) : formatMoneyRange(sub.salaryEU_min, sub.salaryEU_max);
   const row = (label, subtext, value, color) => `<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:8px 12px;border-top:1px solid var(--bdr)"><div><div style="font-weight:700;font-size:13px">${label}</div><div style="font-size:12px;color:var(--tx2);margin-top:2px;line-height:1.5">${subtext}</div></div><div style="font-weight:600;font-size:13px;text-align:right;${color ? 'color:' + color : ''}">${value}</div></div>`;
   let html = `<div style="border:1px solid var(--bdr);border-radius:6px;margin-bottom:16px;overflow:hidden"><div style="background:var(--lt);padding:8px 12px;font-weight:700;font-size:13px">Study in ${sName}, work in ${wName}</div>`;
   if (!b.pay) return html + row('Annual salary', 'We have no pay figure for this career here, so the budget cannot be worked out.', '—') + '</div>';
   html += row('Annual salary', 'Typical pay for people in this career (middle half of workers, not starting pay). The midpoint, ' + usd(b.pay) + ', is used for calculations.' + (us ? '' : ' Pay outside the US uses our Europe estimate' + (work === 'canada' ? ' (we have no Canada pay figures)' : '') + '.'), range, 'var(--ok)');
-  html += row('Taxes', 'Income tax and employee social contributions for a single person at this pay, from OECD Taxing Wages 2025 (includes state/local tax). ' + wName + ': ' + Math.round(b.taxRate * 100) + '% of pay.', usd(b.pay * b.taxRate), 'var(--bad)');
+  html += row('Taxes', 'Income tax and employee social contributions for a single person at this pay, from OECD Taxing Wages 2025 (includes state/local tax). In ' + wName + ': ' + Math.round(b.taxRate * 100) + '% of pay.', usd(b.pay * b.taxRate), 'var(--bad)');
   html += row('Monthly income after taxes', 'Your estimated monthly take-home pay after taxes', usd(b.takeHome), 'var(--ok)');
   html += row('Monthly cost of living', 'What people living alone typically spend in ' + wName + ': rent, food, transport, health and everything else (national surveys; young people often spend less).', usd(b.living), 'var(--bad)');
   html += row('Monthly loan payment', 'What you would owe each month after studying in ' + sName + ', from your choices on the Costs tab', loan > 0 ? usd(loan) : 'No loan needed', 'var(--bad)');

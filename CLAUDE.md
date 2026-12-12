@@ -215,6 +215,7 @@ The version badge (bottom right of header) is displayed if `window.VERSION` is s
 - **Be encouraging & realistic**. Don't overwhelm with options; guide with clear comparisons
 - Every heading, explanation, and tooltip should be understood by someone with zero background knowledge
 - Test content clarity: would a first-time reader understand this without Googling?
+- In sentences, write "the United States", "the United Kingdom", "the Netherlands" (Insights `name()`, Transition breakdown `the()`); table headers and pills keep the bare name
 
 ### 4. Mobile Responsiveness (Non-Negotiable)
 - **Desktop/Landscape** (min-aspect-ratio: 1/1.2): Display tables
