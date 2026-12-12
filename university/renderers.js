@@ -1725,6 +1725,7 @@ function calculateCostData(countryCode, scholarship, savingsTotal, workContrib, 
   const afterSupport = Math.max(0, yearTotal - totalSupport);
 
   const totalCost = afterSupport * y;
+  const grossCost = (Math.round(baseTuition) + (c.room || 0) + (c.books || 0) + (c.personal || 0) + (c.travel || 0)) * y;
 
   let monthlyPayment = 0;
   let totalRepaid = 0;
@@ -1751,6 +1752,7 @@ function calculateCostData(countryCode, scholarship, savingsTotal, workContrib, 
   }
 
   return {
+    grossCost: grossCost,
     tuition: adjTui,
     housing: c.room,
     books: c.books,
@@ -1854,18 +1856,21 @@ function renderCostTable(){
     t+='</tr>';
   });
   
-  // Find max for cost bar scaling
-  const mx=Math.max(1,...sel.map(k=>costDataMap[k].totalCost));
-  
-  // Total cost after support
-  const totalSupport = scholarshipAmount + savingsTotal + (work * (sel[0] ? costDataMap[sel[0]].years : 4)) + (parent * (sel[0] ? costDataMap[sel[0]].years : 4));
-  t+='<tr style="font-weight:700"><td class="al">Total cost after support</td>';
-  sel.forEach(k=>{
-    const data=costDataMap[k];
-    const pct=Math.round(data.totalCost/mx*100);
-    const col=pct<35?'var(--ok)':pct<65?'var(--warn)':'var(--bad)';
-    t+=`<td>${fmt(data.totalCost)} ${totalSupport>0?'<span style="color:var(--ok);font-size:12px">(−'+fmt(totalSupport)+')</span>':''}  <span style="font-weight:400;font-size:12px">(${data.years} yr)</span><br><div class="cost-bar" style="width:${Math.max(pct,10)}%;background:${col}">${fmt(data.totalCost)}</div></td>`;
-  });
+  // Amount to borrow = total cost after your support (no bar or colour: the numbers compare directly)
+  const supportNote = d => { const s = Math.max(0, Math.round(d.grossCost - d.totalCost)); return s > 0 ? ' <span style="color:var(--ok);font-size:12px">(−' + fmt(s) + ' from your support)</span>' : ''; };
+  const borrowCell = k => { const d = costDataMap[k]; return `${fmt(d.totalCost)}${supportNote(d)} <span style="font-weight:400;font-size:12px">(${d.years} yr)</span>`; };
+  // Loans: none needed, or too small to be worth a loan, read better as words than as $0 or $8/mo
+  const SMALL_GAP = 5000;
+  const loanCell = (k, kind) => {
+    const d = costDataMap[k];
+    if(d.totalCost <= 0) return kind === 'pay' ? 'No loan needed' : '—';
+    if(d.totalCost < SMALL_GAP) return kind === 'pay' ? 'Small gap (' + fmt(d.totalCost) + ' in total): usually covered by savings or part-time work rather than a loan' : '—';
+    if(kind === 'pay') return `${fmt(d.monthlyPayment)}/mo <span style="color:var(--tx2);font-size:12px">for ${yrs} years</span>`;
+    if(kind === 'repaid') return `${fmt(d.totalRepaid)} <span style="color:var(--tx2);font-size:12px">paying back over ${yrs} years at ${document.getElementById('sl-rate').value}%</span>`;
+    return `${fmt(d.interest)} <span style="color:var(--tx2);font-size:12px">extra cost of borrowing</span>`;
+  };
+  t+='<tr style="font-weight:700"><td class="al">Amount to borrow<br><span style="font-weight:400;font-size:12px;color:var(--tx2)">total cost after your support</span></td>';
+  sel.forEach(k=>{ t+=`<td>${borrowCell(k)}</td>`; });
   t+='</tr>';
   
   // Community-college transfer route (US only)
@@ -1881,28 +1886,15 @@ function renderCostTable(){
     t+='</tr>';
   }
 
-  // Monthly payment
+  // Monthly payment, total repaid, interest
   t+='<tr style="border-top:2px solid var(--bdr);padding-top:8px"><td class="al" style="font-weight:600">Monthly loan payment</td>';
-  sel.forEach(k=>{
-    const data=costDataMap[k];
-    t+=`<td style="font-weight:600">${fmt(data.monthlyPayment)}/mo <span style="color:var(--tx2);font-size:12px">for ${yrs} years</span></td>`;
-  });
+  sel.forEach(k=>{ t+=`<td style="font-weight:600">${loanCell(k,'pay')}</td>`; });
   t+='</tr>';
-  
-  // Total repaid
   t+='<tr><td class="al">Total repaid</td>';
-  sel.forEach(k=>{
-    const data=costDataMap[k];
-    t+=`<td>${fmt(data.totalRepaid)} <span style="color:var(--tx2);font-size:12px">paying back over ${yrs} years at ${document.getElementById('sl-rate').value}%</span></td>`;
-  });
+  sel.forEach(k=>{ t+=`<td>${loanCell(k,'repaid')}</td>`; });
   t+='</tr>';
-  
-  // Interest
   t+='<tr><td class="al">Interest beyond borrowed</td>';
-  sel.forEach(k=>{
-    const data=costDataMap[k];
-    t+=`<td>${fmt(data.interest)} <span style="color:var(--tx2);font-size:12px">extra cost of borrowing</span></td>`;
-  });
+  sel.forEach(k=>{ t+=`<td>${loanCell(k,'interest')}</td>`; });
   t+='</tr>';
   
   t+='</tbody></table>';
@@ -1915,11 +1907,11 @@ function renderCostTable(){
     ['Books & Supplies',k=>`${fmt(costDataMap[k].books)}/yr`],
     ['Personal / Living',k=>`${fmt(costDataMap[k].personal)}/yr`],
     ['Travel',k=>`${fmt(costDataMap[k].travel)}/yr`],
-    ['Total cost after support',k=>`${fmt(costDataMap[k].totalCost)} ${totalSupport>0?'<span style="color:var(--ok);font-size:12px">(−'+fmt(totalSupport)+')</span>':''}`],
+    ['Amount to borrow (cost after your support)',borrowCell],
     ...(sel.includes('us')?[['Community college start',ccCell]]:[]),
-    ['Monthly loan payment',k=>`${fmt(costDataMap[k].monthlyPayment)}/mo for ${yrs} years`],
-    ['Total repaid',k=>`${fmt(costDataMap[k].totalRepaid)}`],
-    ['Interest beyond borrowed',k=>`${fmt(costDataMap[k].interest)}`]
+    ['Monthly loan payment',k=>loanCell(k,'pay')],
+    ['Total repaid',k=>loanCell(k,'repaid')],
+    ['Interest beyond borrowed',k=>loanCell(k,'interest')]
   ];
 
   const carousel = buildCarouselHTML(carouselRows, sel, (k) => `<img src="${COUNTRIES[k].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[k].name}`, 'cost-carousel');
