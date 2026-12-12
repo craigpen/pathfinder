@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.28.6';window.VERSION=VERSION;
+const VERSION='v1.28.7';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -682,12 +682,12 @@ function loadState() {
     pruneUnknownCareers();
 
     // Restore slider values
-    if (state.scholarshipAmount !== undefined) document.getElementById('sl-schol').value = state.scholarshipAmount;
-    if (state.collegeSavings !== undefined) document.getElementById('sl-savings').value = state.collegeSavings;
-    if (state.partTimeWork !== undefined) document.getElementById('sl-work').value = state.partTimeWork;
-    if (state.familySupport !== undefined) document.getElementById('sl-parent').value = state.familySupport;
-    if (state.loanRate !== undefined) document.getElementById('sl-rate').value = state.loanRate;
-    if (state.loanRepaymentYears !== undefined) document.getElementById('sl-yrs').value = state.loanRepaymentYears;
+    document.getElementById('sl-schol').value = state.scholarshipAmount == null ? 0 : state.scholarshipAmount;  // an empty range input jumps to its midpoint
+    document.getElementById('sl-savings').value = state.collegeSavings == null ? 0 : state.collegeSavings;  // an empty range input jumps to its midpoint
+    document.getElementById('sl-work').value = state.partTimeWork == null ? 0 : state.partTimeWork;  // an empty range input jumps to its midpoint
+    document.getElementById('sl-parent').value = state.familySupport == null ? 0 : state.familySupport;  // an empty range input jumps to its midpoint
+    document.getElementById('sl-rate').value = state.loanRate == null ? 5.5 : state.loanRate;  // an empty range input jumps to its midpoint
+    document.getElementById('sl-yrs').value = state.loanRepaymentYears == null ? 10 : state.loanRepaymentYears;  // an empty range input jumps to its midpoint
 
     // Restore inStateToggle button state
     if (state.inStateToggle !== undefined) {

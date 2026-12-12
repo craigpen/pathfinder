@@ -1036,11 +1036,13 @@ header: {
    ```
    Pills must exist before loadState() tries to apply "on" class.
    
-3. **Saved names can go stale** — `S.cats` / `S.subCareers` come from localStorage and may name categories or careers that careers.json later renamed or removed. `pruneUnknownCareers()` (helpers.js) drops unknown ones; `loadState()` and the Promise.all finish call it, and it does nothing until `CAREERS_LOADED` (so never call it from a loader). `renderInsights` also skips a `getSub()` that returns null. When you rename a career, saved states heal themselves.
+3. **Range sliders and empty values** — never set a range input's `value` to `null`/`''`: the browser puts it at the midpoint (scholarship slider → $50,000). Before v1.28.7 `loadState()` did this for every visitor who hadn't moved the cost sliders, so costs assumed ~$150k of funding. Restore with a default (`state.x == null ? 0 : state.x`). Cost calculations read the slider elements, so the slider is the source of truth for amounts
 
-4. **Catch duplicate loader calls** — When refactoring async loaders into Promise.all(), check for and remove redundant calls elsewhere (e.g., lines that call `loaderFunc()` after already adding it to the promise list). Each loader should execute exactly once.
+4. **Saved names can go stale** — `S.cats` / `S.subCareers` come from localStorage and may name categories or careers that careers.json later renamed or removed. `pruneUnknownCareers()` (helpers.js) drops unknown ones; `loadState()` and the Promise.all finish call it, and it does nothing until `CAREERS_LOADED` (so never call it from a loader). `renderInsights` also skips a `getSub()` that returns null. When you rename a career, saved states heal themselves.
 
-5. **Console logs confirm execution** — Single console line per loader (e.g., "✓ Loaded countries.json") means once. Duplicate lines mean loaders are running twice.
+5. **Catch duplicate loader calls** — When refactoring async loaders into Promise.all(), check for and remove redundant calls elsewhere (e.g., lines that call `loaderFunc()` after already adding it to the promise list). Each loader should execute exactly once.
+
+6. **Console logs confirm execution** — Single console line per loader (e.g., "✓ Loaded countries.json") means once. Duplicate lines mean loaders are running twice.
 
 ---
 
