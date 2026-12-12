@@ -2809,12 +2809,12 @@ function renderInsights(){
         if(growth.magnitude === 'very_high'){
           pros.push('Very high job growth');
           const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 120000) pros.push('Entry-level typically $60-80K, advancing to $120K+ with experience');
+          if(salRange && salRange.max >= 120000) pros.push(`Most people in this career earn ${formatMoneyRange(salRange.min, salRange.max)} a year in the US`);
         }
         else if(growth.magnitude === 'high'){
           pros.push('High job growth');
           const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 100000) pros.push('Career progression from entry-level roles to $100K+ range');
+          if(salRange && salRange.max >= 100000) pros.push(`Most people in this career earn ${formatMoneyRange(salRange.min, salRange.max)} a year in the US`);
         }
         else if(growth.magnitude === 'moderate'){
           pros.push('Stable, steady growth');
@@ -2870,20 +2870,16 @@ function renderInsights(){
           cons.push('Typically expensive education, depending on country and financing');
           // Add ROI context if salary data exists
           const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 150000){
-            pros.push('However, graduates typically earn $150K+, with education investment paid off in ~5-7 years');
-          } else if(salRange && salRange.max >= 120000){
-            pros.push('However, graduates typically earn $120-140K, with education investment paid off in ~8-12 years');
+          if(salRange && salRange.max >= 120000){
+            pros.push(`However, US pay in this career is about ${formatMoneyRange(salRange.min, salRange.max)} a year, which helps pay back the cost over time`);
           }
         }
         else {
           cons.push('Very expensive education');
           // Add ROI context if salary data exists
           const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 200000){
-            pros.push('However, high-earning field with salaries exceeding $200K can justify the investment over time');
-          } else if(salRange && salRange.max >= 140000){
-            pros.push('However, strong earning potential ($140K+) provides pathway to ROI, though payoff takes time');
+          if(salRange && salRange.max >= 140000){
+            pros.push(`However, US pay in this career is about ${formatMoneyRange(salRange.min, salRange.max)} a year, which can pay back the cost, though it takes time`);
           }
         }
       }
@@ -3268,17 +3264,12 @@ function renderInsights(){
   // 1. CAREER-COUNTRY MATCH ANALYSIS
   if(S.subCareers.length > 0 && S.cc.length > 0) {
     const careerCountryMatches = [];
-    const careerSalaryMap = {
-      'Computer Science': '$120-150K', 'Engineering': '$100-140K', 'Medicine': '$150K+',
-      'Business': '$80-120K', 'Data Science': '$130K+', 'Finance': '$100-150K',
-      'Law': '$120-180K', 'Psychology': '$60-90K', 'Environmental Science': '$50-80K'
-    };
-
     S.subCareers.forEach(career => {
       const careerShort = career.split(' - ')[0];
-      const salary = careerSalaryMap[careerShort] || 'varies';
 
       S.cc.forEach(country => {
+        const sal = country === 'us' ? getCareerSalaryUS(career) : getCareerSalaryEU(career);
+        const salary = sal && sal.min && sal.max ? formatMoneyRange(sal.min, sal.max) + ' a year' + (country === 'us' ? '' : ' (European estimate)') : 'varies';
         const countryName = COUNTRIES[country].name;
         // Check if country has strong market for this career
         const strongMarkets = {

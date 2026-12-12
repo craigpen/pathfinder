@@ -284,6 +284,7 @@ insights.push({
    - Most complex insights go here
 
 **Rules for New Insights:**
+- ✅ Pay figures in insight text come from careers.json via `getCareerSalaryUS` / `getCareerSalaryEU` + `formatMoneyRange`, never typed into the text (hard-coded ranges and invented payback years were removed in v1.27.4 and v1.28.2)
 - ✅ All new insights must be added to one of the four tables above
 - ✅ Each insight must have a clear title (no emoji) and message (with emoji at start)
 - ✅ Use appropriate type ('pro', 'neutral', 'con', 'conflict') based on alignment
