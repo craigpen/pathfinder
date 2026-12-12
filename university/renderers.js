@@ -817,48 +817,6 @@ function getDemandForCat(key){
 
 function fmt(n){return'$'+Math.round(n).toLocaleString()}
 
-// Helper function to compute cost results for a country given current financing choices
-function computeCountryCostResults(countryKey, scholDollars, savingsTotal, workAnnual, familyAnnual, loanRate, loanYears){
-  const costBreakdown = getCountryCostBreakdown(countryKey);
-  const tuitionVal = getCostTuition(countryKey);
-  if(!costBreakdown || tuitionVal === null) return null;
-
-  const schYears = parseFloat(getCountryDuration(countryKey)) || 4;
-  let tui = Math.round(Math.max(0, tuitionVal - (+scholDollars || 0) / schYears));  // scholarship slider = total for the whole degree
-  const room = getCountryCostRoom(countryKey) || 0;
-  const books = getCountryCostBooks(countryKey) || 0;
-  const personal = getCountryCostPersonal(countryKey) || 0;
-  const travel = getCountryCostTravel(countryKey) || 0;
-  const dur = parseFloat(getCountryDuration(countryKey)) || 4;
-  
-  const yearTotal = tui + room + books + personal + travel;
-  const total4yr = yearTotal * dur;
-  
-  const annualSavings = savingsTotal / dur;
-  const totalSupport = workAnnual + familyAnnual + annualSavings;
-  const yearAfterSupport = Math.max(0, yearTotal - totalSupport);
-  const yearAfterSupportTotal = yearAfterSupport * dur;
-  const borrowNeeded4yr = Math.max(0, yearAfterSupportTotal);
-  
-  const monthlyRate = (loanRate / 100) / 12;
-  const months = loanYears * 12;
-  let monthlyPayment = 0;
-  if(borrowNeeded4yr > 0 && monthlyRate > 0){
-    monthlyPayment = (borrowNeeded4yr * monthlyRate * Math.pow(1+monthlyRate, months)) / (Math.pow(1+monthlyRate, months) - 1);
-  }
-  
-  return {
-    tuition: tui,
-    total4yr: total4yr,
-    yearAfterSupport: yearAfterSupport,
-    yearAfterSupportTotal: yearAfterSupport * dur,
-    borrowNeeded: borrowNeeded4yr,
-    monthlyPayment: monthlyPayment,
-    loanYears: loanYears,
-    loanRate: loanRate
-  };
-}
-
 function info(k){
     const funding = getCountryFunding(k);
     return funding || {
@@ -1751,36 +1709,19 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
 
   const monthlyDebt = costData.monthlyPayment;
 
-  // Cost of living varies by work location
-  const usColMonthly = Math.round(getMonthlyLivingCost('us') || 0);
-
-  // Europe column: the study country if it's in Europe; else the European countries picked on the
-  // Countries tab; else every European country we have. Never 0 (before v1.29.5 it was 0 with none picked).
-  const isEurope = cc => cc !== 'us' && cc !== 'canada' && getMonthlyLivingCost(cc) != null;
-  const picked = (S.cc || []).filter(isEurope);
-  const euBasisCodes = isEurope(studyCountry) ? [studyCountry] : picked.length ? picked : Object.keys(countries).filter(isEurope);
-  const euColMonthly = Math.round(euBasisCodes.reduce((s, cc) => s + getMonthlyLivingCost(cc), 0) / euBasisCodes.length);
-  const euBasis = isEurope(studyCountry) ? countries[studyCountry].name + ', where you studied'
-    : picked.length ? 'average of ' + picked.map(cc => countries[cc].name).join(', ')
-    : 'average of the ' + euBasisCodes.length + ' European countries on this site';
+  // Same budget as the Insights tab (afterGradBudget): OECD tax at this pay, household-survey living costs.
+  // Europe column: the study country if European, else the European countries picked, else all; never 0.
+  const B = afterGradBudget(career, studyCountry, monthlyDebt);
+  const euBasis = B.euBasis;
+  const usColMonthly = B.us.living, euColMonthly = B.eu.living;
   const colSub = 'What people living alone typically spend: rent, food, transport, health and everything else (national surveys; young people often spend less). Europe: ' + euBasis;
-
-  // Calculate table values once (source of truth for both table and bar chart)
-  const usAvgSalary = getAvgSalary(sub.salaryUS_min, sub.salaryUS_max);
-  const euAvgSalary = getAvgSalary(sub.salaryEU_min, sub.salaryEU_max);
-
-  // Make salary values available to metrics functions (either formatted string for display, or numeric for calculations)
+  const usAvgSalary = B.us.pay, euAvgSalary = B.eu.pay;
   const salaryDisplayUS = formatMoneyRange(sub.salaryUS_min, sub.salaryUS_max);
   const salaryDisplayEU = formatMoneyRange(sub.salaryEU_min, sub.salaryEU_max);
-  // Tax + employee social contributions from OECD Taxing Wages 2025 at this salary (getTaxRate, helpers.js);
-  // Europe = average over the same countries as the living cost (euBasisCodes)
-  const usTaxRate = usAvgSalary ? getTaxRate('us', usAvgSalary) : 0;
-  const euTaxRate = euAvgSalary ? euBasisCodes.reduce((s, cc) => s + getTaxRate(cc, euAvgSalary), 0) / euBasisCodes.length : 0;
-  const usAfterTax = usAvgSalary ? Math.round(usAvgSalary * (1 - usTaxRate) / 12) : 0;
-  const euAfterTax = euAvgSalary ? Math.round(euAvgSalary * (1 - euTaxRate) / 12) : 0;
+  const usTaxRate = B.us.taxRate, euTaxRate = B.eu.taxRate;
+  const usAfterTax = B.us.takeHome, euAfterTax = B.eu.takeHome;
   const taxSub = 'Income tax and employee social contributions for a single person at this pay, from OECD Taxing Wages 2025 (includes state/local tax). US ' + Math.round(usTaxRate * 100) + '%, Europe ' + Math.round(euTaxRate * 100) + '% (' + euBasis + ')';
-  const usSurplus = usAfterTax - usColMonthly - monthlyDebt;
-  const euSurplus = euAfterTax - euColMonthly - monthlyDebt;
+  const usSurplus = B.us.left, euSurplus = B.eu.left;
 
   // Values for bar chart (extracted from table calculations above)
   const chartData = {
@@ -2143,1165 +2084,471 @@ function makePill(text) {
   return '<span style="font-weight:700;color:var(--pri)">' + text + '</span>';
 }
 
-// Generate narrative paragraph from Discovery selections
-function generateNarrativeParagraph(monthlyPaymentMin = null, monthlyPaymentMax = null) {
-  const discoveryParts = [];
-  const financialParts = [];
+// ===== INSIGHTS TAB: one story in five chapters (v1.32.0) =====
+// Each chapter opens with a short narrative built from the student's choices, then lists insights that
+// compare two or more of those choices. Each insight appears once and names the careers or countries it
+// applies to. Facts that depend on one choice only belong on the earlier tabs, not here.
 
-  // ===== DISCOVERY NARRATIVE =====
-  // Careers & Motivations
-  if(S.cats.length > 0 && S.subCareers.length > 0 && S.motivations.length > 0) {
-    const catNames = S.cats.map(k => getCategoryName(k)).join(', ');
-    const careerNames = S.subCareers.join(', ');
-    discoveryParts.push('You\'re broadly interested in ' + makePill(catNames) + ', more specifically ' + makePill(careerNames) + ', and motivated by ' + makePill(S.motivations.map(m => m.toLowerCase()).join(', ')) + '.');
-  } else if(S.cats.length > 0 && S.subCareers.length > 0) {
-    const catNames = S.cats.map(k => getCategoryName(k)).join(', ');
-    const careerNames = S.subCareers.join(', ');
-    discoveryParts.push('You\'re broadly interested in ' + makePill(catNames) + ', more specifically ' + makePill(careerNames) + '.');
-  } else if(S.cats.length > 0 && S.motivations.length > 0) {
-    const catNames = S.cats.map(k => getCategoryName(k)).join(', ');
-    discoveryParts.push('You\'re interested in ' + makePill(catNames) + ', motivated by ' + makePill(S.motivations.map(m => m.toLowerCase()).join(', ')) + '.');
-  } else if(S.cats.length > 0) {
-    const catNames = S.cats.map(k => getCategoryName(k)).join(', ');
-    discoveryParts.push('You\'re interested in ' + makePill(catNames) + '.');
-  }
-  // University location preferences (focus on US context)
-  if(S.inStateTuitionPref) {
-    const prefMap={'in-state-public':'in-state public','out-of-state-public':'out-of-state public','private':'private'};
-    const prefText=prefMap[S.inStateTuitionPref]||S.inStateTuitionPref;
-    discoveryParts.push('For US university selections, you favor ' + makePill(prefText) + ' universities.');
-  }
-  // Cost & Selectivity
-  if(S.cost || (S.uniSelectivity && S.uniSelectivity.length > 0) || S.cc.length > 0) {
-    let costParts = [];
-    if(S.cost) costParts.push('Your view of total education cost suggests it is ' + makePill(S.cost.toLowerCase()));
-    const countryList = S.cc.length > 0 && COUNTRIES_LOADED ? Object.entries(COUNTRIES).filter(([k,v]) => S.cc.includes(k)).map(([k,v]) => v.name).join(', ') : '';
-    const selectivityText = S.uniSelectivity && S.uniSelectivity.length > 0 ? S.uniSelectivity.map(s => s.toLowerCase()).join(' and ') : '';
-    if(selectivityText && countryList) costParts.push('and you\'re considering universities in ' + makePill(countryList) + ' that are ' + makePill(selectivityText) + ' in their admission process');
-    else if(selectivityText) costParts.push('and you\'re considering universities that are ' + makePill(selectivityText) + ' in their admission process');
-    if(costParts.length > 0) discoveryParts.push(costParts.join(', ') + '.');
-  }
-  // Vision
-  if(S.vision) {
-    const visionMap = {'In the US': 'in the US', 'In Europe': 'in Europe', 'Anywhere globally': 'anywhere globally'};
-    const visionText = visionMap[S.vision] || S.vision;
-    discoveryParts.push('In 5 years, you are considering living and working ' + makePill(visionText) + '.');
-  }
-  // Languages
-  if(S.lang || (S.languages && S.languages.length > 0)) {
-    let langParts = [];
-    if(S.lang) langParts.push('You\'re a ' + makePill(S.lang.toLowerCase()) + ' with fluent or conversational proficiency in');
-    if(S.languages && S.languages.length > 0) langParts.push(makePill(S.languages.join(', ')));
-    if(langParts.length > 0) discoveryParts.push(langParts.join(' ') + '.');
-  }
-  // Citizenship
-  if(S.citizen && S.citizen.length > 0) {
-    discoveryParts.push('As a citizen of ' + makePill(S.citizen.join(' and ')) + ', you may be eligible for financial aid, reduced tuition costs, healthcare coverage, or other benefits in applicable countries.');
-  }
-  // Post-grad
-  if(S.postGrad) {
-    discoveryParts.push('Some jobs typically expect more schooling after completing an undergraduate degree — like a master\'s, PhD, medical degree, or law degree.  For these career options, you\'re ' + makePill(S.postGrad.toLowerCase()) + ' degree programs.');
-  }
-
-  // ===== FINANCIAL NARRATIVE =====
-  if(S.scholarshipAmount || S.collegeSavings) {
-    let scholarshipParts = [];
-    if(S.scholarshipAmount) scholarshipParts.push('You anticipate scholarships or grants will reduce your tuition by ' + makePill(fmt(S.scholarshipAmount)) + ' in total');
-    if(S.collegeSavings) scholarshipParts.push('and you have college savings of ' + makePill('$' + S.collegeSavings.toLocaleString()) + ' to contribute to the total cost of your education');
-    if(scholarshipParts.length > 0) financialParts.push(scholarshipParts.join(', ') + '.');
-  }
-
-  if(S.partTimeWork || S.familySupport) {
-    let fundingParts = [];
-    if(S.partTimeWork) fundingParts.push('You are considering a part-time job while in school, and expect to contribute ' + makePill('$' + S.partTimeWork.toLocaleString() + '/yr') + ' to your tuition');
-    if(S.familySupport) fundingParts.push('You anticipate family contributions of about ' + makePill('$' + S.familySupport.toLocaleString() + '/yr') + ' to help pay for your living expenses or tuition');
-    if(fundingParts.length > 0) financialParts.push(fundingParts.join('.  ') + '.');
-  }
-
-  if(S.scholarshipAmount || S.collegeSavings || S.partTimeWork || S.familySupport) {
-    financialParts.push('You will likely take loans to cover the remaining cost after scholarships, grants, college savings, part-time work, and family support.');
-  }
-
-  if(S.loanRate || S.loanRepaymentYears) {
-    let loanParts = [];
-    if(S.loanRate) loanParts.push('You are estimating a loan rate of ' + makePill(S.loanRate + '%'));
-    if(S.loanRepaymentYears) loanParts.push('to be repaid monthly over ' + makePill(S.loanRepaymentYears + ' years'));
-    if(loanParts.length > 0) financialParts.push('Once you start working after graduation, you will  make payments on these loans every month until they are paid off.  ' + loanParts.join(', ') + '.');
-  }
-
-  // Monthly payment range
-  if(monthlyPaymentMin !== null && monthlyPaymentMax !== null && S.loanRepaymentYears) {
-    const formattedMin = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(monthlyPaymentMin);
-    const formattedMax = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(monthlyPaymentMax);
-    financialParts.push('With these loan terms, selected countries, and your cost projections, you should expect to pay between ' + makePill(formattedMin) + ' and ' + makePill(formattedMax) + ' monthly over ' + makePill(S.loanRepaymentYears + ' years') + '.');
-  }
-
-  // Build HTML
-  let html = '';
-  if(discoveryParts.length > 0) {
-    html += '<p style="line-height:1.6;color:var(--tx1);margin:12px 0;font-size:13px">' + discoveryParts.join(' ') + '</p>';
-  }
-  if(financialParts.length > 0) {
-    html += '<p style="line-height:1.6;color:var(--tx1);margin:12px 0;font-size:13px">' + financialParts.join('  ') + '</p>';
-  }
-
-  return html;
+function andList(a) {
+  a = (a || []).filter(Boolean);
+  if (a.length <= 1) return a[0] || '';
+  return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+}
+function usd(n) { return '$' + Math.round(n).toLocaleString(); }
+function usd10(n) { return usd(Math.round(n / 10) * 10); }
+function usdRange(a, b) { return Math.abs(a - b) < 50 ? 'about ' + usd10((a + b) / 2) : usd10(Math.min(a, b)) + '–' + usd10(Math.max(a, b)); }
+function loanPayment(principal, ratePct, years) {
+  const r = ratePct / 100 / 12, m = years * 12;
+  if (!(principal > 0)) return 0;
+  return r > 0 ? principal * r * Math.pow(1 + r, m) / (Math.pow(1 + r, m) - 1) : principal / m;
 }
 
-// Detect conflicts and generate conflict-based insights
-function generateConflictInsights() {
-  const insights = [];
-  if(S.inStateTuitionPref === 'out-of-state-public' && S.cc && S.cc.includes('us')) {
-    insights.push({type: 'con', title: 'Out-of-State Cost', msg: '⚠️ You chose out-of-state public universities. They charge out-of-state tuition, usually far more than public universities in your home state.'});
-  }
-  if((S.cost === 'Critical' || S.cost === 'Balanced with other factors') && S.uniSelectivity && S.uniSelectivity.includes('Very selective')) {
-    insights.push({type: 'conflict', title: 'Cost & Selectivity Tension', msg: '💥 Cost is a priority and you are targeting selective schools. Cost can offset by scholarships (need-based, merit-based, external). Focus on schools with strong aid packages.'});
-  }
-
-  // Rigorous career course requirements check
-  if(S.subCareers && S.subCareers.length > 0 && S.cc.length > 0){
-    const rigorousCareerTypes = ['Medicine', 'Engineering', 'Law', 'Architecture', 'Pharmacy'];
-    const hasRigorousCareer = S.subCareers.some(c => rigorousCareerTypes.some(t => c.includes(t)));
-
-    if(hasRigorousCareer){
-      const flexibleCountries = [];
-      S.cc.forEach(countryKey => {
-        const changePolicy = getCountryChangePolicy(countryKey);
-        if(changePolicy && changePolicy.toLowerCase().includes('easy')){
-          flexibleCountries.push(getCountryName(countryKey));
-        }
-      });
-      if(flexibleCountries.length > 0){
-        insights.push({
-          type: 'info',
-          title: 'Course Requirements',
-          msg: 'ℹ️ Jobs in your chosen careers (' + S.subCareers.slice(0,2).join(', ') + ') may require specific courses taken during your studies.'
-        });
-      }
-    }
-  }
-
-  // Bachelor-only study in expensive countries
-  if(S.cc.length > 0 && S.uniSelectivity && S.uniSelectivity.length > 0 && !S.uniSelectivity.includes('Very selective')){
-    if(S.postGrad === 'Only willing to pursue bachelor'){
-      const expensiveCountries = [];
-      const expensiveMap = {'us': true, 'uk': true, 'canada': true};
-      S.cc.forEach(c => {
-        if(expensiveMap[c]) expensiveCountries.push(COUNTRIES[c].name);
-      });
-      if(expensiveCountries.length > 0 && S.cc.length > 0){
-        const affordableInSelection = S.cc.some(c => !expensiveMap[c]);
-        if(!affordableInSelection){
-          insights.push({
-            type: 'conflict',
-            title: 'Cost & Undergraduate Degree focus',
-            msg: '💥 You\'re planning undergraduate-only study in expensive countries (' + expensiveCountries.join(', ') + '). Consider: public universities in Germany, France, Italy or Spain charge low fees even for students from outside the EU (see the Countries tab), or plan flexible financing.'
-          });
-        }
-      }
-    }
-  }
-
-  if(S.vision === 'In the US' && (S.cc.includes('sweden') || S.cc.includes('germany') || S.cc.includes('france') || S.cc.includes('italy') || S.cc.includes('spain') || S.cc.includes('netherlands') || S.cc.includes('denmark') || S.cc.includes('ireland'))) {
-    insights.push({type: 'info', title: 'Bridging Vision & Location', msg: 'ℹ️ You want to work in the US but are exploring European universities. Some charge low fees, but check that employers in your field recognise the degree, and plan for degrees that are 3 years and more specialised.'});
-  }
-  if(S.lang === 'Slower language learner' && S.languages && S.languages.length >= 2) {
-    insights.push({type: 'info', title: 'Language Capability', msg: 'ℹ️ You\'ve selected multiple languages despite finding languages challenging. This shows determination—consider studying abroad where you can immerse in new languages.'});
-  }
-  return insights;
+// Funding inputs: the Costs tab sliders are the source of truth; saved state covers a page not yet built
+function insightFunding() {
+  const v = (id, saved, dflt) => { const e = document.getElementById(id); const x = e ? parseFloat(e.value) : NaN; return isNaN(x) ? (saved == null ? dflt : +saved) : x; };
+  return {schol: v('sl-schol', S.scholarshipAmount, 0), savings: v('sl-savings', S.collegeSavings, 0), work: v('sl-work', S.partTimeWork, 0),
+    family: v('sl-parent', S.familySupport, 0), rate: v('sl-rate', S.loanRate, 5.5), years: v('sl-yrs', S.loanRepaymentYears, 10)};
 }
 
-// Generate independent insights for individual Discovery selections
-function generateSelectionInsights() {
-  const insights = [];
-  if(S.lang === 'Normal language learner') insights.push({type: 'neutral', title: 'Language Planning', msg: 'ℹ️ Plan 1-2 years to reach conversational fluency in a new language.'});
-  else if(S.lang === 'Slower language learner') insights.push({type: 'con', title: 'Language Strategy', msg: '⚠️ You may encounter a language barrier in non-English programs. Look for English-taught options or plan intensive language prep. Some EU countries are much stronger than others for English degree programs.'});
-
-  if(S.citizen && S.citizen.includes('US')) {
-    if(S.citizen.includes('EU')) insights.push({type: 'pro', title: 'US + EU Citizenship', msg: '✅ As an EU citizen: free or low tuition in most EU countries (e.g. Sweden, Denmark, Germany) and the right to work anywhere in the EU.'});
-  } else if(S.citizen && S.citizen.includes('EU')) {
-    if(!S.citizen.includes('US')) insights.push({type: 'pro', title: 'EU Citizenship Advantage', msg: '✅ As an EU citizen: free or low tuition in most EU countries and the right to work anywhere in the EU.'});
-  }
-
-  if(S.cost === 'Critical') insights.push({type: 'pro', title: 'Cost-Conscious Strategy', msg: '✅ Public universities in Germany, France, Italy and Spain charge low fees even for students from outside the EU, far less than US private colleges (about $45,000/yr on average)—big savings are possible.'});
-
-
-
-  if(S.vision === 'In the US') {
-    const isUSCitizen = S.citizen && S.citizen.includes('US');
-    const msg = isUSCitizen ? 'ℹ️ US universities are strongest for US employment—as a US citizen, you have full work authorization.' : 'ℹ️ US universities strongest for US employment; consider visa logistics and work authorization as a non-US citizen.';
-    insights.push({type: 'neutral', title: 'US Career Path', msg: msg});
-  }
-
-
-  // Check for insufficient funding sources (only if user has interacted with costs)
-  // Check for loan repayment timeline mismatch between Discovery and Costs tabs
-  if(S.debtYrs && S.loanRepaymentYears && parseInt(S.debtYrs) !== parseInt(S.loanRepaymentYears)) {
-    insights.push({type: 'con', title: 'Loan Repayment Mismatch', msg: '⚠️ You indicated comfort with ' + S.debtYrs + ' years of loan repayment, but your financing plan forecasts ' + S.loanRepaymentYears + ' years. Adjust your loan term to align with your goals.'});
-  }
-
-  // ENHANCED: Add context from other selections where relevant
-  // Career and Country Context insights are now added directly to careerFits and countryFits arrays
-  // in the renderInsights() function, not as separate narrative insights
-
-  return insights;
-}
-// Helper function to format pros/cons with proper emoji and color
-function formatInsightItem(text, isProItem) {
-  if(!text) return '';
-  // Check if text already starts with an emoji (ℹ️, ✅, ⚠️, 💥, etc.)
-  if(text.startsWith('ℹ️')) {
-    // Info item - use neutral color
-    return '<span style="color:var(--tx2);">' + text + '</span>';
-  } else if(text.startsWith('✅')) {
-    // Already has success emoji
-    return '<span style="color:var(--ok);">' + text + '</span>';
-  } else if(text.startsWith('⚠️')) {
-    // Con/warning emoji - use orange
-    return '<span style="color:var(--warn);">' + text + '</span>';
-  } else if(text.startsWith('💥')) {
-    // Conflict emoji - use red
-    return '<span style="color:var(--bad);">' + text + '</span>';
-  }
-  // No emoji - add the appropriate one
-  if(isProItem) {
-    return '<span style="color:var(--ok);">✅ ' + text + '</span>';
-  } else {
-    return '<span style="color:var(--warn);">⚠️ ' + text + '</span>';
-  }
+// Monthly budget after graduating, the same numbers as the Transition tab (shared with buildTransitionCareerTable).
+// Europe = the study country if European, else the European countries picked on the Countries tab, else all of them.
+function afterGradBudget(career, studyCountry, monthlyDebt) {
+  const countries = window.COUNTRIES || {};
+  const sub = getSub(career);
+  if (!sub) return null;
+  const isEurope = cc => cc !== 'us' && cc !== 'canada' && getMonthlyLivingCost(cc) != null;
+  const picked = (S.cc || []).filter(isEurope);
+  const euBasisCodes = isEurope(studyCountry) ? [studyCountry] : picked.length ? picked : Object.keys(countries).filter(isEurope);
+  const euBasis = isEurope(studyCountry) ? countries[studyCountry].name + ', where you studied'
+    : picked.length ? 'average of ' + picked.map(cc => countries[cc].name).join(', ')
+    : 'average of the ' + euBasisCodes.length + ' European countries on this site';
+  const avg = f => euBasisCodes.reduce((s, cc) => s + f(cc), 0) / euBasisCodes.length;
+  const side = (pay, taxRate, living) => {
+    const takeHome = pay ? Math.round(pay * (1 - taxRate) / 12) : 0;
+    return {pay, taxRate, takeHome, living, left: takeHome - living - monthlyDebt};
+  };
+  const usPay = getAvgSalary(sub.salaryUS_min, sub.salaryUS_max);
+  const euPay = getAvgSalary(sub.salaryEU_min, sub.salaryEU_max);
+  return {
+    euBasisCodes, euBasis,
+    us: side(usPay, usPay ? getTaxRate('us', usPay) : 0, Math.round(getMonthlyLivingCost('us') || 0)),
+    eu: side(euPay, euPay ? avg(cc => getTaxRate(cc, euPay)) : 0, Math.round(avg(cc => getMonthlyLivingCost(cc))))
+  };
 }
 
-// Helper function to render insights tables with consistent styling
-// Enforces consistent column widths: 20% / 40% / 40%
-function renderInsightsTable(titleText, subtitleText, firstColHeader, items, carouselId) {
-  let html = '';
-  const col1Width = '20%';
-  const col2Width = '50%';
-  const col3Width = '30%';
+// Work after graduating for students who are not citizens of that country (bachelor's graduates, Dec 2026)
+const GRADUATE_ROUTE = {
+  'us': 'OPT: up to 12 months of work after graduating (up to 36 for science and tech degrees)',
+  'uk': 'Graduate Route: about 18 months of work after graduating (from 2027)',
+  'ireland': '12 months to work after a bachelor\'s',
+  'canada': 'a work permit for up to 3 years after graduating',
+  'netherlands': 'an orientation year to look for work',
+  'sweden': '12 months to look for work',
+  'germany': '18 months to look for work',
+  'italy': '12 months to look for work',
+  'spain': '12 months to look for work',
+  'denmark': 'an establishment card to stay and look for work',
+  'no': '1 year to look for work',
+  'ch': '6 months to look for work',
+  'france': 'no permit for bachelor\'s graduates (the job-search permit is for master\'s graduates)'
+};
+const EU_FREE_MOVEMENT = ['sweden', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'no', 'ch'];
 
-  // Section title and subtitle
-  html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">' + titleText + '</h2>';
-  html += '<div style="font-size:13px;color:var(--tx2);margin-bottom:10px;line-height:1.5">' + subtitleText + '</div>';
+// Motivation × career field, from insights.json careersDrives (keyed by field name)
+const DRIVE_FIELD = {tech: 'Tech/Engineering', business: 'Business/Finance', science: 'Science/Research', creative: 'Creative Arts', health: 'Health/Medicine', law: 'Law/Policy', education: 'Education', agriculture: 'Agriculture'};
+const DRIVE_TEXT = {
+  'Making real impact': {phrase: 'making a real impact', next: 'Impact can also come from where you work, such as a hospital, a charity or a public agency, rather than the career itself.'},
+  'Creative expression': {phrase: 'creative expression', next: 'Most careers leave some room for it, in design or in how you solve problems; a minor or side projects help too.'},
+  'Helping people': {phrase: 'helping people', next: 'Many jobs in any field help people directly, for example in teaching, advising or public service roles.'}
+};
 
-  // Mobile: Card layout (carousel)
-  html += buildInsightCarouselHTML(items, carouselId);
+function buildInsightChapters() {
+  const C = window.COUNTRIES || {};
+  const name = k => (['us', 'uk', 'netherlands'].includes(k) ? 'the ' : '') + ((C[k] && C[k].name) || k);  // in a sentence
+  const careers = (S.subCareers || []).filter(c => getSub(c));
+  const ccs = (S.cc || []).filter(k => C[k]);
+  const costCC = (S.costCC && S.costCC.length ? S.costCC : ccs).filter(k => C[k]);
+  const f = insightFunding();
+  const isEU = (S.citizen || []).includes('EU');
+  const isUS = (S.citizen || []).includes('US');
+  const regions = S.vision === 'In the US' ? ['us'] : S.vision === 'In Europe' ? ['eu'] : ['us', 'eu'];
+  const regionName = r => r === 'us' ? 'the US' : 'Europe';
+  const whereText = regions.length === 1 ? ' in ' + regionName(regions[0]) : '';
+  const isEuropean = k => k !== 'us' && k !== 'canada';
+  const cat = c => (getCareerByName(c) || {}).category;
 
-  // Desktop: Table layout
-  html += '<div class="insights-table-display"><div style="overflow-x:auto;margin-bottom:24px"><table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0">';
-  html += '<thead><tr style="border-bottom:1px solid var(--bdr);background:var(--lt)"><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:' + col1Width + ';white-space:nowrap">' + firstColHeader + '</th><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:' + col2Width + '">Strengths</th><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:' + col3Width + '">Considerations</th></tr></thead>';
-  html += '<tbody>';
-  items.forEach(item => {
-    const prosHTML = item.pros.length > 0 ? item.pros.map(p => formatInsightItem(p, true)).join('<br>') : '—';
-    const consHTML = item.cons.length > 0 ? item.cons.map(c => formatInsightItem(c, false)).join('<br>') : '—';
-    html += '<tr style="border-bottom:1px solid var(--bdr);background:#fff"><td style="padding:8px 10px;color:var(--tx0);font-weight:600;vertical-align:top;width:' + col1Width + ';line-height:1.4;background:rgba(241,245,249,.5);white-space:nowrap">' + (item.title || item.name) + '</td><td style="padding:8px 10px;vertical-align:top;width:' + col2Width + ';line-height:1.4">' + prosHTML + '</td><td style="padding:8px 10px;vertical-align:top;width:' + col3Width + ';line-height:1.4">' + consHTML + '</td></tr>';
+  const ch = {goals: [], study: [], where: [], pay: [], after: []};
+  const emoji = {pro: '✅', neutral: 'ℹ️', con: '⚠️', conflict: '💥'};
+  const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+  // weight: how much it matters for the bottom line (higher = more)
+  const add = (chap, type, title, msg, next, tags, weight) => ch[chap].push({type, title, msg: emoji[type] + ' ' + cap(msg), next: next ? cap(next) : '', tags: tags || [], weight: weight || 1});
+
+  // Costs per study country, and the budget after graduating per career × study country
+  const cost = {};
+  costCC.forEach(k => { cost[k] = calculateCostData(k, f.schol, f.savings, f.work, f.family, f.rate, f.years); });
+  const budgets = {};
+  careers.forEach(c => {
+    const bases = costCC.length ? costCC : [ccs[0] || 'us'];
+    budgets[c] = bases.map(k => ({k, pay: cost[k] ? cost[k].monthlyPayment : 0, b: afterGradBudget(c, k, cost[k] ? cost[k].monthlyPayment : 0)})).filter(x => x.b);
   });
-  html += '</tbody></table></div></div>';
+  // Lowest money left per month across study countries and the work regions the student is considering
+  const worst = c => {
+    let w = null;
+    (budgets[c] || []).forEach(x => regions.forEach(r => {
+      const s = x.b[r];
+      if (s.takeHome && (!w || s.left < w.left)) w = {left: s.left, takeHome: s.takeHome, r, k: x.k};
+    }));
+    return w;
+  };
+  const leftRange = c => {
+    const v = [];
+    (budgets[c] || []).forEach(x => regions.forEach(r => { if (x.b[r].takeHome) v.push(x.b[r].left); }));
+    return v.length ? {min: Math.min(...v), max: Math.max(...v)} : null;
+  };
+  const budgetNext = 'Living costs here are averages for people living alone; sharing a home or living somewhere cheaper leaves more. The Transition tab shows the full budget.';
 
-  return html;
-}
+  // ---------- 1. What you're looking for ----------
+  const narr = {};
+  {
+    const p = [];
+    if (S.motivations && S.motivations.length) p.push('What matters most to you: ' + makePill(andList(S.motivations.map(m => m.toLowerCase()))) + '.');
+    if (S.cost === 'Critical') p.push('Cost is ' + makePill('a deciding factor') + ' for you.');
+    else if (S.cost === 'Balanced with other factors') p.push('Cost matters, ' + makePill('balanced against other things') + '.');
+    else if (S.cost === 'Not critical') p.push('Cost ' + makePill('won\'t decide this') + ' for you.');
+    narr.goals = p.join(' ');
 
-function buildInsightCarouselHTML(items, carouselId) {
-  // Create a carousel that fills the viewport width properly
-  // Uses same pattern as buildCarouselHTML with JavaScript-based snapping via initCarousel()
-  let html = `<div class="insights-carousel-wrap" id="${carouselId}"><div class="insights-carousel-container">`;
+    const drives = (INSIGHTS && INSIGHTS.careersDrives) || {};
+    (S.motivations || []).forEach(m => {
+      if (!DRIVE_TEXT[m] || !drives[m] || !careers.length) return;
+      const fits = careers.filter(c => drives[m][DRIVE_FIELD[cat(c)]] && drives[m][DRIVE_FIELD[cat(c)]].align);
+      if (fits.length) add('goals', 'pro', 'Fits your goal of ' + DRIVE_TEXT[m].phrase, andList(fits) + (fits.length > 1 ? ' are' : ' is') + ' a natural fit for ' + DRIVE_TEXT[m].phrase + '.', '', fits, 0.5);
+      else add('goals', 'neutral', 'Not an obvious fit for ' + DRIVE_TEXT[m].phrase, 'None of your careers is an obvious fit for ' + DRIVE_TEXT[m].phrase + '.', DRIVE_TEXT[m].next);
+    });
 
-  items.forEach(item => {
-    let contentHTML = '';
-    if(item.pros || item.msg) {
-      const mainContent = item.msg || item.pros.map(p => formatInsightItem(p, true)).join('<br>');
-      contentHTML = `<div class="insights-carousel-card-row">${mainContent}</div>`;
-      if(item.cons) {
-        contentHTML += `<div class="insights-carousel-card-row" style="margin-top:8px">${item.cons.map(c => formatInsightItem(c, false)).join('<br>')}</div>`;
+    if ((S.motivations || []).includes('Financial security') && careers.length) {
+      const strong = [], tight = [];
+      careers.forEach(c => {
+        const w = worst(c), rg = leftRange(c);
+        if (!w || !rg) return;
+        if (w.left >= 0.25 * w.takeHome) strong.push(c + ' (' + usdRange(rg.min, rg.max) + ' a month)');
+        else if (w.left < 0.10 * w.takeHome) tight.push(w.left < 0 ? c + ' falls about ' + usd10(-w.left) + ' a month short' + (regions.length > 1 ? ' in ' + regionName(w.r) : '') : c + ' leaves about ' + usd10(w.left) + ' a month' + (regions.length > 1 ? ' in ' + regionName(w.r) : ''));
+      });
+      if (strong.length) add('goals', 'pro', 'Room to save', 'Typical pay leaves money to save after tax, living costs and your loan payment' + whereText + ': ' + andList(strong) + '. That supports your goal of financial security.', '', careers, 2);
+      if (tight.length) add('goals', 'con', 'Tight budget for financial security', 'You want financial security, but after tax, typical living costs and your loan payment, ' + andList(tight) + whereText + '.', budgetNext, [], 2);
+    }
+  }
+
+  // ---------- 2. What you'll study ----------
+  {
+    const pg = S.postGrad;
+    if (careers.length) {
+      narr.study = 'You\'re weighing ' + makePill(andList(careers)) +
+        (pg === 'Only willing to pursue bachelor' ? ', and you\'d rather ' + makePill('stop after a bachelor\'s') + '.'
+          : pg === 'Willing to pursue advanced degrees' ? ', and you\'re ' + makePill('open to more study') + ' after a bachelor\'s if a career needs it.'
+          : pg === 'Undecided' ? ', and you ' + makePill('haven\'t decided') + ' about study beyond a bachelor\'s.' : '.');
+    } else if (S.cats && S.cats.length) {
+      narr.study = 'You\'re exploring ' + makePill(andList(S.cats.map(k => getCategoryName(k)))) + '. Pick specific careers on the Careers tab to see how they fit your plans.';
+    }
+
+    const beyond = c => {
+      const d = (getCareerEducation(c) || {}).degrees || [];
+      const yrs = x => String(x.us_years).replace('-', '–');
+      const pick = norm => d.filter(x => x.norm === norm && !x.names.includes('Bachelor')).map(x => ({name: x.names.join('/'), yrs: yrs(x), span: String(x.us_years).split('-').map(Number), phd: x.names.includes('PhD')}));
+      return {req: pick('required'), typ: pick('typical'), funded: !!(getSub(c) || {}).postGraduateFunded};
+    };
+    const deg = n => ({Master: 'master\'s', Residency: 'residency'}[n] || n);
+    const aDeg = n => (/^(MD|OD|[AEIOU])/.test(n) ? 'an ' : 'a ') + deg(n);
+    const degText = list => {
+      const lo = list.reduce((t, x) => t + x.span[0], 0), hi = list.reduce((t, x) => t + (x.span[1] || x.span[0]), 0);
+      return andList(list.map(x => aDeg(x.name))) + ' (about ' + (lo === hi ? lo : lo + '–' + hi) + ' more years in the US)';
+    };
+    const bachelorOnly = careers.filter(c => { const b = beyond(c); return !b.req.length && !b.typ.length; });
+    const sameFieldEasy = c => Object.keys(getCategorySubjects(cat(c)) || {}).filter(o => o !== c && !careers.includes(o)).filter(o => { const b = beyond(o); return !b.req.length && !b.typ.length; }).slice(0, 2);
+    const fundedNext = 'PhDs in this field are usually funded with a small salary, so the extra years cost time rather than debt.';
+
+    if (pg === 'Only willing to pursue bachelor' || pg === 'Undecided') {
+      if (bachelorOnly.length) add('study', 'pro', 'A bachelor\'s is enough', andList(bachelorOnly) + (bachelorOnly.length > 1 ? ' start' : ' starts') + ' with a bachelor\'s: that is the normal way in.', '', bachelorOnly);
+    }
+    careers.forEach(c => {
+      const b = beyond(c);
+      const fundedPhd = b.funded && b.req.length && b.req.every(x => x.phd);
+      if (b.req.length) {
+        if (pg === 'Only willing to pursue bachelor') {
+          const alt = sameFieldEasy(c);
+          add('study', 'conflict', c + ' needs more than a bachelor\'s', c + ' needs ' + degText(b.req) + ', and you\'d rather stop after a bachelor\'s.',
+            (fundedPhd ? fundedNext + ' ' : '') + (alt.length ? 'In the same field, ' + andList(alt) + (alt.length > 1 ? ' need' : ' needs') + ' only a bachelor\'s.' : ''), [c]);
+        } else if (pg === 'Willing to pursue advanced degrees') {
+          if (fundedPhd) add('study', 'pro', 'Paid to study', c + ' needs ' + degText(b.req) + ', which you\'re open to. ' + fundedNext, '', [c]);
+          else {
+            const euFirst = ccs.some(isEuropean) && b.req.some(x => /MD|DDS|PharmD|DVM/.test(x.name));
+            add('study', 'con', c + ': more years and more tuition', c + ' needs ' + degText(b.req) + ', and the ' + deg(b.req[0].name) + ' has its own tuition.',
+              euFirst ? 'In Europe it is a first degree you start straight after school, so the whole path is shorter: ' + formatStudyYears(getCareerStudyYears(c, 'eu')) + ' in all, against ' + formatStudyYears(getCareerStudyYears(c, 'us')) + ' in the US.' : 'The Careers table shows the whole path\'s tuition.', [c]);
+          }
+        } else {
+          add('study', 'neutral', c + ' needs more than a bachelor\'s', c + ' needs ' + degText(b.req) + '.', fundedPhd ? fundedNext : 'That degree has its own tuition, so it\'s worth deciding before you commit.', [c]);
+        }
+      } else if (b.typ.length && pg === 'Only willing to pursue bachelor') {
+        add('study', 'con', c + ' usually goes further', 'Most people in ' + c + ' go on to ' + andList(b.typ.map(x => aDeg(x.name))) + ', but a bachelor\'s is enough to start.',
+          b.funded ? 'If you change your mind later, PhDs in this field are usually funded.' : '', [c]);
+      }
+    });
+
+    // Careers taught under the same university subject: one degree keeps several open
+    const bySubj = {};
+    careers.forEach(c => { const s = (window.CAREER_TO_QS_SUBJECT || {})[c]; if (s) (bySubj[s] = bySubj[s] || []).push(c); });
+    Object.entries(bySubj).filter(([, cs]) => cs.length > 1).forEach(([s, cs]) => {
+      add('study', 'pro', 'One degree, several options', andList(cs) + ' share a university subject (' + s + '), so one degree keeps them all open while you decide.', '', cs);
+    });
+  }
+
+  // ---------- 3. Where you'll study ----------
+  {
+    const flex = [].concat(S.flex || []);
+    const p = [];
+    if (ccs.length) p.push('You\'re looking at universities in ' + makePill(andList(ccs.map(name))) + ((S.citizen || []).length ? ' as ' + ((S.citizen[0] || '').startsWith('E') ? 'an ' : 'a ') + makePill(andList(S.citizen)) + ' citizen' : '') + '.');
+    else if (flex.length) p.push('You\'re open to ' + makePill(andList(flex.map(x => x.toLowerCase()))) + ', but haven\'t picked countries yet.');
+    if ((S.languages || []).length) p.push('You speak ' + makePill(andList(S.languages)) + (S.lang ? ' and describe yourself as a ' + makePill(S.lang.toLowerCase()) : '') + '.');
+    else if (S.lang) p.push('You describe yourself as a ' + makePill(S.lang.toLowerCase()) + '.');
+    narr.where = p.join(' ');
+
+    if (flex.includes('Study in Europe') && ccs.length && !ccs.some(isEuropean))
+      add('where', 'neutral', 'No European country picked yet', 'You\'re open to studying in Europe but haven\'t picked a European country.', 'Add one on the Countries tab to compare costs and courses side by side.');
+
+    // Language of teaching × languages spoken × learning speed
+    const nonEng = ccs.filter(k => C[k].englishBachelors && !['all', 'many'].includes(C[k].englishBachelors) && (C[k].localLanguages || []).length);
+    const spoken = (S.languages || []);
+    const speaks = nonEng.filter(k => C[k].localLanguages.some(l => spoken.includes(l)));
+    const notYet = nonEng.filter(k => !speaks.includes(k));
+    const lvl = ks => andList([...new Set(ks.map(k => C[k].localLanguageLevel).filter(Boolean))]).replace(/-/g, '–');
+    if (speaks.length) {
+      add('where', 'pro', 'You already speak the language', 'Most bachelor\'s degrees in ' + andList(speaks.map(name)) + ' are taught in ' + andList([...new Set(speaks.flatMap(k => C[k].localLanguages.filter(l => spoken.includes(l))))]) + ', which you speak.',
+        lvl(speaks) ? 'Programs usually ask for about ' + lvl(speaks) + ', so plan to build up to that.' : '', speaks.map(name));
+    }
+    if (notYet.length) {
+      const each = andList(notYet.map(k => name(k) + ' (' + andList(C[k].localLanguages) + (C[k].localLanguageLevel ? ', about ' + C[k].localLanguageLevel.replace(/-/g, '–') : '') + ')'));
+      const next = S.lang === 'Slower language learner' ? 'Reaching that level usually takes one to two years, so look at the English-taught programs these countries offer.'
+        : S.lang === 'Natural linguist' ? 'As a quick learner, a year of language study before you start is realistic, and many universities offer courses.'
+        : 'Many universities offer language courses before and during the degree, and some subjects are taught in English.';
+      add('where', 'con', 'A new language to learn', 'Most bachelor\'s degrees in ' + each + ' are taught in the local language, which you don\'t speak yet.', next, notYet.map(name));
+    }
+    if (S.lang === 'Slower language learner' && ccs.length && !nonEng.length)
+      add('where', 'pro', 'English works everywhere you picked', 'All your countries teach most bachelor\'s degrees in English, which suits how you learn languages.', '');
+
+    // Changing subject × how varied the careers are × wanting flexibility
+    const subjects = [...new Set(careers.map(c => (window.CAREER_TO_QS_SUBJECT || {})[c]).filter(Boolean))];
+    const policy = k => (getCountryChangePolicy(k) || '').toLowerCase();
+    const hard = ccs.filter(k => policy(k).includes('difficult'));
+    const easy = ccs.filter(k => policy(k).startsWith('easy'));
+    const wantsFlex = (S.motivations || []).includes('Independence & flexibility');
+    if (hard.length && (subjects.length > 1 || wantsFlex)) {
+      add('where', 'con', 'Choosing a subject early',
+        (subjects.length > 1 ? 'Your careers need different subjects (' + andList(subjects) + '), and in ' : 'You value flexibility, but in ') + andList(hard.map(name)) + ' you pick one subject when you apply; switching usually means applying again.',
+        easy.length ? 'In ' + andList(easy.map(name)) + ' you can try courses first and choose later.' : 'Narrowing down to one subject before you apply keeps these countries open.', hard.map(name));
+    } else if (easy.length && (subjects.length > 1 || wantsFlex)) {
+      add('where', 'pro', 'Room to decide later', (subjects.length > 1 ? 'Your careers need different subjects, and ' : 'You value flexibility, and ') + andList(easy.map(name)) + (easy.length > 1 ? ' let' : ' lets') + ' you try courses before choosing.', '', easy.map(name));
+    }
+
+    // Entry requirements: outside the US and Canada these subjects start straight after school
+    const direct = ccs.filter(isEuropean);
+    if (direct.length) {
+      const where = andList(direct.map(name));
+      const med = careers.filter(c => /Medicine|Dent|Pharm|Nurs|Veterinary/.test(c));
+      const sci = careers.filter(c => /Engineering|Computer|Physics|Astronomy|Data Science|Math|Actuarial/.test(c));
+      const law = careers.filter(c => /Law/.test(c));
+      if (med.length) add('where', 'con', 'Applying for health degrees', 'In ' + where + ', ' + andList(med) + (med.length > 1 ? ' start' : ' starts') + ' straight after school, so you choose ' + (med.length > 1 ? 'them' : 'it') + ' when you apply.', 'Places are limited and usually need top grades in biology and chemistry, often plus an entrance test.', med);
+      if (sci.length) add('where', 'neutral', 'Maths matters when you apply', 'In ' + where + ', degrees for ' + andList(sci) + ' usually ask for strong school maths (and often physics).', 'US applicants are often asked for AP exams or similar, so check entry rules a year ahead.', sci);
+      if (law.length) add('where', 'con', 'Law is tied to one country', 'In ' + where + ', law is a first degree, but it trains you for that country\'s legal system.', 'Practising anywhere else means extra exams.', law);
+    }
+
+    // Our school list × careers × countries
+    careers.forEach(c => {
+      const none = ccs.filter(k => countSchoolsForCareer(k, c) === 0);
+      if (none.length) add('where', 'con', 'No listed school for ' + c, 'No school on our list offers a program for ' + c + ' in ' + andList(none.map(name)) + '.', 'Our list isn\'t complete, so check universities there directly.', [c]);
+    });
+
+    // In-state public preference × careers: how many matching schools it leaves
+    if (S.inStateTuitionPref === 'in-state-public' && S.stateOfResidency && careers.length && ccs.includes('us')) {
+      const subj = new Set(careers.map(c => (window.CAREER_TO_QS_SUBJECT || {})[c]).filter(Boolean));
+      const us = UNIVERSITIES.filter(u => u.country === 'us' && u.type === 'Public' && (u.programs || []).some(p => subj.has(p)));
+      const inState = us.filter(u => u.state === S.stateOfResidency).length;
+      const out = us.length - inState;
+      const st = (window.STATE_NAMES || {})[S.stateOfResidency] || S.stateOfResidency;
+      if (inState < 10 && out > 0) add('where', 'con', 'Few in-state options', (inState === 0 ? 'No public university in ' + st + ' offers' : 'Only ' + inState + ' public universit' + (inState === 1 ? 'y' : 'ies') + ' in ' + st + ' offer' + (inState === 1 ? 's' : '')) + ' programs for your careers.', 'Public universities in other states add ' + out + ' more options, at out-of-state tuition.');
+    }
+  }
+
+  // ---------- 4. How you'll pay ----------
+  {
+    const borrow = costCC.map(k => cost[k].totalCost);
+    const maxB = borrow.length ? Math.max(...borrow) : 0, minB = borrow.length ? Math.min(...borrow) : 0;
+    if (costCC.length) {
+      const parts = [];
+      if (f.schol > 0) parts.push(makePill(usd(f.schol)) + ' in scholarships');
+      if (f.savings > 0) parts.push(makePill(usd(f.savings)) + ' in savings');
+      if (f.work > 0) parts.push(makePill(usd(f.work) + ' a year') + ' from part-time work');
+      if (f.family > 0) parts.push(makePill(usd(f.family) + ' a year') + ' from family');
+      let t = parts.length ? 'You plan to pay with ' + andList(parts) + '.' : 'You haven\'t added scholarships, savings or other support yet.';
+      t += maxB === 0 ? ' That covers the full cost of your degree.'
+        : ' The rest, ' + makePill(minB === maxB ? usd(maxB) : usd(minB) + ' to ' + usd(maxB)) + (costCC.length > 1 ? ' depending on the country' : '') + ', would be borrowed and repaid over ' + makePill(f.years + ' years') + '.';
+      if (S.debtYrs && maxB > 0) t += ' You\'d like to be debt-free within ' + makePill(S.debtYrs) + '.';
+      narr.pay = t;
+    }
+
+    // Repayment time you want × repayment time on the Costs tab
+    const dy = parseInt(S.debtYrs);
+    if (dy && f.years > dy && maxB > 0) {
+      const k = costCC[borrow.indexOf(maxB)];
+      add('pay', 'con', 'Longer repayment than you want', 'You\'d like to be debt-free within ' + dy + ' years, but the Costs tab spreads repayment over ' + f.years + '.',
+        'Repaying in ' + dy + ' years would mean about ' + usd10(loanPayment(maxB, f.rate, dy)) + ' a month (studying in ' + name(k) + ') instead of ' + usd10(cost[k].monthlyPayment) + '. Change it with the repayment slider.');
+    }
+
+    // Loan payment × take-home pay (common rule of thumb: under about 10%)
+    if (careers.length && maxB > 0) {
+      const ok = [], heavy = [];
+      careers.forEach(c => {
+        let w = null;
+        (budgets[c] || []).forEach(x => regions.forEach(r => {
+          const th = x.b[r].takeHome;
+          if (th && x.pay > 0) { const share = x.pay / th; if (!w || share > w.share) w = {share, k: x.k}; }
+        }));
+        if (!w) return;
+        if (w.share <= 0.10) ok.push(c);
+        else heavy.push({c, w});
+      });
+      if (ok.length) add('pay', 'pro', 'Manageable loan payments', 'Wherever you study among your countries, the loan payment stays under 10% of take-home pay' + whereText + ' for ' + andList(ok) + ': a common rule of thumb for manageable student debt.', '', ok, 2);
+      if (heavy.length) {
+        const cheapest = costCC.slice().sort((a, b) => cost[a].monthlyPayment - cost[b].monthlyPayment)[0];
+        const worstK = heavy[0].w.k;
+        add('pay', 'con', 'Loan payments take a big share of pay',
+          'Your loan payment would take more than 10% of take-home pay' + whereText + ': ' + andList(heavy.map(h => h.c + ' about ' + Math.round(h.w.share * 100) + '% (studying in ' + name(h.w.k) + ')')) + '.',
+          cheapest !== worstK && cost[cheapest].monthlyPayment < cost[worstK].monthlyPayment
+            ? (cost[cheapest].monthlyPayment === 0 ? 'Studying in ' + name(cheapest) + ' would need no loan with your current support.' : 'Studying in ' + name(cheapest) + ' brings it to about ' + usd10(cost[cheapest].monthlyPayment) + ' a month.')
+            : 'More scholarships or part-time work lower the amount to borrow (Costs tab sliders).', heavy.map(h => h.c), 2);
       }
     }
-    html += `<div class="insights-carousel-card">
-      <div class="insights-carousel-card-header">${item.title || item.name}</div>
-      <div class="insights-carousel-card-content">${contentHTML || '<div class="insights-carousel-card-row">—</div>'}</div>
-    </div>`;
-  });
 
-  html += '</div>'; // insights-carousel-container
-  html += '<div class="carousel-indicator">Card 1 of ' + items.length + '</div>';
-  html += '</div>'; // insights-carousel-wrap
-  return html;
+    // Cost priority × countries picked
+    if ((S.cost === 'Critical' || S.cost === 'Balanced with other factors') && costCC.length > 1 && maxB - minB > 10000) {
+      const lo = costCC[borrow.indexOf(minB)], hi = costCC[borrow.indexOf(maxB)];
+      add('pay', 'pro', 'A cheaper option is already on your list', name(lo) + ' is the lowest-cost country you picked: ' + (minB === 0 ? 'no loan needed' : 'about ' + usd(minB) + ' to borrow in total') + ', against ' + usd(maxB) + ' in ' + name(hi) + '.', '', [name(lo)]);
+    }
+    if (S.cost === 'Critical' && costCC.length && costCC.every(k => ['us', 'uk', 'canada'].includes(k)) && maxB > 0)
+      add('pay', 'con', 'Only higher-cost countries picked', 'Cost is a deciding factor for you, but every country you picked charges high tuition.', 'Public universities in Germany, France, Italy and Spain charge low fees even for students from outside the EU (see the Countries tab).');
+
+    // Citizenship × tuition rates
+    const twoRate = ccs.filter(k => { const cb = getCountryCostBreakdown(k); return cb && cb.tui_eu !== undefined && cb.tui_eu < cb.tui; });
+    if (twoRate.length && isEU) {
+      add('pay', 'pro', 'EU tuition rates', 'As an EU citizen you pay the lower EU fee in ' + andList(twoRate.map(k => { const cb = getCountryCostBreakdown(k); return name(k) + ' (' + (cb.tui_eu === 0 ? 'free' : usd(cb.tui_eu) + '/yr') + ' instead of ' + usd(cb.tui) + ')'; })) + '.', '', twoRate.map(name));
+    } else if (twoRate.length) {
+      add('pay', 'neutral', 'You pay the international fee', andList(twoRate.map(name)) + (twoRate.length > 1 ? ' are' : ' is') + ' free or cheaper for EU citizens; as a non-EU citizen you pay ' + andList(twoRate.map(k => usd(getCountryCostBreakdown(k).tui) + '/yr in ' + name(k))) + '.', 'The Scholarships tab lists fee scholarships for international students.', twoRate.map(name));
+    }
+
+    // US public school choices × cost priority
+    if (costCC.includes('us') && (S.cost === 'Critical' || S.cost === 'Balanced with other factors')) {
+      const route = getCommunityCollegeRoute(getCostTuition('us'));
+      if (route) add('pay', 'neutral', 'Community college start', 'Two years at a community college, then transferring to finish your bachelor\'s, could save about ' + usd(route.savings) + ' in US tuition.', 'Check that your credits will transfer before you enroll.', ['United States']);
+      if (S.inStateTuitionPref === 'out-of-state-public') add('pay', 'con', 'Out-of-state tuition', 'You picked out-of-state public universities, which charge far more than public universities in your home state.', 'Your home state\'s public universities are usually the cheapest US option.', ['United States']);
+    }
+
+    if (f.schol === 0 && maxB > 0) add('pay', 'neutral', 'No scholarships counted yet', 'Your plan doesn\'t count any scholarships yet.', 'The Scholarships tab lists options for each country you picked; add what you expect with the Costs tab slider.');
+  }
+
+  // ---------- 5. After you graduate ----------
+  {
+    const vt = {'In the US': 'in the US', 'In Europe': 'in Europe', 'Anywhere globally': 'wherever the work is'}[S.vision];
+    narr.after = vt ? 'In five years you see yourself living and working ' + makePill(vt) + '.' : '';
+
+    const studyEU = ccs.filter(k => EU_FREE_MOVEMENT.includes(k));
+    if (S.vision === 'In Europe') {
+      if (isEU) add('after', 'pro', 'Free to work across Europe', 'As an EU citizen you can live and work anywhere in the EU, Norway, Iceland, Liechtenstein and Switzerland, wherever you study.', '');
+      else add('after', 'con', 'You\'ll need a work permit in Europe', 'You want to work in Europe, and as a non-EU citizen you\'ll need a work permit there.',
+        studyEU.length ? 'Studying there helps. After graduating you get: ' + studyEU.map(k => name(k) + ', ' + GRADUATE_ROUTE[k]).join('; ') + '. Each permit covers that country only.'
+          : 'Studying in Europe is the easiest way in: most countries give graduates time to look for work (see the Countries tab).');
+    } else if (S.vision === 'In the US') {
+      if (isUS) {
+        const abroad = ccs.filter(k => k !== 'us');
+        const licensed = careers.filter(c => { const l = getCareerLicensing(c); return l && l.status === 'required' && ['us', 'state'].includes(l.scope); });
+        if (abroad.length && licensed.length) add('after', 'con', 'A US licence with a degree from abroad', andList(licensed) + (licensed.length > 1 ? ' need' : ' needs') + ' a US licence, and a degree from ' + andList(abroad.map(name)) + ' usually needs extra steps (a credential review, sometimes more exams or study) before you can get one.', 'If you plan to practise in the US, studying there is the simpler route.', licensed);
+        else if (abroad.length) add('after', 'neutral', 'Coming back to the US', 'As a US citizen you can come back to work in the US any time after studying in ' + andList(abroad.map(name)) + '.', 'Check that employers in your field know the degree; many European bachelor\'s are 3 years and more specialised.');
+      } else {
+        add('after', 'con', 'You\'ll need a US work visa', 'You want to work in the US, and as a non-US citizen you\'ll need a work visa.', ccs.includes('us') ? 'Studying there helps: ' + GRADUATE_ROUTE.us + '.' : 'Studying in the US gives you ' + GRADUATE_ROUTE.us + '.');
+      }
+    } else if (S.vision === 'Anywhere globally' && careers.length) {
+      const port = c => (getCareerPortability(c) || {}).level;
+      const tied = careers.filter(c => { const l = getCareerLicensing(c) || {}; return port(c) === 'LOW' || (l.status === 'required' && ['state', 'country_specific'].includes(l.scope)); });
+      const travels = careers.filter(c => port(c) === 'HIGH' && !tied.includes(c));
+      if (travels.length) add('after', 'pro', 'Easy to take abroad', andList(travels) + (travels.length > 1 ? ' are' : ' is') + ' easy to take to another country, which suits your plan to work wherever the work is.', '', travels);
+      if (tied.length) add('after', 'con', 'Tied to where you qualify', andList(tied) + (tied.length > 1 ? ' are' : ' is') + ' tied to the country where you qualify, so moving usually means extra exams or retraining.', 'Qualifying in the country where you most want to live saves those steps.', tied);
+    }
+
+    // Money left each month (when financial security isn't a stated goal, only real shortfalls)
+    if (!(S.motivations || []).includes('Financial security')) {
+      const short = careers.map(c => ({c, w: worst(c)})).filter(x => x.w && x.w.left < 0);
+      if (short.length) add('after', 'con', 'Pay may not cover the basics', 'After tax, typical living costs and your loan payment, ' + andList(short.map(x => x.c + ' falls about ' + usd10(-x.w.left) + ' a month short' + (regions.length > 1 ? ' in ' + regionName(x.w.r) : ''))) + whereText + '.', budgetNext, short.map(x => x.c), 2);
+    }
+
+    // Job outlook (BLS 2025-35, US)
+    const g = c => getCareerGrowth(c) || {};
+    const growing = careers.filter(c => ['high', 'very_high'].includes(g(c).magnitude));
+    const shrinking = careers.filter(c => typeof g(c).pct === 'number' && g(c).pct < 1);
+    const usNote = S.vision === 'In Europe' ? ' (US figures; Europe may differ)' : '';
+    if (growing.length) add('after', 'pro', 'Growing job market', 'US jobs in ' + andList(growing.map(c => c + ' (+' + g(c).pct + '%)')) + ' are projected to grow over 2025–35' + usNote + '.', '', growing);
+    if (shrinking.length) add('after', 'con', 'Few new jobs', 'US jobs in ' + andList(shrinking) + ' are projected to ' + (shrinking.every(c => g(c).pct < 0) ? 'shrink' : 'stay about flat') + ' over 2025–35' + usNote + '.', 'Jobs still open up as people retire or change careers, but expect more competition for them.', shrinking);
+  }
+
+  return {ch, narr};
+}
+
+function renderInsightItem(it) {
+  const color = {pro: 'var(--ok)', neutral: 'var(--tx2)', con: 'var(--warn)', conflict: 'var(--bad)'}[it.type];
+  return '<div style="border:1px solid var(--bdr);border-left:4px solid ' + color + ';border-radius:6px;background:#fff;padding:10px 14px;margin:8px 0;font-size:13px;line-height:1.5">' +
+    '<div style="font-weight:700;color:var(--dk);margin-bottom:2px">' + it.title + '</div>' +
+    '<div style="color:var(--tx1)">' + it.msg + '</div>' +
+    (it.next ? '<div style="color:var(--tx2);margin-top:4px">' + it.next + '</div>' : '') + '</div>';
 }
 
 function renderInsights(){
   const el = document.getElementById('insights-container');
   if(!el) return;
   if(!INSIGHTS_LOADED){el.innerHTML='<p>Loading insights...</p>';setTimeout(renderInsights,100);return}
-  const narr = document.getElementById('narrative-display');
 
   // Sync costCC with cc if not already set, so cost insights use current country selections
-  if(S.cc.length > 0 && S.costCC.length === 0) {
-    S.costCC = [...S.cc];
-  } else if(S.cc.length === 0) {
-    S.costCC = [];
+  if(S.cc.length > 0 && S.costCC.length === 0) S.costCC = [...S.cc];
+  else if(S.cc.length === 0) S.costCC = [];
+
+  const {ch, narr} = buildInsightChapters();
+  const chapters = [
+    ['goals', 'What you\'re looking for'],
+    ['study', 'What you\'ll study'],
+    ['where', 'Where you\'ll study'],
+    ['pay', 'How you\'ll pay'],
+    ['after', 'After you graduate']
+  ];
+  const order = {pro: 0, neutral: 1, con: 2, conflict: 3};
+  let html = '', n = 0;
+  chapters.forEach(([key, title]) => {
+    const items = ch[key].slice().sort((a, b) => order[a.type] - order[b.type]);
+    if (!narr[key] && !items.length) return;
+    n++;
+    html += '<h2 style="margin:28px 0 6px;color:var(--dk);font-size:20px">' + n + '. ' + title + '</h2>';
+    if (narr[key]) html += '<p style="line-height:1.6;color:var(--tx1);margin:6px 0 10px;font-size:14px">' + narr[key] + '</p>';
+    items.forEach(it => { html += renderInsightItem(it); });
+  });
+
+  if (!n) { el.innerHTML = guidanceMsg('Make selections across tabs to see personalized insights'); return; }
+
+  // Bottom line: the strongest point and the most important thing to look at
+  const all = chapters.flatMap(([key]) => ch[key]);
+  const top = list => list.reduce((m, i) => (!m || i.weight > m.weight ? i : m), null);
+  const best = top(all.filter(i => i.type === 'pro'));
+  const worry = top(all.filter(i => i.type === 'conflict')) || top(all.filter(i => i.type === 'con'));
+  if (best || worry) {
+    html += '<h2 style="margin:28px 0 6px;color:var(--dk);font-size:20px">The bottom line</h2><p style="line-height:1.6;color:var(--tx1);margin:6px 0 10px;font-size:14px">' +
+      (best ? 'Working in your favour: <b>' + best.title + '</b>. ' : '') +
+      (worry ? 'Look at first: <b>' + worry.title + '</b>. ' : '') +
+      'Change your choices on the earlier tabs and this page updates.</p>';
   }
-
-  // Get slider values
-  const schol = parseFloat(document.getElementById('sl-schol').value) || 0;
-  const savings = parseFloat(document.getElementById('sl-savings').value) || 0;
-  const work = parseFloat(document.getElementById('sl-work').value) || 0;
-  const family = parseFloat(document.getElementById('sl-parent').value) || 0;
-  const rate = parseFloat(document.getElementById('sl-rate').value) || 5.5;
-  const years = parseFloat(document.getElementById('sl-yrs').value) || 10;
-  const isUSCitizen = S.citizen && S.citizen.includes('US');
-
-  // Calculate monthly loan payments for each selected country to get min/max
-  let monthlyPaymentMin = null;
-  let monthlyPaymentMax = null;
-  if(S.cc.length > 0) {
-    const monthlyPayments = [];
-    S.cc.forEach(countryKey => {
-      const costData = calculateCostData(countryKey, schol, savings, work, family, rate, years);
-      monthlyPayments.push(costData.monthlyPayment);
-    });
-    if(monthlyPayments.length > 0) {
-      monthlyPaymentMin = Math.min(...monthlyPayments);
-      monthlyPaymentMax = Math.max(...monthlyPayments);
-    }
-  }
-
-  // Display narrative paragraph from Discovery selections
-  narr.innerHTML = generateNarrativeParagraph(monthlyPaymentMin, monthlyPaymentMax);
-  
-  let careerFits = [];
-  let countryFits = [];
-  let costAnalysis = [];
-  
-  // CAREER ANALYSIS
-  if(S.subCareers.length > 0){
-    S.subCareers.forEach(f => {
-      const d = getSub(f);
-      if(!d) return;
-      const pros = [];
-      const cons = [];
-      
-      // Salary - consistent tiers (from Bureau of Labor Statistics and O*NET data, illustrative estimates)
-      const salRange = getCareerSalaryUS(f);
-      if(salRange) {
-        const maxSalary = salRange.max;
-        const formattedRange = formatMoneyRange(salRange.min, salRange.max);
-        if(maxSalary >= 120000){
-          pros.push('High earning potential (illustrative: ' + formattedRange + ', entry to mid-career range)');
-          if(S.motivations && S.motivations.includes('Financial security')) pros.push('Matches your financial security goal');
-        }
-        else if(maxSalary >= 80000){
-          pros.push('Solid earning potential (illustrative: ' + formattedRange + ' range)');
-        }
-        else if(maxSalary < 80000){
-          cons.push('Typically lower salary range (illustrative: ' + formattedRange + ')');
-          if(S.motivations && S.motivations.includes('Financial security')) cons.push('May not match financial security goal');
-        }
-      }
-      
-      // Portability
-      const portability = getCareerPortability(f);
-      if(portability && S.vision === 'In Europe'){
-        if(portability.level === 'HIGH') pros.push('High portability abroad');
-        else if(portability.level === 'LOW') cons.push('Limited portability abroad');
-        else if(portability.level === 'MEDIUM') pros.push('Moderate portability abroad');
-      } else if(portability && S.vision === 'Anywhere globally'){
-        if(portability.level === 'HIGH') pros.push('High global portability matches your flexible vision');
-        else if(portability.level === 'LOW') cons.push('Limited international portability — focused on home country');
-        else if(portability.level === 'MEDIUM') pros.push('Moderate global portability supports international options');
-      } else if(portability && !S.vision){
-        if(portability.level === 'HIGH') pros.push('HIGH international portability');
-        else if(portability.level === 'LOW') cons.push('LOW international portability');
-      }
-
-      // Growth
-      const growth = getCareerGrowth(f);
-      if(growth){
-        if(growth.magnitude === 'very_high'){
-          pros.push('Very high job growth');
-          const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 120000) pros.push(`Most people in this career earn ${formatMoneyRange(salRange.min, salRange.max)} a year in the US`);
-        }
-        else if(growth.magnitude === 'high'){
-          pros.push('High job growth');
-          const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 100000) pros.push(`Most people in this career earn ${formatMoneyRange(salRange.min, salRange.max)} a year in the US`);
-        }
-        else if(growth.magnitude === 'moderate'){
-          pros.push('Stable, steady growth');
-        }
-        else if(growth.magnitude === 'declining'){
-          cons.push('US jobs projected to shrink over the next 10 years');
-        }
-      }
-      
-      // Licensing - parse actual licensing requirements from data
-      const licensing = getCareerLicensing(f);
-      if(licensing) {
-        // Check if licensing is required
-        if(licensing.status === 'required') {
-          cons.push('Requires professional licensing/certification');
-          if(licensing.scope === 'country_specific') cons.push('Requirements vary by country');
-        }
-        // Check if licensing is optional but helpful
-        else if(licensing.status === 'optional') {
-          pros.push('Professional certification available');
-          if(S.cc && S.cc.length > 0) pros.push('Pursuing credentials in your target countries improves competitiveness');
-        }
-        // If not available, don't add pro - it's expected
-      }
-      
-      // Motivations
-      if(S.motivations && S.motivations.includes('Creative expression')){
-        if(f.includes('Creative') || f.includes('Design') || f.includes('Arts') || f.includes('Theater') || f.includes('Music') || f.includes('Film') || f.includes('Writing') || f.includes('Photo') || f.includes('Animation') || f.includes('Architecture')){
-          pros.push('Matches creative expression goal');
-        }
-      }
-      
-      if(S.motivations && S.motivations.includes('Making real impact')){
-        if(f.includes('Medicine') || f.includes('Psychology') || f.includes('Science') || f.includes('Research') || f.includes('Social') || f.includes('Environmental')){
-          pros.push('Matches impact goal');
-        }
-      }
-      
-      // Cost - remove dollar amounts, just show tier
-      const costRange = getCareerCostUS(f);
-      if(costRange) {
-        const cost = costRange.max;
-        if(cost < 50000){
-          pros.push('Inexpensive education');
-        }
-        else if(cost < 100000){
-          pros.push('Affordable education');
-        }
-        else if(cost <= 150000){
-          // Moderate cost - neutral, don't add
-        }
-        else if(cost <= 250000){
-          cons.push('Typically expensive education, depending on country and financing');
-          // Add ROI context if salary data exists
-          const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 120000){
-            pros.push(`However, US pay in this career is about ${formatMoneyRange(salRange.min, salRange.max)} a year, which helps pay back the cost over time`);
-          }
-        }
-        else {
-          cons.push('Very expensive education');
-          // Add ROI context if salary data exists
-          const salRange = getCareerSalaryUS(f);
-          if(salRange && salRange.max >= 140000){
-            pros.push(`However, US pay in this career is about ${formatMoneyRange(salRange.min, salRange.max)} a year, which can pay back the cost, though it takes time`);
-          }
-        }
-      }
-      
-      // Post-graduate requirements - add as CON if significant
-      if(d.typicalPostGradYears && d.typicalPostGradYears > 0){
-        if(d.typicalPostGradYears >= 5){
-          cons.push('Requires ' + d.typicalPostGradYears + '+ years post-grad study/training');
-        } else if(d.typicalPostGradYears >= 3){
-          cons.push('Typically requires ' + d.typicalPostGradYears + ' years additional post-grad training');
-        }
-      }
-      
-      // Market demand
-      const demand = getDemandForCareer(f);
-      if(demand && demand.pct){
-        if(demand.pct > 15) pros.push('Very strong market demand (' + demand.pct + '% growth)');
-        else if(demand.pct > 7) pros.push('Strong market demand (' + demand.pct + '% growth)');
-        else if(demand.pct > 0) pros.push('Positive job growth (' + demand.pct + '%)');
-        else cons.push('Flat or declining job market');
-      }
-      
-      if(pros.length > 0 || cons.length > 0) careerFits.push({name: f, pros: pros, cons: cons});
-    });
-  }
-
-  // ADD CAREER CONTEXT INSIGHTS
-  // These provide context about how each selected career fits with selected countries
-  if(careerFits.length > 0 && S.cc.length > 0) {
-    careerFits.forEach(careerFit => {
-      const careerName = careerFit.name;
-
-      // Schools on our list offering this career's program in each selected country
-      const counts = S.cc.map(ck => [getCountryName(ck), countSchoolsForCareer(ck, careerName)]).filter(([, n]) => n !== null);
-      if(counts.length > 0) {
-        careerFit.pros.push('ℹ️ Schools on our list with a matching program: ' + counts.map(([n, c]) => n + ' ' + c).join(', '));
-      }
-    });
-  }
-
-  // COUNTRY ANALYSIS (NO COST INFO - moved to cost-specific table)
-  if(S.cc.length > 0){
-    S.cc.forEach(k => {
-      const countryName = getCountryName(k);
-      const pros = [];
-      const cons = [];
-
-      const post = getCountryPostGradOpportunities(k) || '';
-      const lang = getCountryLanguage(k) || '';
-      const chg = getCountryChangePolicy(k) || '';
-      const dur = parseFloat(getCountryDuration(k)) || 4;
-      
-      // Post-study work: depends on citizenship. EU citizens can work anywhere in the EU/EEA/Switzerland;
-      // everyone else needs the country's graduate permit (bachelor's graduates, Dec 2026).
-      const hasEUCit = S.citizen && S.citizen.includes('EU');
-      const hasUSCit = S.citizen && S.citizen.includes('US');
-      const graduateRoute = {
-        'us': 'OPT: up to 12 months of work after graduating (up to 36 for science and tech degrees)',
-        'uk': 'Graduate Route: about 18 months of work after graduating (from 2027); after that you need an employer-sponsored visa',
-        'ireland': 'Stamp 1G: 12 months to work after a bachelor\'s',
-        'canada': 'Post-graduation work permit for up to 3 years; permanent residence is possible but competitive',
-        'netherlands': 'Orientation year: 12 months to look for work or work',
-        'sweden': '12-month permit to look for work after graduating',
-        'germany': '18-month permit to look for work after graduating',
-        'italy': '12-month permit to look for work after graduating',
-        'spain': '12-month permit to look for work after graduating',
-        'denmark': 'Establishment card: lets graduates stay to look for work or start a business',
-        'no': '1-year permit to look for work after graduating',
-        'ch': '6 months to look for a job after graduating'
-      };
-      const euWide = k !== 'us' && k !== 'uk' && k !== 'canada';
-      if(k === 'us' && hasUSCit){
-        // US citizens can work in the US; nothing to add
-      } else if(euWide && hasEUCit){
-        pros.push('After graduating: as an EU citizen you can work here and anywhere in the EU/EEA and Switzerland');
-      } else if(k === 'france'){
-        cons.push('After graduating: France has no work permit for bachelor\'s graduates from outside the EU (the job-search permit is for master\'s graduates)');
-      } else if(graduateRoute[k]){
-        pros.push('After graduating: ' + graduateRoute[k]);
-        if(euWide) pros.push('ℹ️ This permit is for ' + countryName + ' only; working elsewhere in Europe needs a new permit');
-      }
-      
-      // Changing program: ease from changePolicy, the how from changeMajorNote (countries.json)
-      const chgLower = chg.toLowerCase();
-      const chgRaw = (COUNTRIES[k] || {}).changeMajorNote;
-      const chgNote = chgRaw ? chgRaw.charAt(0).toLowerCase() + chgRaw.slice(1) : '';
-      if(chgLower.includes('difficult')){
-        cons.push('Hard to change subject — ' + (chgNote || 'you commit to a subject when you apply'));
-        if(S.motivations && S.motivations.includes('Independence & flexibility')) cons.push('Conflicts with flexibility motivation');
-      } else if(chgLower.includes('moderate')){
-        pros.push('ℹ️ Some room to change subject — ' + (chgNote || 'possible with planning'));
-      } else if(chgLower.includes('easy')){
-        pros.push('Easy to change majors — ' + (chgNote || 'flexibility to explore and adjust'));
-        if(S.motivations && S.motivations.includes('Independence & flexibility')) pros.push('Aligns with flexibility motivation');
-      }
-
-      // Entry requirements: outside the US and Canada these subjects start straight after school
-      if(k !== 'us' && k !== 'canada' && S.subCareers && S.subCareers.length > 0){
-        const has = re => S.subCareers.some(c => re.test(c));
-        if(has(/Medicine|Dent|Pharm|Nurs/)){
-          cons.push('Medical and health degrees here start straight after school, so you choose them when you apply; places are limited and usually need top grades in biology and chemistry, often plus an entrance test');
-        }
-        if(has(/Engineering|Computer|Physics|Data Science/)){
-          cons.push('Engineering, science and computing degrees here usually need strong school maths (and often physics); US applicants are often asked for AP exams or similar');
-        }
-        if(has(/Law/)){
-          cons.push('Law is a first degree here, but it trains you for this country\'s legal system, so practising elsewhere means extra exams');
-        }
-      }
-      
-      // Language of teaching for bachelor's degrees (countries.json: englishBachelors, localLanguages, localLanguageLevel, languageNote)
-      const cInfo = COUNTRIES[k] || {};
-      const engLevel = cInfo.englishBachelors;
-      const locals = cInfo.localLanguages || [];
-      const localStr = locals.length > 1 ? locals.slice(0, -1).join(', ') + ' or ' + locals[locals.length - 1] : (locals[0] || '');
-      const spoken = locals.filter(l => S.languages && S.languages.includes(l));
-      const lvl = cInfo.localLanguageLevel ? ' (about ' + cInfo.localLanguageLevel.replace('-', '–') + ')' : '';
-      if(engLevel === 'all'){
-        pros.push('Taught in English — no language barrier for studies');
-      } else if(engLevel === 'many'){
-        pros.push('Many bachelor\'s degrees are taught in English');
-        pros.push(localStr + ' helps with daily life and part-time jobs, but you don\'t need it to study');
-      } else if(engLevel){
-        const engText = engLevel === 'some' ? 'some subjects are taught in English' : engLevel === 'few' ? 'only a few are taught in English' : 'very few are taught in English';
-        cons.push('Most bachelor\'s degrees are taught in ' + localStr + lvl + '; ' + engText);
-        if(spoken.length > 0){
-          pros.push('You speak ' + spoken.join(' and ') + ' — build it up' + lvl.replace(' (about ', ' to about ').replace(')', '') + ' to open up most programs');
-        } else if(S.lang === 'Slower language learner'){
-          cons.push('Reaching that level from scratch usually takes one to two years of study, so look for English-taught programs or plan time to learn ' + localStr);
-        } else {
-          pros.push('Many universities offer language courses before and during your degree');
-        }
-      }
-      if(cInfo.languageNote) pros.push('ℹ️ ' + cInfo.languageNote);
-
-      // Scholarships - add availability info for all countries
-      // Undergraduate scholarships for students from outside the country (no invented percentages; see CLAUDE.md)
-      const scholMap = {
-        'us': {text: 'International students get little federal or state aid; some colleges give merit scholarships, and a few private colleges give need-based aid'},
-        'uk': {text: 'Few scholarships for international students, usually a partial fee discount rather than full tuition', few: true},
-        'sweden': {text: 'Free for EU citizens. Non-EU students pay fees; universities offer some fee scholarships (often part of the fee), and the main government scholarship is for master\'s students only', few: true},
-        'germany': {text: 'Tuition is already nearly free; the Deutschlandstipendium (about $320/month, merit-based, any nationality) and DAAD scholarships (mostly for graduate students) can help with living costs'},
-        'netherlands': {text: 'EU citizens pay the low statutory fee; for non-EU students some universities offer partial fee scholarships', few: true},
-        'france': {text: 'Fees are low; international students can usually get government housing aid (CAF), and most national scholarships are for master\'s and PhD students'},
-        'italy': {text: 'Regional scholarships (DSU), based on family income, are open to international students and can cover fees, housing and meals'},
-        'spain': {text: 'Government scholarships usually need residence in Spain, so non-EU undergraduates have few options beyond the occasional university scholarship', few: true},
-        'denmark': {text: 'Free for EU citizens, who can also get the SU grant if they work 10-12 hours a week. Non-EU students pay fees, with a few government fee scholarships at some universities', few: true},
-        'ireland': {text: 'SUSI grants are only for EU students who have lived in Ireland; international students can apply for partial merit scholarships at some universities', few: true},
-        'canada': {text: 'Many universities give international students entrance scholarships, often a one-time or partial amount; co-op programs add paid work terms'},
-        'no': {text: 'Free for EU citizens. Non-EU students have paid fees since 2023, and very few scholarships exist for them', few: true},
-        'ch': {text: 'Fees are already low; government scholarships are for researchers, and university aid for bachelor\'s students is limited and need-based'}
-      };
-      const scholInfo = scholMap[k];
-      if(scholInfo){
-        const isUSCitizen = S.citizen && S.citizen.includes('US');
-        if(k === 'us' && isUSCitizen) {
-          pros.push('As a US citizen: federal, state and college aid based on your FAFSA');
-        } else {
-          (scholInfo.few ? cons : pros).push('Scholarships: ' + scholInfo.text);
-        }
-      }
-      
-      // Only add degree length if it differs from standard 4 years
-      if(dur !== 4){
-        pros.push(dur + '-year undergraduate degree program');
-      }
-      
-      // Only add debt concern if relevant
-      if(S.debtYrs === '5 years' && dur > 5) cons.push('Program exceeds your 5-year debt comfort');
-      
-      // Only add to list if there are actual insights to show
-      if(pros.length > 0 || cons.length > 0) countryFits.push({name: countryName, pros: pros, cons: cons});
-    });
-  }
-
-  // ADD COUNTRY CONTEXT INSIGHTS
-  // These provide context about how each selected country fits with selected careers and user priorities
-  if(countryFits.length > 0 && S.subCareers.length > 0) {
-    countryFits.forEach(countryFit => {
-      const countryKey = Object.keys(COUNTRIES).find(k => COUNTRIES[k].name === countryFit.name);
-
-      if(countryKey) {
-        // Schools on our list offering each selected career's program here
-        S.subCareers.forEach(careerName => {
-          const n = countSchoolsForCareer(countryKey, careerName);
-          if(n === null) return;
-          if(n === 0) countryFit.cons.push('No schools on our list here offer a program for ' + careerName);
-          else countryFit.pros.push('ℹ️ ' + n + ' school' + (n === 1 ? '' : 's') + ' on our list here offer' + (n === 1 ? 's' : '') + ' a program for ' + careerName);
-        });
-
-        // Cost fit, using the tuition this student would pay (citizenship-aware)
-        if(S.cost === 'Critical') {
-          const tuiYou = Math.round(getCostTuition(countryKey) || 0);
-          if(tuiYou <= 5000) {
-            countryFit.pros.push('Fits a cost-critical plan: tuition is about $' + tuiYou.toLocaleString() + '/yr for you');
-          } else if(tuiYou >= 20000) {
-            countryFit.cons.push('Tuition is about $' + tuiYou.toLocaleString() + '/yr for you, high for a cost-critical plan; compare the lower-fee countries');
-          }
-        }
-
-        // Vision fit: EU work rights come from citizenship, not from where you study
-        const euWideK = countryKey !== 'us' && countryKey !== 'uk' && countryKey !== 'canada';
-        if(S.vision === 'In Europe' && euWideK) {
-          if(S.citizen && S.citizen.includes('EU')) countryFit.pros.push('ℹ️ As an EU citizen you can work across the EU after graduating');
-          else countryFit.pros.push('ℹ️ Working in Europe after graduating needs a permit: see the graduate permit above');
-        } else if(S.vision === 'In the US' && countryKey === 'us') {
-          countryFit.pros.push('ℹ️ Studying in the US fits your plan to work there');
-        }
-      }
-    });
-  }
-
-  // COST ANALYSIS - includes tuition & total cost, single repayment term
-  if(S.costCC.length > 0){
-    S.costCC.forEach(k => {
-      const countryName = COUNTRIES[k].name;
-      const pros = [];
-      const cons = [];
-      
-      const costResults = computeCountryCostResults(k, schol, savings, work, family, rate, years);
-      if(costResults){
-        const progDuration = parseFloat(getCountryDuration(k)) || 4;
-        const {tuition, total4yr, yearAfterSupportTotal, borrowNeeded, monthlyPayment} = costResults;
-        const yearlyTotal = costResults.yearAfterSupport;
-
-        // Tuition - aligned tiers: Free, Inexpensive (<5k), Affordable (5-15k), Moderate (15-35k), Expensive to Very Expensive (35k+)
-        const yearlyTuition = Math.round(tuition);   // costResults.tuition is already per year
-        const tuitionContext = (k !== 'us' ? ' — similar to public universities in US' : '') + (schol > 0 ? ' after your scholarships' : '');
-        const stickerTuition = Math.round(getCostTuition(k) || 0);
-        if(stickerTuition === 0){
-          pros.push('Tuition-free — eliminates largest cost barrier');
-        } else if(tuition === 0){
-          pros.push('Your scholarships cover the full tuition ($' + stickerTuition.toLocaleString() + '/yr)');
-        } else if(yearlyTuition < 5000){
-          pros.push('Inexpensive tuition ($' + yearlyTuition.toLocaleString() + '/yr)' + tuitionContext);
-        } else if(yearlyTuition < 15000){
-          pros.push('Affordable tuition ($' + yearlyTuition.toLocaleString() + '/yr)' + tuitionContext);
-        } else if(yearlyTuition < 35000){
-          pros.push('Moderate tuition ($' + yearlyTuition.toLocaleString() + '/yr)' + tuitionContext);
-        } else {
-          cons.push('Expensive tuition ($' + yearlyTuition.toLocaleString() + '/yr)' + tuitionContext);
-        }
-
-        // Total cost - expanded tiers: inexpensive (<50k), affordable (50-100k), moderate (100-150k), expensive (150-250k), very expensive (>250k)
-        // Use yearAfterSupportTotal (cost after scholarships/savings/work applied) for consistency with Costs tab
-        const adjustedCost = yearAfterSupportTotal;
-        const costLabel = progDuration !== 4 ? progDuration + '-year' : '4-year';
-        if(adjustedCost === 0){
-          pros.push('Your savings, scholarships and income cover the full ' + costLabel + ' cost');
-        } else if(adjustedCost < 50000){
-          pros.push('Total ' + costLabel + ' cost: inexpensive ($' + Math.round(adjustedCost/progDuration).toLocaleString() + '/yr average)');
-        } else if(adjustedCost < 100000){
-          pros.push('Total ' + costLabel + ' cost: affordable ($' + Math.round(adjustedCost/progDuration).toLocaleString() + '/yr average)');
-        } else if(adjustedCost < 150000){
-          pros.push('Total ' + costLabel + ' cost: moderate ($' + Math.round(adjustedCost/progDuration).toLocaleString() + '/yr average)');
-        } else if(adjustedCost < 250000){
-          cons.push('Total ' + costLabel + ' cost: expensive ($' + Math.round(adjustedCost/progDuration).toLocaleString() + '/yr average)');
-        } else {
-          cons.push('Total ' + costLabel + ' cost: very expensive ($' + Math.round(adjustedCost/progDuration).toLocaleString() + '/yr average)');
-        }
-
-        // Cost breakdown removed - detailed breakdown available in Costs tab
-
-        // Financing with current plan - account for actual program duration
-        if(borrowNeeded > 0){
-          if(monthlyPayment <= 300){
-            pros.push('Monthly payment (~$' + Math.round(monthlyPayment) + '/mo for ' + years + ' years) — manageable with your plan');
-          } else if(monthlyPayment <= 500){
-            pros.push('Monthly payment (~$' + Math.round(monthlyPayment) + '/mo for ' + years + ' years) — moderate debt load');
-          } else if(monthlyPayment <= 800){
-            cons.push('Monthly payment (~$' + Math.round(monthlyPayment) + '/mo for ' + years + ' years) — challenging; review budget');
-          } else {
-            cons.push('Monthly payment (~$' + Math.round(monthlyPayment) + '/mo for ' + years + ' years) — significant debt burden');
-          }
-
-          // Additional context if program is longer than expected
-          if(progDuration > 4){
-            cons.push('Note: ' + progDuration + '-year program increases total cost; verify program length matches your career field');
-          }
-        } else {
-          // Only show if actually fully covered (borrowNeeded = 0)
-          if(borrowNeeded === 0){
-            pros.push('Your financing covers all costs — no borrowing needed');
-          }
-        }
-
-        if(S.debtYrs === '5 years' && years > 5) cons.push('Your ' + years + '-year repayment exceeds 5-year debt comfort goal');
-
-        // Scholarship adequacy check
-        const baseTui = getCostTuition(k);
-
-        if(k === 'us') {
-          const route = getCommunityCollegeRoute(baseTui);
-          if(route) pros.push('Starting at a community college for 2 years, then transferring to finish your bachelor\'s, could save ~$' + route.savings.toLocaleString() + ' in tuition. Check that your credits will transfer before you enroll');
-        }
-        const scholPerYr = schol / (parseFloat(getCountryDuration(k)) || 4);
-        if(baseTui > 0 && schol && scholPerYr < baseTui * 0.3) {
-          cons.push('Your scholarship estimate ($' + schol.toLocaleString() + ' in total, about $' + Math.round(scholPerYr).toLocaleString() + '/yr) covers less than 30% of tuition ($' + Math.round(baseTui).toLocaleString() + '/yr) — consider researching additional scholarships to reduce loans');
-        } else if(baseTui > 0 && !schol) {
-          cons.push('No scholarships or grants estimated yet — consider researching funding opportunities to reduce tuition costs');
-        }
-
-        // Add dorm living tip if living expenses are significant AND dorms are typical in that country
-        const room = getCountryCostRoom(k) || 0;
-        const personal = getCountryCostPersonal(k) || 0;
-        const livingCosts = room + personal;
-        const dormTypicalCountries = ['us', 'uk', 'canada', 'ireland']; // Countries where dorms are common for undergrads
-        if(livingCosts > 8000 && dormTypicalCountries.includes(k)) {
-          pros.push('University housing (dorms) is common for first-year students here and can be cheaper than renting privately');
-        }
-      }
-
-      if(pros.length > 0 || cons.length > 0) costAnalysis.push({name: countryName, pros: pros, cons: cons});
-    });
-  }
-  
-  // CROSS-TAB INSIGHTS - Compound insights comparing multiple tabs
-  let crossTabInsights = [];
-
-  // Fallback: Basic cross-tab context if user has made selections but no specific insights triggered
-  // This ensures the section always appears when relevant selections are made
-  const hasCrossTabSelections = (S.subCareers.length > 0 && S.cc.length > 0) ||
-                                 (S.subCareers.length > 0 && S.costCC.length > 0) ||
-                                 (S.cc.length > 0 && S.costCC.length > 0);
-
-  // (Career-country "strong market" table removed in v1.29.0: it was an invented ranking)
-
-  // 2. COST-CAREER ROI ANALYSIS
-  if(S.subCareers.length > 0 && S.costCC.length > 0) {
-    S.costCC.forEach(country => {
-      const costResults = computeCountryCostResults(country, schol, savings, work, family, rate, years);
-      if(costResults && S.subCareers.length > 0) {
-        const careerShort = S.subCareers[0].split(' - ')[0];
-        // Midpoint of the Careers tab salary range: US figures for the US, European figures elsewhere (careers.json has no Canada figures)
-        const salRange = country === 'us' ? getCareerSalaryUS(S.subCareers[0]) : getCareerSalaryEU(S.subCareers[0]);
-        if(!salRange || !(salRange.min > 0) || !(salRange.max > 0)) return;
-        const avgEarnings = Math.round((salRange.min + salRange.max) / 2);
-        const totalCost = costResults.yearAfterSupportTotal || costResults.total4yr;
-        const ratio = totalCost / avgEarnings;
-
-        if(totalCost > 0) {
-          const countryName = getCountryName(country);
-          crossTabInsights.push({
-            type: 'cost-career-roi',
-            title: 'Career ROI Analysis',
-            pros: [careerShort + ': your degree in ' + countryName + ' costs about $' + Math.round(totalCost).toLocaleString() + ' after your funding, about ' + (ratio < 1 ? 'less than one year' : ratio.toFixed(1) + ' years') + ' of typical pay in this career ($' + avgEarnings.toLocaleString() + '/yr, ' + (country === 'us' ? 'US figure' : 'European estimate') + ', before tax).'],
-            cons: []
-          });
-        }
-      }
-    });
-  }
-
-  // (Generic "Course Requirements" and invented "Financial Pathway" earnings removed in v1.29.0; Country Fit has country-specific entry notes)
-
-  // FALLBACK: If no cross-tab insights generated but user made relevant selections, add a general insight
-  if(crossTabInsights.length === 0 && hasCrossTabSelections) {
-    let fallbackTitle = 'Your Selections';
-    let fallbackMessage = 'You\'ve selected careers, countries, and financial parameters. Review each section carefully to ensure they align with your priorities.';
-
-    if(S.subCareers.length > 0 && S.cc.length > 0 && S.cost) {
-      fallbackMessage = 'You\'ve selected ' + S.subCareers.length + ' career(s) and ' + S.cc.length + ' countr' + (S.cc.length === 1 ? 'y' : 'ies') + ' with a ' + S.cost.toLowerCase() + ' cost priority. Use these insights to evaluate how your selections work together.';
-    }
-
-    crossTabInsights.push({
-      type: 'general-guidance',
-      title: fallbackTitle,
-      pros: [fallbackMessage],
-      cons: []
-    });
-  }
-
-  // UNIVERSITY INSIGHTS - based on selections
-  let universityInsights = [];
-
-  // Map country names to codes for database lookup
-  const countryCodeMap = {
-    'us': 'us',
-    'uk': 'uk',
-    'sweden': 'se',
-    'germany': 'de',
-    'netherlands': 'nl',
-    'france': 'fr',
-    'italy': 'it',
-    'spain': 'es',
-    'denmark': 'dk',
-    'ireland': 'ie',
-    'canada': 'ca'
-  };
-  
-  // 1. Program availability gaps
-  if(S.cc.length > 0 && S.subCareers.length > 0) {
-    const programCounts = {};
-    S.cc.forEach(country => {
-      const code = countryCodeMap[country] || country;
-      programCounts[country] = 0;
-      S.subCareers.forEach(career => {
-        const qsSubject = CAREER_TO_QS_SUBJECT[career];
-        const unis = qsSubject ? getUniversitiesByProgram(qsSubject) : [];
-        const countryUnis = unis.filter(u => u.country === code);
-        if(countryUnis.length > 0) programCounts[country]++;
-      });
-    });
-    
-    Object.entries(programCounts).filter(([c, count]) => count === 0).forEach(([c]) => {
-      universityInsights.push({
-        type: 'country',
-        country: COUNTRIES[c].name,
-        pro: false,
-        msg: `None of the universities we list here offer programs for your selected careers. Check universities directly, or consider other careers or countries.`
-      });
-    });
-  }
-  
-  // 2. Citizenship advantage calculation
-  if(S.citizen && S.citizen.length > 0 && S.cc.length > 0) {
-    const isEU = S.citizen.includes('EU');
-    
-    // EU vs non-EU tuition savings, from countries.json (tui vs tui_eu)
-    if(isEU) {
-      S.cc.forEach(k => {
-        const cb = getCountryCostBreakdown(k);
-        if(!cb || cb.tui_eu === undefined || cb.tui_eu >= cb.tui) return;
-        const yrs = parseFloat(getCountryDuration(k)) || 3;
-        const savings = (cb.tui - cb.tui_eu) * yrs;
-        const euRate = cb.tui_eu === 0 ? 'FREE tuition' : '$' + cb.tui_eu.toLocaleString() + '/yr tuition';
-        universityInsights.push({
-          type: 'country',
-          country: getCountryName(k),
-          pro: true,
-          msg: `${euRate} as EU citizen (vs $${cb.tui.toLocaleString()}/yr non-EU)—saving ~$${savings.toLocaleString()} over ${yrs} years.`
-        });
-      });
-    }
-
-    if(isEU && S.cc.includes('denmark')) {
-      universityInsights.push({
-        type: 'country',
-        country: 'Denmark',
-        pro: true,
-        msg: `~$1,050/mo SU grant on top of free tuition if you work 10-12 hrs/wk.`
-      });
-    }
-  }
-  
-  // 3. Selectivity-cost tradeoff
-  if(S.cc.length >= 2 && S.subCareers.length > 0) {
-    const firstCareer = S.subCareers[0];
-    const qsSubject = CAREER_TO_QS_SUBJECT[firstCareer];
-    const careerUnis = qsSubject ? getUniversitiesByProgram(qsSubject) : [];
-    const usElite = careerUnis.filter(u => u.country === 'us' && u.selectivity === 'Very selective');
-    const euElite = [];
-
-    S.cc.forEach(country => {
-      const code = countryCodeMap[country] || country;
-      const unis = careerUnis;
-      unis.filter(u => u.country === code && u.selectivity === 'Very selective').forEach(u => euElite.push(u));
-    });
-    
-    if(usElite.length > 0 && euElite.length > 0) {
-      const usAvgTuition = usElite.reduce((sum, u) => sum + parseInt(u.tuition || 0), 0) / usElite.length;
-      const euAvgTuition = euElite.reduce((sum, u) => sum + parseInt(u.tuition || 0), 0) / euElite.length;
-      
-      if(usAvgTuition > euAvgTuition * 3) {
-        const ratio = Math.round(usAvgTuition / euAvgTuition);
-        universityInsights.push({
-          type: 'cost',
-          country: 'All countries',
-          pro: true,
-          msg: `Elite EU universities cost ~${ratio}x less than US elite schools.`
-        });
-      }
-    }
-  }
-  
-  // 4. In-state public preference: how many matching schools it leaves
-  if(S.inStateTuitionPref === 'in-state-public' && S.stateOfResidency && S.subCareers.length > 0) {
-    const subjects = new Set(S.subCareers.map(c => CAREER_TO_QS_SUBJECT[c]).filter(Boolean));
-    const usMatches = UNIVERSITIES.filter(u => u.country === 'us' && (u.programs || []).some(p => subjects.has(p)));
-    const inState = usMatches.filter(u => u.type === 'Public' && u.state === S.stateOfResidency).length;
-    const outState = usMatches.filter(u => u.type === 'Public' && u.state !== S.stateOfResidency).length;
-    const stateName = STATE_NAMES[S.stateOfResidency] || S.stateOfResidency;
-
-    if(inState < 10 && outState > 0) {
-      universityInsights.push({
-        type: 'country',
-        country: 'United States',
-        pro: false,
-        msg: inState === 0
-          ? `No public universities in ${stateName} offer programs for your selected careers. Out-of-state public universities add ${outState} options, at higher tuition.`
-          : `Only ${inState} public universit${inState === 1 ? 'y' : 'ies'} in ${stateName} offer${inState === 1 ? 's' : ''} programs for your selected careers. Out-of-state public universities add ${outState} more options, at higher tuition.`
-      });
-    }
-  }
-
-  // (5. Language readiness moved to Country Fit, which uses each country's englishBachelors and level)
-
-  // 6. Work rights after graduation (EU/EEA citizens only; others need a visa, see the Transition tab)
-  if(S.cc.length > 0 && S.citizen && S.citizen.includes('EU')) {
-    const freeMovement = ['sweden', 'germany', 'netherlands', 'france', 'italy', 'spain', 'denmark', 'ireland', 'no', 'ch'];
-    S.cc.filter(c => freeMovement.includes(c)).forEach(country => {
-      universityInsights.push({
-        type: 'country',
-        country: COUNTRIES[country].name,
-        pro: true,
-        msg: `As an EU citizen you can stay and work here after graduating with no visa, and anywhere else in the EU, Norway, Iceland, Liechtenstein and Switzerland.`
-      });
-    });
-  }
-  
-  // BUILD TABLES
-  let html = '';
-  
-  // Collect conflict and selection insights
-  // NEW STRUCTURE: Conflicts First → Career+Country Combined → Financial Impact
-  let allConflicts = [];
-  let allDiscoveryInsights = [];
-  allDiscoveryInsights = allDiscoveryInsights.concat(generateConflictInsights());
-  allDiscoveryInsights = allDiscoveryInsights.concat(generateSelectionInsights());
-
-  // Separate conflicts from other insights
-  const discoveryConflicts = allDiscoveryInsights.filter(i => i.type === 'conflict' || i.type === 'con' || i.type === 'info');
-  const discoveryOpportunities = allDiscoveryInsights.filter(i => i.type === 'pro' || i.type === 'neutral');
-  allConflicts = allConflicts.concat(discoveryConflicts);
-  // Only add crossTabInsights that have actual concerns (cons), not purely informational/positive ones
-  allConflicts = allConflicts.concat(crossTabInsights.filter(cti => cti.cons && cti.cons.length > 0).map(cti => ({
-    type: 'con',
-    title: cti.title,
-    msg: cti.cons[0]
-  })));
-
-  if(careerFits.length === 0 && countryFits.length === 0 && costAnalysis.length === 0 && allDiscoveryInsights.length === 0){
-    html = guidanceMsg('Make selections across tabs to see personalized insights');
-  } else {
-    // SECTION 1: THINGS TO CHECK (impact table format)
-    if(allConflicts.length > 0){
-      // Deduplicate by title, keep first occurrence
-      const deduped = [];
-      const seen = new Set();
-      allConflicts.forEach(c => {
-        if(!seen.has(c.title)){
-          seen.add(c.title);
-          deduped.push(c);
-        }
-      });
-
-      html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Interest Alignment</h2>';
-      html += '<div style="font-size:13px;color:var(--tx2);margin-bottom:10px;line-height:1.5">Review these to see how well your choices work together. Adjust your choices on the various tabs to refine or surface new insights.</div>';
-
-      // Mobile carousel version
-      html += '<div class="insights-carousel-wrap" id="conflicts-carousel"><div class="insights-carousel-container">';
-      deduped.forEach(conflict => {
-        const severity = conflict.type === 'conflict' ? '💥' : '⚠️';
-        let meaning = conflict.msg.replace(/^[💥⚠️ℹ️]+\s*/, '').trim();
-        const color = conflict.type === 'conflict' ? 'var(--bad)' : 'var(--warn)';
-
-        let action = '';
-        if(conflict.title.includes('Course Requirements')) {
-          action = 'Verify your chosen universities offer those courses or specializations based on the career you are targeting.';
-        } else if(conflict.title.includes('Bridging')) {
-          action = 'Ensure the EU degree you are pursuing will be marketable in the US for the career you are targeting.';
-        } else if(conflict.title.includes('Cost') || conflict.title.includes('Selectivity')) {
-          action = 'Research scholarship options and affordability factors';
-        } else if(conflict.title.includes('Language')) {
-          action = 'Plan language prep or seek English-taught programs';
-        } else if(conflict.title.includes('Location') || conflict.title.includes('Vision')) {
-          action = 'Verify alignment with your post-graduation plans';
-        } else if(conflict.title.includes('Program')) {
-          action = 'Compare curriculum with your prerequisites';
-        } else if(conflict.title.includes('Career') || conflict.title.includes('ROI')) {
-          action = 'Evaluate financial sustainability';
-        } else if(conflict.title.includes('Loan Repayment')) {
-          action = 'Adjust your loan term on the Costs tab';
-        } else if(conflict.title.includes('Funding')) {
-          action = 'Consider merit scholarships, employer sponsorship, additional savings, or more part-time work during studies.';
-        } else if(conflict.title.includes('Financial')) {
-          action = 'Refine financial planning strategy';
-        } else {
-          action = 'Review details carefully';
-        }
-
-        html += '<div class="insights-carousel-card"><div class="insights-carousel-card-header">' + conflict.title + '</div>';
-        html += '<div class="insights-carousel-card-content">';
-        html += '<div class="insights-carousel-card-row"><strong style="color:' + color + '">⚠️ What it means:</strong><br>' + meaning + '</div>';
-        html += '<div class="insights-carousel-card-row" style="margin-top:8px"><strong>What to do:</strong><br>' + action + '</div>';
-        html += '</div></div>';
-      });
-      html += '</div><div class="carousel-indicator">Check 1 of ' + deduped.length + '</div></div>';
-
-      // Desktop table version
-      html += '<div class="insights-table-display"><div style="overflow-x:auto;margin-bottom:24px"><table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0">';
-      html += '<thead><tr style="border-bottom:1px solid var(--bdr);background:var(--lt)"><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:20%;white-space:nowrap">Issue</th><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:50%">What it means</th><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:30%">What to do</th></tr></thead>';
-      html += '<tbody>';
-      deduped.forEach(conflict => {
-        const color = conflict.type === 'conflict' ? 'var(--bad)' : 'var(--warn)';
-        const severity = conflict.type === 'conflict' ? '💥' : '⚠️';
-        let meaning = conflict.msg.replace(/^[💥⚠️ℹ️]+\s*/, '').trim();
-        meaning = severity + ' ' + meaning;
-
-        let action = '';
-        if(conflict.title.includes('Course Requirements')) {
-          action = 'Verify your chosen universities offer those courses or specializations based on the career you are targeting.';
-        } else if(conflict.title.includes('Bridging')) {
-          action = 'Ensure the EU degree you are pursuing will be marketable in the US for the career you are targeting.';
-        } else if(conflict.title.includes('Cost') || conflict.title.includes('Selectivity')) {
-          action = 'Research scholarship options and affordability factors';
-        } else if(conflict.title.includes('Language')) {
-          action = 'Plan language prep or seek English-taught programs';
-        } else if(conflict.title.includes('Location') || conflict.title.includes('Vision')) {
-          action = 'Verify alignment with your post-graduation plans';
-        } else if(conflict.title.includes('Program')) {
-          action = 'Compare curriculum with your prerequisites';
-        } else if(conflict.title.includes('Career') || conflict.title.includes('ROI')) {
-          action = 'Evaluate financial sustainability';
-        } else if(conflict.title.includes('Loan Repayment')) {
-          action = 'Adjust your loan term on the Costs tab';
-        } else if(conflict.title.includes('Funding')) {
-          action = 'Consider merit scholarships, employer sponsorship, additional savings, or more part-time work during studies.';
-        } else if(conflict.title.includes('Financial')) {
-          action = 'Refine financial planning strategy';
-        } else {
-          action = 'Review details carefully';
-        }
-
-        html += '<tr style="border-bottom:1px solid var(--bdr);background:#fff"><td style="padding:8px 10px;color:var(--tx0);font-weight:600;vertical-align:top;width:20%;line-height:1.4;background:rgba(241,245,249,.5);white-space:nowrap">' + conflict.title + '</td><td style="padding:8px 10px;vertical-align:top;color:' + color + ';line-height:1.4;width:50%">' + meaning + '</td><td style="padding:8px 10px;vertical-align:top;color:var(--tx);line-height:1.4;width:30%">' + action + '</td></tr>';
-      });
-      html += '</tbody></table></div></div>';
-    }
-
-    // SECTION 2: YOUR BEST FITS (combined career+country with countries as columns)
-    if(careerFits.length > 0 && S.cc.length > 0){
-      html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Career Fit</h2>';
-      html += '<div style="font-size:13px;color:var(--tx2);margin-bottom:10px;line-height:1.5">Review alignment of selected careers with your choices. Adjust your choices on the various tabs to refine or surface new insights.</div>';
-
-      html += '<div class="insights-carousel-wrap" id="bestfits-carousel"><div class="insights-carousel-container">';
-      careerFits.forEach(cf => {
-        html += '<div class="insights-carousel-card"><div class="insights-carousel-card-header">' + cf.name + '</div>';
-        html += '<div class="insights-carousel-card-content">';
-        if(cf.pros.length > 0) {
-          html += '<div class="insights-carousel-card-row"><strong style="color:var(--ok)">✅ Strengths:</strong><br>' + cf.pros.map(p => formatInsightItem(p, true)).join('<br>') + '</div>';
-        }
-        if(cf.cons.length > 0) {
-          html += '<div class="insights-carousel-card-row" style="margin-top:8px"><strong style="color:var(--warn)">⚠️ Considerations:</strong><br>' + cf.cons.map(c => formatInsightItem(c, false)).join('<br>') + '</div>';
-        }
-        html += '</div></div>';
-      });
-      html += '</div><div class="carousel-indicator">Career 1 of ' + careerFits.length + '</div></div>';
-
-      html += '<div class="insights-table-display"><div style="overflow-x:auto;margin-bottom:24px"><table style="width:100%;border-collapse:collapse;font-size:13px;margin:12px 0">';
-      html += '<thead><tr style="border-bottom:1px solid var(--bdr);background:var(--lt)"><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:20%;white-space:nowrap">Career</th><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:50%">Strengths</th><th style="padding:8px 10px;text-align:left;color:var(--dk);font-weight:700;width:30%">Considerations</th></tr></thead>';
-      html += '<tbody>';
-      careerFits.forEach(cf => {
-        const prosHTML = cf.pros.length > 0 ? cf.pros.map(p => formatInsightItem(p, true)).join('<br>') : '—';
-        const consHTML = cf.cons.length > 0 ? cf.cons.map(c => formatInsightItem(c, false)).join('<br>') : '—';
-        html += '<tr style="border-bottom:1px solid var(--bdr);background:#fff"><td style="padding:8px 10px;color:var(--tx0);font-weight:600;vertical-align:top;width:20%;line-height:1.4;background:rgba(241,245,249,.5);white-space:nowrap">' + cf.name + '</td><td style="padding:8px 10px;vertical-align:top;width:50%;line-height:1.4">' + prosHTML + '</td><td style="padding:8px 10px;vertical-align:top;width:30%;line-height:1.4">' + consHTML + '</td></tr>';
-      });
-      html += '</tbody></table></div></div>';
-    }
-
-    // SECTION 2b: COUNTRY FIT (language, scholarships, degree length, career context per study country)
-    if(countryFits.length > 0){
-      html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Country Fit</h2>';
-      html += '<div style="font-size:13px;color:var(--tx2);margin-bottom:10px;line-height:1.5">How each country you are considering fits your plans: language, scholarships and degree length. Adjust your choices on the various tabs to refine these insights.</div>';
-      html += renderInsightsTable('', '', 'Country', countryFits, 'countryfit-carousel');
-    }
-
-    // SECTION 3: FINANCIAL IMPACT
-    if(costAnalysis.length > 0 || universityInsights.length > 0){
-      html += '<h2 style="margin:24px 0 12px 0;color:var(--dk);font-size:20px">Country &amp; Cost Fit</h2>';
-      html += '<div style="font-size:13px;color:var(--tx2);margin-bottom:10px;line-height:1.5">Review the financial insights based on your selected countries and cost inputs. Adjust your choices on the various tabs to refine or surface new insights.</div>';
-
-      const costInsightsByCountry = {};
-      universityInsights.forEach(insight => {
-        const country = insight.country;
-        if(!costInsightsByCountry[country]) costInsightsByCountry[country] = {pros: [], cons: []};
-        if(insight.pro) costInsightsByCountry[country].pros.push(insight.msg);
-        else costInsightsByCountry[country].cons.push(insight.msg);
-      });
-
-      const costItemsWithInsights = costAnalysis.map(cf => {
-        let pros = [...cf.pros];
-        let cons = [...cf.cons];
-        if(costInsightsByCountry[cf.name]) {
-          pros = pros.concat(costInsightsByCountry[cf.name].pros);
-          cons = cons.concat(costInsightsByCountry[cf.name].cons);
-        }
-        return { name: cf.name, pros, cons };
-      });
-      // Countries with insights but no cost analysis (not selected on the Costs tab)
-      Object.entries(costInsightsByCountry).forEach(([name, ins]) => {
-        if(!costAnalysis.some(cf => cf.name === name)) costItemsWithInsights.push({ name, pros: ins.pros, cons: ins.cons });
-      });
-
-      html += renderInsightsTable(
-        '',
-        '',
-        'Category',
-        costItemsWithInsights,
-        'cost-carousel'
-      );
-    }
-
-    html += '<div style="margin-top:32px">' + guidanceMsg('Adjust selections across tabs to refine these insights') + '</div>';
-  }
-
   el.innerHTML = html;
-
-  // Initialize all carousels with JavaScript-based snapping
-  setTimeout(() => {
-    if(document.getElementById('conflicts-carousel')) initCarousel('conflicts-carousel', '.insights-carousel-container');
-    if(document.getElementById('bestfits-carousel')) initCarousel('bestfits-carousel', '.insights-carousel-container');
-    if(document.getElementById('cost-carousel')) initCarousel('cost-carousel', '.insights-carousel-container');
-    if(document.getElementById('countryfit-carousel')) initCarousel('countryfit-carousel', '.insights-carousel-container');
-  }, 50);
 }
 
 
@@ -3330,8 +2577,6 @@ window.renderCostTable = renderCostTable;
 window.renderTransition = renderTransition;
 window.renderExChips = renderExChips;
 window.renderPath = renderPath;
-window.formatInsightItem = formatInsightItem;
-window.renderInsightsTable = renderInsightsTable;
 window.renderInsights = renderInsights;
 window.renderDiscoverySelectorOptions = renderDiscoverySelectorOptions;
 window.renderDiscoveryPills = renderDiscoveryPills;

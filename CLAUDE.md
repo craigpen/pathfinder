@@ -235,68 +235,35 @@ The version badge (bottom right of header) is displayed if `window.VERSION` is s
 - When creating UI for similar data, check what rendering functions already exist
 - Minimize file size: every KB counts in the final deliverable
 
-### 6. Insights System (Emoji, Colors, and Tables)
+### 6. Insights System (University: one story in five chapters, v1.32.0)
 
-Insights are categorized by type and displayed in standardized tables. Follow this system strictly for all new insights.
+The Insights tab reads the student's choices from every earlier tab as **one plan**. Its job is to surface what isn't obvious from those tabs: how choices interact. It is not a place to repeat facts the earlier tabs already show (pay ranges, tuition, school counts, a country's aid rules).
 
-**Insight Types & Emoji:**
-- `type: 'pro'` — Positive/aligned insight → **✅ (green)** — Use when selection aligns well with goals
-- `type: 'neutral'` — Informational/balanced → **ℹ️ (gray)** — Use for general advice, context, or neutral tradeoffs
-- `type: 'con'` — Negative/misaligned insight → **⚠️ (orange)** — Use when one selection is problematic
-- `type: 'conflict'` — Contradiction between selections → **💥 (red)** — Use when two selections directly contradict each other
+**Structure** (`buildInsightChapters()` + `renderInsights()` in renderers.js):
+1. What you're looking for: motivations, how much cost matters
+2. What you'll study: careers, willingness to study past a bachelor's
+3. Where you'll study: countries, citizenship, languages
+4. How you'll pay: funding sliders, amount to borrow, repayment
+5. After you graduate: where the student wants to live and work
 
-**Color Mapping (via CSS variables):**
-- Green: `var(--ok)` (#16a34a) for pro/positive insights (✅)
-- Orange: `var(--warn)` (#ea580c) for con/warning insights (⚠️) — less severe
-- Red: `var(--bad)` (#dc2626) for conflict insights (💥) — most severe
-- Gray: `var(--tx2)` (#64748b) for neutral insights (ℹ️)
+Each chapter = a **narrative lead-in** (`narr[key]`, one or two sentences that interpret the choices, with `makePill()` highlights) followed by its insights. A chapter with no narrative and no insights is skipped; one with no insights shows only its narrative (no filler). The page ends with "The bottom line": the pro and the conflict/con with the highest `weight`.
 
-**Emoji Placement:**
-- Emoji **must** be at the start of the insight message (the `msg` field)
-- Emoji are automatically formatted with color by `formatInsightItem()` function
-- **Do NOT** add emoji to insight titles/labels—only to the message text
+**Insight types & emoji:** `pro` ✅ green `var(--ok)`; `neutral` ℹ️ gray `var(--tx2)`; `con` ⚠️ orange `var(--warn)`; `conflict` 💥 red `var(--bad)` (two choices directly contradict, e.g. "only a bachelor's" × a career that requires a PhD). Shown as cards (`renderInsightItem`) with a coloured left border, ordered pro → neutral → con → conflict. One layout for desktop and mobile (stacked cards, no table/carousel).
 
-**Example Insight Format:**
-```javascript
-insights.push({
-  type: 'pro',
-  title: 'EU Citizenship Advantage',  // NO emoji here
-  msg: '✅ Tuition-free in Sweden, Germany, Denmark. Work rights across 27 countries.'  // emoji at start
-});
-```
+**Adding an insight:** `add(chapter, type, title, msg, next, tags, weight)` inside `buildInsightChapters()`. `add` puts the emoji at the start of `msg` and capitalises it; titles have no emoji. `next` = what eases the concern or what to do (shown under the message). `tags` = careers/countries it applies to. `weight` (default 1) ranks it for the bottom line: 2 for money problems/strengths (budget, loan share), 0.5 for motivation-fit lines.
 
-**Existing Insight Tables (Add all new insights to one of these):**
-1. **Career Insights** — Career matches based on motivations, language skills, etc.
-   - Use when insight relates to career fields, motivations, or career-specific constraints
-   - Function: `careerFits` array → `renderInsightsTable('Career Insights', ...)`
-   
-2. **Country Insights** — Location/citizenship recommendations
-   - Shown as the "Country Fit" section (after Career Fit) since v1.28.4; before that `countryFits` was built but never displayed
-   - Use when insight relates to specific countries, tuition, visa policy, language requirements
-   - Function: `countryFits` array + `countryInsightsByCountry` (country-specific nested insights)
-   
-3. **Cost Insights** — Financial and affordability analysis
-   - Use when insight relates to tuition costs, scholarships, debt, financial aid
-   - Function: `costAnalysis` array + `costInsightsByCountry` (cost category analysis)
-   
-4. **Cross-Tab Insights** — Compound insights connecting career + location + cost
-   - Use for insights that compare selections across multiple tabs (e.g., "You want EU work + chose low-cost countries")
-   - Function: `crossTabInsights` array
-   - Most complex insights go here
+**Rules:**
+- ✅ Every insight compares **two or more choices** (e.g. motivation × career pay, postGrad × degrees, languages × teaching language, debtYrs × repayment slider, vision × citizenship × study country). A fact about one choice belongs on its own tab
+- ✅ **Each insight appears once** and names the careers or countries it covers (group them: "Sweden and Germany ...", not one line per country)
+- ✅ Put an insight in the chapter where its deciding choice was made (debt vs pay → "How you'll pay"; budget shortfall → "After you graduate", or "What you're looking for" when financial security is a stated goal)
+- ✅ Money figures come from the same engines as the other tabs: `calculateCostData` (Costs) and `afterGradBudget(career, studyCountry, monthlyDebt)` (Transition, shared with `buildTransitionCareerTable`). Funding comes from `insightFunding()` (slider values, saved state as fallback). Thresholds are relative to the student's own pay (money left ≥ 25% / < 10% of take-home; loan payment > 10% of take-home, a common rule of thumb), never fixed dollar amounts
+- ✅ Motivation × career field uses insights.json `careersDrives` (keyed by field name, `DRIVE_FIELD` maps career category keys to them); only motivations in `DRIVE_TEXT` are checked this way. Financial security uses the budget instead
+- ✅ **Citizenship decides work and aid rights, not where you study.** EU free movement applies to EU/EEA citizens only; US/other students get the country's graduate permit (`GRADUATE_ROUTE`, countries.json `postGradOpportunities`; reviewed Dec 2026). The UK, Norway and Switzerland are not EU
+- ✅ No invented rankings or figures ("strong market", made-up earnings, payback years). Pay, growth, degrees, licensing and portability come from careers.json; program availability from `countSchoolsForCareer()`
+- ❌ Don't restate the student's answers without interpreting them, and don't add generic advice that would show for everyone
+- ❌ Don't confuse `con` (a choice has a downside) with `conflict` (two choices contradict)
 
-**Rules for New Insights:**
-- ✅ **Citizenship decides work and aid rights, not where you study.** EU free movement, SU, DUO, SUSI, CROUS, CSN, Italian ISEE reductions apply to EU/EEA citizens only; say so, and show US/other students the country's graduate permit (renderInsights `graduateRoute`, countries.json `postGradOpportunities`; reviewed Dec 2026). The UK, Norway and Switzerland are not EU
-- ✅ No invented rankings or figures ("strong market", "strong programs", made-up earnings, payback years, "20–40%"). For program strength use data: `countSchoolsForCareer(countryKey, career)` counts schools on our list with the matching program. A full review of insight text in Dec 2026 (v1.29.0) removed the rest; keep it that way
-- ✅ Scholarship text per country (`scholMap` in renderInsights) describes undergraduate options for students from abroad in plain words, with no invented percentages or amounts; entries with `few: true` show as a consideration, not a strength
-- ✅ Pay figures in insight text come from careers.json via `getCareerSalaryUS` / `getCareerSalaryEU` + `formatMoneyRange`, never typed into the text (hard-coded ranges and invented payback years were removed in v1.27.4 and v1.28.2)
-- ✅ All new insights must be added to one of the four tables above
-- ✅ Each insight must have a clear title (no emoji) and message (with emoji at start)
-- ✅ Use appropriate type ('pro', 'neutral', 'con', 'conflict') based on alignment
-- ✅ Start message text with correct emoji: ✅ for pro, ℹ️ for neutral, ⚠️ for con, 💥 for conflict
-- ❌ Do NOT create new insight tables or display insights outside these four tables
-- ❌ Do NOT add emoji to titles—only to message text
-- ❌ Do NOT mix types inconsistently (e.g., don't use 'pro' for a negative insight)
-- ❌ Do NOT confuse 'con' (warning about one selection) with 'conflict' (two selections contradict)
+Removed in v1.32.0: the Interest Alignment / Career Fit / Country Fit / Country & Cost Fit tables, `generateNarrativeParagraph`, `generateConflictInsights`, `generateSelectionInsights`, the per-country scholarship text (`scholMap`; the Scholarships tab covers it), the Career ROI line and `computeCountryCostResults` (duplicate of `calculateCostData`). `renderInsightsTable` / `formatInsightItem` still exist in framework.js for the other pathfinders.
 
 ## 7. Data Externalization & Field Naming
 
@@ -585,8 +552,8 @@ Each pathfinder (university, bootcamp) contains:
       - **After-graduation living cost** (Transition tab, Deep Dive budgets) = `getMonthlyLivingCost(code)` = countries.json `livingAfterGrad.monthly` (USD/month; `url`, `asOf`, `basis` record the source). It is NOT the student budget in `costBreakdown` (Costs tab only); before v1.30.0 it was, which gave a graduate $1,476/mo in the US. Method (Dec 2026): average spending of one-person households from national surveys, raised by consumer-price inflation to late 2026, converted at the ECB rates. US: BLS CE 2025 one-person ($50,479 minus $4,615 insurance/pensions; includes health insurance; CPI +4.4%). UK: ONS Family Spending FYE2025 A23 non-retired one person (GBP 446.90/wk; CPIH +7.9%). Canada: StatCan 11-10-0224-01, 2023 one-person total current consumption (CAD 44,074; CPI +8.5%). Switzerland: FSO HABE 2022-24 single under 65 (CHF 3,618.60/mo + CHF 396 compulsory health insurance; HICP +3.4%). EU countries and Norway: Eurostat hbs_exp_t134 2020, hhcomp A1, PPS_HH converted to EUR with that country's EUR_HH/PPS_HH ratio from hbs_exp_t111 (includes imputed rent, which approximates what a renter pays), HICP 2020 to Oct 2026 (prc_hicp_minr). Sweden has only a 2015 wave (HICP +34.3%). Results: US 3,990; UK 2,710; Canada 2,780; Switzerland 4,830; Germany 2,520; France 2,290; Italy 2,350; Spain 2,120; Netherlands 3,060; Denmark 2,970; Ireland 3,170; Norway 3,820; Sweden 2,830. These are averages across all ages (US one-person mean age 57.5), so young graduates often spend less; the row's note says so
       - **Taxes after graduation** (Transition tab) = `getTaxRate(code, salaryUSD)` (helpers.js) from countries.json `taxOECD` = OECD Taxing Wages 2025 (`OECD.CTP.TPS,DSD_TAX_WAGES_COMP@DF_TW_COMP`, measure AV_RITEESSC = income tax + employee social contributions as % of gross; household S_C0 = single, no children; points AW67/AW100/AW167, the only ones published; `avgWageUSD` = GEBT at AW100 at the ECB rate). Linear between points, 67-100 slope continued below 67%, flat above 167%. Includes state/local income tax (US 16.66% income tax at AW100 is federal + state/local). Europe column = average over the same countries as its living cost (`euBasisCodes`). No flat 20%/22% rates any more (removed v1.31.0, with the unused buildTransitionCarousel/buildTransitionTable). Its Europe column uses the study country if European, else the European countries picked on the Countries tab, else all European countries, and the row's sublabel says which (`colSub`); it must never be 0
       - Keep `tuition`, `tuitionNote`, `faqs`, `free`/`need` text consistent with the numbers (last checked 2026-12)
-      - Changing subject: `changePolicy` starts with Easy / Moderate / Difficult / Very difficult (sets pro, ℹ️ or con in Country Fit); `changeMajorNote` says how switching works there (application system, year-one rules). Entry-requirement lines for Medicine/health, engineering/science/computing and Law are generated in renderInsights for every country except the US and Canada (direct entry from school)
-      - Language of teaching (Dec 2026, bachelor's level): `language` = short display text; `englishBachelors` = all | many | some | few | very few; `localLanguages` = names matching the `languages` selector options (plus Norwegian); `localLanguageLevel` = usual CEFR level for local-language programs ('' if English); `languageNote` = one plain fact or null. The Country Fit insights and `getLanguageInsight()` use these fields only (a country counts as English-friendly when `englishBachelors` is all or many). Don't match words in `language` text: before v1.28.8 that called Germany and Denmark English-friendly and invented program counts. Many master's are in English where bachelor's aren't, so don't mix the two
+      - Changing subject: `changePolicy` starts with Easy / Moderate / Difficult / Very difficult (Insights chapter 3 uses it with how varied the careers are and the flexibility motivation); `changeMajorNote` says how switching works there (application system, year-one rules). Entry-requirement insights for health, engineering/science/computing and Law are generated in `buildInsightChapters` for every chosen country except the US and Canada (direct entry from school), once for all those countries
+      - Language of teaching (Dec 2026, bachelor's level): `language` = short display text; `englishBachelors` = all | many | some | few | very few; `localLanguages` = names matching the `languages` selector options (plus Norwegian); `localLanguageLevel` = usual CEFR level for local-language programs ('' if English); `languageNote` = one plain fact or null. The Insights language check (chapter 3, × languages spoken and learning speed) and `getLanguageInsight()` use these fields only (a country counts as English-friendly when `englishBachelors` is all or many). Don't match words in `language` text: before v1.28.8 that called Germany and Denmark English-friendly and invented program counts. Many master's are in English where bachelor's aren't, so don't mix the two
     - `universities.json` — 2,120 universities (1,314 US, 737 European, 69 Canadian) with dual tuition rates (international + EU)
       - US list (Dec 2026) = the original 474 schools plus every public/nonprofit 4-year school in IPEDS with ≥1,000 degree-seeking undergrads and ≥50 bachelor's degrees a year, excluding associate-dominant colleges (Carnegie 2021 basic 1–14) and seminaries. Same-named schools get ` (ST)` appended
       - US `programs` come from IPEDS 2023 completions (`completions-cip-6/2023/?sex=99&race=99&majornum=1&award_level=7` for bachelor's, `award_level=23` for professional doctorates): a program is listed if the school awarded ≥1 bachelor's in its CIP codes. Medicine, Dentistry, Veterinary Medicine and Law need the professional degree itself (MD/DO, DDS/DMD, DVM, JD), so they mean "has a medical/dental/vet/law school". Scripts: `university/data/ipeds/` (fetch_*.py, averages.py, build_us.py; run order in each docstring). The CIP → program table is `BACH`/`PROF` in build_us.py; keep program names matching `career-to-qs-subject.json`
@@ -616,7 +583,7 @@ Each pathfinder (university, bootcamp) contains:
     - `selectivity-display.json` — University selectivity tier display names
     - `tuition-averages.json` — US tuition averages from IPEDS 2023-24 published tuition+fees, weighted by enrollment: `instate` (public 4-year, by state), `outofstate` and `private` (national), `community` (public community college in-district, by state) and `community_national`
       - Every cost calculation (Costs, Transition, Insights, Deep Dive path) gets tuition from `getCostTuition(k)` in renderers.js: US = `getUSBaseTuition()` (these averages, following the public/private and in-state choices); other countries = `getCountryCostTuition()`. Don't read `countries.json` US `tui` directly in calculations: it's the national figure for the Countries tab comparison only
-      - Funding sliders: Scholarship/Aid and College savings are **totals for the whole degree** (spread evenly over each country's degree length: `calculateCostData`, `computeCountryCostResults`); Part-time work and Family support are **per year**. Before v1.29.3 the scholarship was subtracted from every year's tuition
+      - Funding sliders: Scholarship/Aid and College savings are **totals for the whole degree** (spread evenly over each country's degree length in `calculateCostData`, the one cost engine); Part-time work and Family support are **per year**. Before v1.29.3 the scholarship was subtracted from every year's tuition
       - Costs tab: "Amount to borrow" = total cost after support (per country, its own degree length); the green "(−$X from your support)" = `grossCost − totalCost` from `calculateCostData`, so caps (e.g. a scholarship bigger than tuition) are reflected. No bar or colour on that row. Loan rows say "No loan needed" at $0 and "Small gap …" under $5,000 (`SMALL_GAP` in renderCostTable) instead of tiny payments
       - `getCommunityCollegeRoute(fourYearTuition)` (helpers.js) = tuition saved by 2 years at community college then 2 at the 4-year rate; shown as the "Community college start" cost row and a US cost insight
     - `header-images.json` — Image URLs for header carousel
@@ -643,9 +610,8 @@ Each pathfinder (university, bootcamp) contains:
   - `validateAllUniversities()` — Validate entire dataset on load
   - `debugUniversity(name)` and `debugAllUniversities()` — Console output for testing
 - Insight helpers:
-  - `formatInsightItem(text, isProItem)` — Applies emoji and color based on sentiment
-  - `renderInsightsTable()` — Renders standardized insight table with carousel
-  - Always add insights to existing `careerFits`, `countryFits`, `costAnalysis`, or `crossTabInsights` arrays
+  - University: `add(...)` inside `buildInsightChapters()` (see section 6); `afterGradBudget()` for after-graduation money; `andList()`, `usd()`, `loanPayment()` for text
+  - Other pathfinders: `formatInsightItem()` and `renderInsightsTable()` from framework.js
 - Career demand helpers (merged from DEMAND_MAP):
   - `getDemandForCareer(name)` — Get BLS demand data for a specific career; returns {label, pct, period, src} or null
   - `getDemandForCat(key)` — Derive category-level demand by averaging subcareers' percentages
@@ -711,7 +677,7 @@ if(isEU && uni.tuition_eu !== undefined) {
 ```
 - All values stored as numeric USD (even EU salaries use USD for consistency)
 - Display via `formatMoneyRange(min, max)` → `"$85k–$140k"`
-- The Career ROI insight (cross-tab insights, renderers.js) uses the midpoint of this range for the first selected career: US figures for the US, EU figures for every other country (no Canada figures exist). Don't add a separate earnings table
+- The Transition tab and the Insights money checks (`afterGradBudget`) use the midpoint of this range: US figures for the US column, EU figures for Europe (no Canada figures exist). Don't add a separate earnings table
 - For missing US data (e.g., European Law), use EU data as fallback
 - **Directional estimates, not lookups.** The site shows a disclaimer that all figures are estimates to validate.
   - The original 31 careers' EU salaries (in the first commit, source unrecorded) run ~0.3–0.8× US, median 0.58
@@ -1361,7 +1327,7 @@ function syncFilterPillsAcrossTabs() {
 
 ---
 
-## 17. Insights Tab Pattern - Narrative + Dynamic Analysis
+## 17. Insights Tab Pattern - Narrative + Dynamic Analysis (Side Hustle; University uses the five chapters in section 6)
 
 **Structure (shared across University and Side Hustle):**
 
@@ -1434,4 +1400,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-11 (one ECB exchange rate everywhere; scholarship text; Transition living cost)
+**Last Updated:** 2026-12-12 (Insights tab rebuilt as five chapters of cross-choice insights)

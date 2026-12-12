@@ -76,6 +76,20 @@
       "Business/Finance": {
         "align": false,
         "msg": "Business/Finance isn't typically impact-focused, though social enterprises and sustainable finance are growing."
+      },
+      "Health/Medicine": {
+        "align": true,
+        "msg": "Health/Medicine careers make a direct difference to people's lives."
+      }
+    },
+    "Helping people": {
+      "Health/Medicine": {
+        "align": true,
+        "msg": "Health/Medicine careers are built around helping people."
+      },
+      "Education": {
+        "align": true,
+        "msg": "Education careers are built around helping people learn."
       }
     }
   },
