@@ -1,6 +1,7 @@
 {
   "us": {
     "name": "United States",
+    "livingAfterGrad": {"monthly": 3990, "url": "https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2025.xlsx", "asOf": "2026-12", "basis": "BLS Consumer Expenditure Survey 2025, one-person households: average annual spending $50,479 minus personal insurance and pensions $4,615, per month; includes health insurance; raised by CPI-U to Nov 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NDEwIDM5MDAiPjxyZWN0IHdpZHRoPSI3NDEwIiBoZWlnaHQ9IjM5MDAiIGZpbGw9IiNiMjIyMzQiLz48cGF0aCBkPSJNMCAzMDBoNzQxMG0wIDYwMEgwbTAgNjAwaDc0MTBtMCA2MDBIMG0wIDYwMGg3NDEwbTAgNjAwSDBtMCA2MDBoNzQxMCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMwMCIvPjxyZWN0IHdpZHRoPSIyOTY0IiBoZWlnaHQ9IjIxMDAiIGZpbGw9IiMzYzNiNmIiLz48L3N2Zz4=",
     "tuition": "$12k–$45k/yr",
     "tuitionNote": "Average published tuition and fees 2025-26: public in-state $11,950, public out-of-state $31,880, private nonprofit $45,000 (College Board). International students pay out-of-state or private rates.",
@@ -129,6 +130,7 @@
   },
   "uk": {
     "name": "United Kingdom",
+    "livingAfterGrad": {"monthly": 2710, "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/datasets/familyspendingworkbook2expenditurebyincome", "asOf": "2026-12", "basis": "ONS Family Spending FYE2025, table A23, non-retired one-person households: GBP 446.90/week x 52 / 12; includes council tax; raised by CPIH to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCAzMCI+PHJlY3Qgd2lkdGg9IjYwIiBoZWlnaHQ9IjMwIiBmaWxsPSIjMDEyMTY5Ii8+PHBhdGggZD0iTTAgMEw2MCAzME02MCAwTDAgMzAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PHBhdGggZD0iTTMwIDB2MzBNMCAxNWg2MCIgc3Ryb2tlPSIjYzgxMDJlIiBzdHJva2Utd2lkdGg9IjQiLz48L3N2Zz4=",
     "tuition": "~$28.5k/yr (international, incl. EU)",
     "tuitionNote": "International students (EU citizens included since Brexit) pay about $14,800–49,200/yr, typically ~$28,500; medicine and top London universities cost more. Irish citizens pay home fees.",
@@ -251,6 +253,7 @@
   },
   "sweden": {
     "name": "Sweden",
+    "livingAfterGrad": {"monthly": 2830, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2015 (no later wave), one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAyMiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjIyIiBmaWxsPSIjMDA2QUE3Ii8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjIiIHg9IjgiIGZpbGw9IiNGRkNEMDAiLz48cmVjdCB3aWR0aD0iMzYiIGhlaWdodD0iNiIgeT0iOCIgZmlsbD0iI0ZGQ0QwMCIvPjwvc3ZnPg==",
     "tuition": "Free (EU) · ~$12.4k/yr (non-EU)",
     "tuitionNote": "Free for EU/EEA and Swiss citizens. Non-EU students pay $7,700–28,300/yr, average about $12,400, plus an application fee of about $90.",
@@ -378,6 +381,7 @@
   },
   "germany": {
     "name": "Germany",
+    "livingAfterGrad": {"monthly": 2520, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDMiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiMwMDAiLz48cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSIxIiB5PSIxIiBmaWxsPSIjZDAwIi8+PHJlY3Qgd2lkdGg9IjUiIGhlaWdodD0iMSIgeT0iMiIgZmlsbD0iI2ZmY2UwMCIvPjwvc3ZnPg==",
     "tuition": "Mostly free (~$650/yr semester fees)",
     "tuitionNote": "Public universities are tuition-free for most students, including non-EU, in 15 of 16 states; you pay a semester fee of about $160–430 (often includes a transit pass). Exceptions for non-EU students: Baden-Württemberg charges $1,600/semester and TUM (Munich) charges $2,200–6,500/semester.",
@@ -497,6 +501,7 @@
   },
   "netherlands": {
     "name": "Netherlands",
+    "livingAfterGrad": {"monthly": 3060, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5IDYiPjxyZWN0IHdpZHRoPSI5IiBoZWlnaHQ9IjIiIGZpbGw9IiNBRTFDMjgiLz48cmVjdCB3aWR0aD0iOSIgaGVpZ2h0PSIyIiB5PSIyIiBmaWxsPSJ3aGl0ZSIvPjxyZWN0IHdpZHRoPSI5IiBoZWlnaHQ9IjIiIHk9IjQiIGZpbGw9IiMyMTQ2OEIiLz48L3N2Zz4=",
     "tuition": "~$2.9k/yr (EU) · ~$16k/yr (non-EU)",
     "tuitionNote": "EU/EEA and Swiss students pay the statutory fee: $2,900 for 2026-27. Non-EU students pay an institutional fee, typically $13,300–19,900/yr; medicine and some programmes cost up to ~$37,900.",
@@ -620,6 +625,7 @@
   },
   "france": {
     "name": "France",
+    "livingAfterGrad": {"monthly": 2290, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDIzOTUiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2VjMTQxZSIvPjwvc3ZnPg==",
     "tuition": "~$200/yr (EU) · ~$3.1k/yr (non-EU)",
     "tuitionNote": "Public universities 2026-27: $190/yr for a bachelor (licence) for EU students; $3,100/yr for non-EU students. Since 2026 most universities can no longer waive the non-EU fee. Grandes écoles and private schools cost more.",
@@ -747,6 +753,7 @@
   },
   "italy": {
     "name": "Italy",
+    "livingAfterGrad": {"monthly": 2350, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDkyNDYiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2NlMmIzNyIvPjwvc3ZnPg==",
     "tuition": "~$2.2k/yr (EU, income-based) · ~$1–3k/yr (non-EU)",
     "tuitionNote": "EU students pay on an income (ISEE) scale, from near zero up to ~$4,300/yr. Non-EU students whose family lives abroad usually pay a flat fee of about $760–3,100/yr, depending on the university and home country.",
@@ -866,6 +873,7 @@
   },
   "spain": {
     "name": "Spain",
+    "livingAfterGrad": {"monthly": 2120, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMiA4Ij48cmVjdCB3aWR0aD0iMTIiIGhlaWdodD0iMiIgZmlsbD0iI0M2MEIxRSIvPjxyZWN0IHdpZHRoPSIxMiIgaGVpZ2h0PSI0IiB5PSIyIiBmaWxsPSIjRkZDNDAwIi8+PHJlY3Qgd2lkdGg9IjEyIiBoZWlnaHQ9IjIiIHk9IjYiIGZpbGw9IiNDNjBCMUUiLz48L3N2Zz4=",
     "tuition": "~$2k/yr (EU) · ~$1.6k–8.5k/yr (non-EU)",
     "tuitionNote": "EU students at public universities pay about $760–2,700/yr depending on region and subject. Non-EU students pay the same in some regions but much more in others: Madrid charges non-resident non-EU bachelor students about $7,400–8,900/yr. Spanish bachelor degrees take 4 years.",
@@ -981,6 +989,7 @@
   },
   "denmark": {
     "name": "Denmark",
+    "livingAfterGrad": {"monthly": 2970, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNyAyMiI+PHJlY3Qgd2lkdGg9IjM3IiBoZWlnaHQ9IjIyIiBmaWxsPSIjYzgxMDJlIi8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjIiIHg9IjEyIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjM3IiBoZWlnaHQ9IjYiIHk9IjgiIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
     "tuition": "Free (EU) · ~$12k/yr (non-EU)",
     "tuitionNote": "Free for EU/EEA and Swiss citizens, who can also get the SU grant (~$1,050/mo) if they work 10–12 hrs/wk. Non-EU students pay about $6,500–17,400/yr.",
@@ -1096,6 +1105,7 @@
   },
   "ireland": {
     "name": "Ireland",
+    "livingAfterGrad": {"monthly": 3170, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMxNjliNjIiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2ZmODgwMCIvPjwvc3ZnPg==",
     "tuition": "~$2.7k/yr (EU) · ~$12k–31k/yr (non-EU)",
     "tuitionNote": "EU students pay the $2,700 student contribution for 2026-27. Non-EU students pay about $11,800–30,700/yr depending on course; pharmacy and medicine are at the top.",
@@ -1215,6 +1225,7 @@
   },
   "canada": {
     "name": "Canada",
+    "livingAfterGrad": {"monthly": 2780, "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1110022401", "asOf": "2026-12", "basis": "Statistics Canada table 11-10-0224-01, 2023, one-person households, total current consumption per month; raised by CPI to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDMiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjMiIGZpbGw9IiNmZjAwMDAiLz48cmVjdCB3aWR0aD0iMyIgaGVpZ2h0PSIzIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHBvbHlnb24gcG9pbnRzPSIyLjUsMC43NSAyLjksMS45NSA0LjEsMS45NSAzLjIsMi42NSAzLjYsMy44NSAyLjUsMy4xNSAxLjQsMy44NSAxLjgsMi42NSAwLjksMS45NSAyLjEsMS45NSIgZmlsbD0iI2ZmMDAwMCIvPjwvc3ZnPg==",
     "tuition": "~$29k/yr (international)",
     "tuitionNote": "International undergraduates pay $29,100/yr on average in 2025-26 (Statistics Canada). Some programs with co-op add paid work terms. Canada has capped new study permits since 2024.",
@@ -1334,6 +1345,7 @@
   },
   "no": {
     "name": "Norway",
+    "livingAfterGrad": {"monthly": 3820, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMiAxNiI+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjZWYyYjJkIi8+PHJlY3Qgd2lkdGg9IjQiIGhlaWdodD0iMTYiIHg9IjYiIGZpbGw9IiMwMDI4NjgiLz48cmVjdCB3aWR0aD0iMjIiIGhlaWdodD0iNCIgeT0iNiIgZmlsbD0iIzAwMjg2OCIvPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjE2IiB4PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjIiIHk9IjciIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
     "tuition": "Free (EU) · ~$13.5k/yr (non-EU)",
     "tuitionNote": "Free for EU/EEA and Swiss students (semester fee ~$150/yr). Since 2023 non-EU students pay tuition, about $6,800–23,600/yr for 2026-27; from August 2026 each university sets its own rate.",
@@ -1448,6 +1460,7 @@
   },
   "ch": {
     "name": "Switzerland",
+    "livingAfterGrad": {"monthly": 4830, "url": "https://statistik.admin.ch/de/news/2026-0498", "asOf": "2026-12", "basis": "Swiss FSO Household Budget Survey 2022-24, single persons under 65: consumption CHF 3,618.60/month plus compulsory health insurance CHF 396/month (counted, as US figures include health insurance); raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZmYwMDAwIi8+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjYiIHg9IjYiIHk9IjEzIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjYiIGhlaWdodD0iMjAiIHg9IjEzIiB5PSI2IiBmaWxsPSIjZmZmIi8+PC9zdmc+",
     "tuition": "~$1–5k/yr",
     "tuitionNote": "Most cantonal universities charge $930–2,900/yr. Since 2025, ETH Zurich and EPFL charge $5,100/yr ($2,500/semester) to students with a foreign school diploma; St. Gallen and USI charge non-Swiss students about $7,800–9,300/yr.",

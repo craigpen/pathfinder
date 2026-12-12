@@ -1,6 +1,6 @@
 // University Pathfinder - Helper Functions
 // VERSION must be set before the data loaders below run: their URLs carry it to skip stale cached data
-const VERSION='v1.29.5';window.VERSION=VERSION;
+const VERSION='v1.30.0';window.VERSION=VERSION;
 // All get*, calculate*, compute*, update*, init*, build*, and generate* functions
 
 function getCountryName(code) {
@@ -124,11 +124,12 @@ function getCountryCostBreakdown(code) {
   return country?.costBreakdown || null;
 }
 
-// Monthly living cost after graduation (Transition tab): housing + food, personal, local transport.
-// Books are left out (student-only); tuition too. Same parts for every country.
+// Monthly living cost AFTER graduation (Transition tab, Deep Dive budgets): what people living alone
+// actually spend there, from national household-spending surveys (countries.json livingAfterGrad).
+// Not the student budget in costBreakdown, which the Costs tab uses.
 function getMonthlyLivingCost(code) {
-  const c = getCountryCostBreakdown(code);
-  return c ? ((c.room || 0) + (c.personal || 0) + (c.travel || 0)) / 12 : null;
+  const l = window.COUNTRIES?.[code]?.livingAfterGrad;
+  return l ? l.monthly : null;
 }
 
 // Admit rate as "12.3%" where one exists (US); otherwise the school's admission_note

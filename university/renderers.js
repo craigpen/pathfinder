@@ -2033,7 +2033,7 @@ function buildTransitionCareerTable(career, studyCountry, costData) {
   const euBasis = isEurope(studyCountry) ? countries[studyCountry].name + ', where you studied'
     : picked.length ? 'average of ' + picked.map(cc => countries[cc].name).join(', ')
     : 'average of the ' + euBasisCodes.length + ' European countries on this site';
-  const colSub = 'Housing, food, local travel and personal spending. US: national figure. Europe: ' + euBasis;
+  const colSub = 'What people living alone typically spend: rent, food, transport, health and everything else (national surveys; young people often spend less). Europe: ' + euBasis;
 
   // Calculate table values once (source of truth for both table and bar chart)
   const usAvgSalary = getAvgSalary(sub.salaryUS_min, sub.salaryUS_max);
