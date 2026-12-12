@@ -1093,7 +1093,8 @@ function computeCountryCostResults(countryKey, scholDollars, savingsTotal, workA
   const tuitionVal = getCostTuition(countryKey);
   if(!costBreakdown || tuitionVal === null) return null;
 
-  let tui = Math.round(Math.max(0, tuitionVal - scholDollars));
+  const schYears = parseFloat(getCountryDuration(countryKey)) || 4;
+  let tui = Math.round(Math.max(0, tuitionVal - (+scholDollars || 0) / schYears));  // scholarship slider = total for the whole degree
   const room = getCountryCostRoom(countryKey) || 0;
   const books = getCountryCostBooks(countryKey) || 0;
   const personal = getCountryCostPersonal(countryKey) || 0;
@@ -1717,9 +1718,9 @@ function calculateCostData(countryCode, scholarship, savingsTotal, workContrib, 
   const baseTuition = getCostTuition(countryCode);
 
   const c = getCountryCostBreakdown(countryCode) || {room: 0, books: 0, personal: 0, travel: 0};
-  const adjTui = Math.max(0, Math.round(baseTuition - scholarship));
-  const yearTotal = adjTui + (c.room || 0) + (c.books || 0) + (c.personal || 0) + (c.travel || 0);
   const y = parseFloat(getCountryDuration(countryCode));
+  const adjTui = Math.max(0, Math.round(baseTuition - (+scholarship || 0) / y));  // scholarship slider = total for the whole degree
+  const yearTotal = adjTui + (c.room || 0) + (c.books || 0) + (c.personal || 0) + (c.travel || 0);
   const annualSavings = savingsTotal / y;
   const totalSupport = workContrib + parentContrib + annualSavings;
   const afterSupport = Math.max(0, yearTotal - totalSupport);
@@ -1851,7 +1852,7 @@ function renderCostTable(){
       else if(a==='travel')v=data.travel;
       
       const cls=(a==='tui'&&v<=0)?' class="win"':'';
-      t+=`<td${cls}>${fmt(Math.max(0,v))}/yr${a==='tui'&&scholarshipAmount>0?' <span style="color:var(--ok);font-size:12px">(−'+fmt(scholarshipAmount)+')</span>':''}</td>`;
+      t+=`<td${cls}>${fmt(Math.max(0,v))}/yr${a==='tui'&&scholarshipAmount>0?' <span style="color:var(--ok);font-size:12px">(−'+fmt(Math.round(scholarshipAmount/data.years))+'/yr scholarship)</span>':''}</td>`;
     });
     t+='</tr>';
   });
@@ -1902,7 +1903,7 @@ function renderCostTable(){
   // Build carousel for mobile
   const carouselRows=[
     ['Tuition Details',k=>costDataMap[k].tuitionDetails],
-    ['Tuition',k=>`${fmt(costDataMap[k].tuition)}/yr${scholarshipAmount>0?' <span style="color:var(--ok);font-size:12px">(−'+fmt(scholarshipAmount)+')</span>':''}`],
+    ['Tuition',k=>`${fmt(costDataMap[k].tuition)}/yr${scholarshipAmount>0?' <span style="color:var(--ok);font-size:12px">(−'+fmt(Math.round(scholarshipAmount/costDataMap[k].years))+'/yr scholarship)</span>':''}`],
     ['Housing & Food',k=>`${fmt(costDataMap[k].housing)}/yr`],
     ['Books & Supplies',k=>`${fmt(costDataMap[k].books)}/yr`],
     ['Personal / Living',k=>`${fmt(costDataMap[k].personal)}/yr`],
@@ -2467,7 +2468,7 @@ function generateNarrativeParagraph(monthlyPaymentMin = null, monthlyPaymentMax 
   // ===== FINANCIAL NARRATIVE =====
   if(S.scholarshipAmount || S.collegeSavings) {
     let scholarshipParts = [];
-    if(S.scholarshipAmount) scholarshipParts.push('You anticipate scholarships or grants will reduce your tuition by ' + makePill(fmt(S.scholarshipAmount)));
+    if(S.scholarshipAmount) scholarshipParts.push('You anticipate scholarships or grants will reduce your tuition by ' + makePill(fmt(S.scholarshipAmount)) + ' in total');
     if(S.collegeSavings) scholarshipParts.push('and you have college savings of ' + makePill('$' + S.collegeSavings.toLocaleString()) + ' to contribute to the total cost of your education');
     if(scholarshipParts.length > 0) financialParts.push(scholarshipParts.join(', ') + '.');
   }
@@ -2596,18 +2597,6 @@ function generateSelectionInsights() {
 
 
   // Check for insufficient funding sources (only if user has interacted with costs)
-  if(S.scholarshipAmount || S.collegeSavings || S.partTimeWork || S.familySupport) {
-    const schol = Math.min(100, Math.max(0, S.scholarshipAmount || 0));
-    const savings = Math.max(0, S.collegeSavings || 0);
-    const work = Math.max(0, S.partTimeWork || 0);
-    const family = Math.max(0, S.familySupport || 0);
-    const totalNonScholarship = savings + work + family;
-
-    if(schol < 20 && totalNonScholarship < 50000) {
-      insights.push({type: 'con', title: 'Insufficient Funding Sources', msg: '⚠️ Your current funding plan (scholarships, savings, work, family support) may be insufficient.'});
-    }
-  }
-
   // Check for loan repayment timeline mismatch between Discovery and Costs tabs
   if(S.debtYrs && S.loanRepaymentYears && parseInt(S.debtYrs) !== parseInt(S.loanRepaymentYears)) {
     insights.push({type: 'con', title: 'Loan Repayment Mismatch', msg: '⚠️ You indicated comfort with ' + S.debtYrs + ' years of loan repayment, but your financing plan forecasts ' + S.loanRepaymentYears + ' years. Adjust your loan term to align with your goals.'});
@@ -3156,8 +3145,9 @@ function renderInsights(){
           const route = getCommunityCollegeRoute(baseTui);
           if(route) pros.push('Starting at a community college for 2 years, then transferring to finish your bachelor\'s, could save ~$' + route.savings.toLocaleString() + ' in tuition. Check that your credits will transfer before you enroll');
         }
-        if(baseTui > 0 && schol && schol < baseTui * 0.3) {
-          cons.push('Your scholarship estimate ($' + schol.toLocaleString() + ') covers less than 30% of tuition ($' + baseTui.toLocaleString() + '/yr) — consider researching additional scholarships to reduce loans');
+        const scholPerYr = schol / (parseFloat(getCountryDuration(k)) || 4);
+        if(baseTui > 0 && schol && scholPerYr < baseTui * 0.3) {
+          cons.push('Your scholarship estimate ($' + schol.toLocaleString() + ' in total, about $' + Math.round(scholPerYr).toLocaleString() + '/yr) covers less than 30% of tuition ($' + Math.round(baseTui).toLocaleString() + '/yr) — consider researching additional scholarships to reduce loans');
         } else if(baseTui > 0 && !schol) {
           cons.push('No scholarships or grants estimated yet — consider researching funding opportunities to reduce tuition costs');
         }
