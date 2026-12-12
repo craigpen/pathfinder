@@ -2970,31 +2970,31 @@ function renderInsights(){
         }
       }
       
-      // Flexibility - only add if explicitly Easy or Difficult
-      if(chg && (chg.toLowerCase().includes('difficult'))){
-        cons.push('Difficult to change majors — locked into program choice');
-
-        // Add career-specific context if relevant
-        if(S.subCareers && S.subCareers.length > 0){
-          const rigorousFields = ['Medicine', 'Engineering', 'Law', 'Architecture'];
-          const hasRigorousCareer = S.subCareers.some(c => rigorousFields.some(f => c.includes(f)));
-          if(hasRigorousCareer){
-            cons.push('Your selected fields require structured prerequisites — verify program covers necessary coursework');
-          } else {
-            cons.push('Consider whether your career fields require specific foundational courses upfront');
-          }
-        }
-
+      // Changing program: ease from changePolicy, the how from changeMajorNote (countries.json)
+      const chgLower = chg.toLowerCase();
+      const chgNote = (COUNTRIES[k] || {}).changeMajorNote;
+      if(chgLower.includes('difficult')){
+        cons.push('Hard to change subject — ' + (chgNote || 'you commit to a subject when you apply'));
         if(S.motivations && S.motivations.includes('Independence & flexibility')) cons.push('Conflicts with flexibility motivation');
-      } else if(chg && chg.includes('Easy')){
-        pros.push('Easy to change majors — flexibility to explore and adjust');
-
-        // Add career-specific context
-        if(S.subCareers && S.subCareers.length > 0){
-          pros.push('Can combine your career interests with complementary electives and cross-disciplinary skills');
-        }
-
+      } else if(chgLower.includes('moderate')){
+        pros.push('ℹ️ Some room to change subject — ' + (chgNote || 'possible with planning'));
+      } else if(chgLower.includes('easy')){
+        pros.push('Easy to change majors — ' + (chgNote || 'flexibility to explore and adjust'));
         if(S.motivations && S.motivations.includes('Independence & flexibility')) pros.push('Aligns with flexibility motivation');
+      }
+
+      // Entry requirements: outside the US and Canada these subjects start straight after school
+      if(k !== 'us' && k !== 'canada' && S.subCareers && S.subCareers.length > 0){
+        const has = re => S.subCareers.some(c => re.test(c));
+        if(has(/Medicine|Dent|Pharm|Nurs/)){
+          cons.push('Medical and health degrees start straight after school in ' + countryName + ', so you choose them when you apply; places are limited and usually need top grades in biology and chemistry, often plus an entrance test');
+        }
+        if(has(/Engineering|Computer|Physics|Data Science/)){
+          cons.push(countryName + '\'s engineering, science and computing degrees usually need strong school maths (and often physics); US applicants are often asked for AP exams or similar');
+        }
+        if(has(/Law/)){
+          cons.push('Law is a first degree in ' + countryName + ', but it trains you for that country\'s legal system, so practising elsewhere means extra exams');
+        }
       }
       
       // Language of teaching for bachelor's degrees (countries.json: englishBachelors, localLanguages, localLanguageLevel, languageNote)
