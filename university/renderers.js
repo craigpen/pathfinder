@@ -833,13 +833,11 @@ function keyLinks(k){
  const d=info(k);
  const links=[];
     (Array.isArray(d.links)?d.links:[]).forEach(x=>links.push(x));
-    const res=getCountryResources(k);
-    res.slice(0,3).forEach(r=>links.push({t:r.t,u:r.u}));
     const seen=new Set();
     const uniq=[];
     links.forEach(l=>{ if(!l.u || seen.has(l.u)) return; seen.add(l.u); uniq.push(l); });
     const html = uniq.slice(0,6).map(l=>'<a href="'+l.u+'" target="_blank">'+l.t+'</a>').join(', ');
-    return html || 'Check university website for funding opportunities';
+    return html;
   }
 
 
@@ -1321,31 +1319,6 @@ function renderScholar(){
   // We separate the main scholarship categories and embed "how to apply" in each.
 
 
-  function info(k){
-    // Default mapping for countries not yet fully modeled.
-    return getCountryFunding(k) || {
-      need:{what:'Varies',apply:'Check official sources',notes:''},
-      merit:{what:'Varies',apply:'Check official sources',notes:''},
-      external:{what:'Varies',apply:'Check official sources',notes:''},
-      free:{what:'Varies',apply:'Check official sources',notes:''},
-      timeline:'Varies',
-      links:[]
-    };
-  }
-
-  function keyLinks(k){
- const d=info(k);
- const links=[];
-    (Array.isArray(d.links)?d.links:[]).forEach(x=>links.push(x));
-    const res=getCountryResources(k) || [];
-    res.slice(0,3).forEach(r=>links.push({t:r.t,u:r.u}));
-    const seen=new Set();
-    const uniq=[];
-    links.forEach(l=>{ if(!l.u || seen.has(l.u)) return; seen.add(l.u); uniq.push(l); });
-    const html = uniq.slice(0,6).map(l=>'<a href="'+l.u+'" target="_blank">'+l.t+'</a>').join(', ');
-    return html || 'Check university website for funding opportunities';
-  }
-
   // Row helpers: embed how-to in each category.
   function catCell(k, cat){
     const d=info(k);
@@ -1365,7 +1338,7 @@ function renderScholar(){
     ['External aid', k => catCell(k,'external')],
     ['Other aid', k => catCell(k,'free')],
     ['Typical timeline', k => (info(k).timeline || 'Varies')],
-    ['Key links', k => (keyLinks(k) || '')]
+    ['Key links', k => (keyLinks(k) || '—')]
   ];
 
   const t = buildTableHTML(rows, sel, (k) => `<img src="${COUNTRIES[k].flag}" style="height:0.9em;vertical-align:middle"> ${COUNTRIES[k].name}`, 'scholar-table');
@@ -1780,18 +1753,18 @@ let carouselTimer=null;
 
 function scholarSummaryShort(k){
  const SM={
-  us:{need:"Need-based grants via FAFSA/CSS.",merit:"Merit scholarships (automatic or competitive).",ext:"External scholarships: stackable awards.",free:"Public and institutional grants; COA caps apply."},
+  us:{need:"Need-based grants. US citizens and eligible non-citizens apply with the FAFSA (the free federal aid form), and some private schools also ask for the CSS Profile (a second aid form). International students can't use the FAFSA.",merit:"Merit scholarships (some automatic, some competitive).",ext:"Outside scholarships from community groups, employers and foundations. Many are small, but you can combine several.",free:"Public and school grants. Total aid is usually capped at what the school says a year costs."},
   uk:{need:"Some universities offer bursaries to international students; amounts and rules vary by university.",merit:"A few universities offer partial entrance scholarships to international students; check each university's funding page.",ext:"Outside scholarships for international bachelor's students are rare; most UK government awards (e.g. Chevening) are for master's study.",free:"International students rarely get full tuition waivers; plan on paying the full fee (see the Costs tab)."},
-  sweden:{need:"Free tuition for EU/EEA citizens; no need-based grants for others.",merit:"Scholarships mainly for fee-paying non-EU/EEA.",ext:"External scholarships are limited.",free:"Tuition-free status is main lever; grants only if eligible."},
-  germany:{need:"No US-style need packaging.",merit:"DAAD and foundations (often graduate or research).",ext:"Foundation awards vary.",free:"Low or zero tuition is main lever; some stipends exist."},
-  netherlands:{need:"Few need-based awards; DUO student finance is for EU/EEA citizens who work part-time.",merit:"The Holland Scholarship and some university awards are for non-EEA students, usually a one-off partial amount.",ext:"External awards are narrower.",free:"Statutory tuition; scholarships not main lever."},
-  france:{need:"CROUS grants need a family that pays tax in France; international students can usually still get CAF housing aid.",merit:"Institution-specific awards.",ext:"Targeted programs (Campus France/institution).",free:"Low public tuition plus possible bursary or housing aid if eligible."},
-  italy:{need:"DSU/right-to-study (ISEE) is a major lever.",merit:"University merit awards vary.",ext:"External exists; DSU/region often biggest.",free:"Fee reductions plus DSU benefits can reduce costs if eligible."},
+  sweden:{need:"Free tuition for EU/EEA citizens; no need-based grants for others.",merit:"Scholarships mainly for fee-paying students from outside the EU/EEA.",ext:"Few outside scholarships exist.",free:"Free tuition is the biggest saving, but only for EU/EEA citizens. Other students pay fees and rarely get grants."},
+  germany:{need:"Germany doesn't give US-style need-based aid packages. The state student grant is mostly for German citizens.",merit:"Scholarships from the German exchange service (DAAD) and foundations, mostly for graduate or research students.",ext:"Foundation awards vary.",free:"Low or zero tuition at most public universities is the biggest saving; a few stipends exist."},
+  netherlands:{need:"Few need-based awards. Dutch government student finance (DUO) is for EU/EEA citizens who work part-time.",merit:"The NL Scholarship (formerly the Holland Scholarship) is a one-off award of about $5,400 for non-EEA students at universities that take part. Some universities also have their own awards.",ext:"Few outside awards exist.",free:"The low government-set tuition is only for EU/EEA and Swiss students. Other students pay a higher fee, and scholarships rarely cover it all."},
+  france:{need:"CROUS (the French student services agency) grants need your family to pay tax in France. International students can usually still apply for housing aid from the CAF (the French family benefits office).",merit:"Awards from individual schools.",ext:"Some targeted programs from Campus France or individual schools.",free:"Low public tuition, plus CAF housing aid if you qualify."},
+  italy:{need:"Income-based fee cuts (using a family income measure called ISEE) and regional student grants (DSU) can lower costs a lot.",merit:"University merit awards vary.",ext:"Some outside awards exist, but regional grants are often the biggest help.",free:"Fee cuts plus regional grants can reduce costs if you qualify."},
   spain:{need:"National scholarships and financial aid exist; many are means-tested.",merit:"Some merit components and university awards exist.",ext:"Regional and private scholarships vary.",free:"Tuition support is possible through official scholarship calls."},
-  denmark:{need:"The SU grant (living costs) is for Danish and some EU/EEA citizens who work part-time; not for US citizens.",merit:"Support is mostly structural rather than merit-based.",ext:"External awards are narrower.",free:"EU/EEA tuition is free; SU may require equal status and work."},
-  ireland:{need:"SUSI grants are for EU/EEA students who have lived in Ireland; not for international students.",merit:"Some universities offer partial merit scholarships to international students.",ext:"Outside awards for international bachelor's students are limited.",free:"Fee grants and maintenance grants depend on eligibility."},
+  denmark:{need:"The SU grant (Danish state grant for living costs) is for Danish and some EU/EEA citizens who work part-time; most US students don't qualify.",merit:"Support is mostly built into the system rather than based on merit.",ext:"Few outside awards exist.",free:"Tuition is free for EU/EEA citizens. The SU grant also requires part-time work."},
+  ireland:{need:"SUSI grants (Ireland's national student grant) are for EU/EEA students who have lived in Ireland; not for international students.",merit:"Some universities offer partial merit scholarships to international students.",ext:"Outside awards for international bachelor's students are limited.",free:"Fee grants and maintenance grants depend on eligibility."},
   canada:{need:"Need-based support varies by institution.",merit:"Entrance scholarships are common.",ext:"EduCanada lists scholarships for non-Canadians (often exchange).",free:"Do not assume broad subsidies for international degree study."},
-  no:{need:"No need-based grants for students from outside the EU/EEA.",merit:"Very few scholarships for non-EU bachelor's students.",ext:"Outside awards are limited.",free:"Free for EU/EEA citizens; others pay fees since 2023."},
+  no:{need:"No need-based grants for students from outside the EU/EEA.",merit:"Very few scholarships for bachelor's students from outside the EU.",ext:"Few outside awards exist.",free:"Free for EU/EEA citizens; others have paid tuition since 2023."},
   ch:{need:"Some universities offer limited need-based aid.",merit:"Merit scholarships are mostly for master's students.",ext:"Swiss Government Excellence Scholarships are for postgraduate researchers.",free:"Fees are already low; living costs are the main expense."}
  };
  const m=SM[k]||{};
@@ -1800,45 +1773,45 @@ function scholarSummaryShort(k){
 function fundingNextSteps(k){
  const s=[];
  if(k==="us"){
-  s.push("Submit FAFSA (and CSS Profile if required) early to unlock need-based grants.");
-  s.push("Check each school merit scholarship policy (automatic vs separate application).");
-  s.push("Build an external scholarship pipeline (databases + local/community) and reuse essays.");
+  s.push("File the FAFSA (the free federal student aid form; it opens October 1) as early as you can, plus the CSS Profile (a second aid form some private schools ask for). Only US citizens and eligible non-citizens can use the FAFSA.");
+  s.push("Check each school's merit scholarship rules (automatic, or a separate application).");
+  s.push("Look for outside scholarships (search sites and local or community groups) and reuse your essays.");
  } else if(k==="uk"){
-  s.push("Check UCAS and each university funding page for international scholarships and bursaries.");
-  s.push("Search official scholarship finders for UK government and university awards (many are postgraduate-focused).");
-  s.push("Treat funding as competitive; plan baseline budget assuming full fees.");
+  s.push("Check UCAS (the UK application service) and each university's funding page for international scholarships and bursaries.");
+  s.push("Search official scholarship finders for UK government and university awards (many are for postgraduate study).");
+  s.push("Treat funding as competitive; plan your budget assuming you pay full fees.");
  } else if(k==="sweden"){
-  s.push("Confirm EU/EEA tuition-free status (if applicable) and treat scholarships as upside.");
-  s.push("EU/EEA citizens only: check CSN student grant rules (most US students are not eligible).");
-  s.push("For fee-paying scenarios, check university scholarships and Swedish Institute constraints.");
+  s.push("Check whether you are an EU/EEA citizen (tuition is free for them) and treat scholarships as a bonus.");
+  s.push("EU/EEA citizens only: check the Swedish student grant from CSN (the Swedish student aid agency); most US students don't qualify.");
+  s.push("If you pay fees, check each university's scholarships and the Swedish Institute's rules.");
  } else if(k==="germany"){
-  s.push("Use DAAD and university pages to find competitive scholarships (often graduate/research).");
-  s.push("Confirm whether any support is a grant vs repayable.");
-  s.push("Plan proof-of-funds requirements even with low tuition.");
+  s.push("Use the DAAD (German Academic Exchange Service) site and university pages to find competitive scholarships (often for graduate or research study).");
+  s.push("Check whether any support is a grant or has to be repaid.");
+  s.push("Plan to show proof of funds (a blocked bank account) even though tuition is low.");
  } else if(k==="netherlands"){
-  s.push("Assume limited broad scholarships for EU/EEA; verify university awards by program.");
-  s.push("Plan housing early; scholarships are rarely the main lever.");
-  s.push("If you're from outside the EEA, check the Holland Scholarship and university awards.");
+  s.push("Don't count on broad scholarships; check each university's awards for your program.");
+  s.push("Plan housing early; scholarships rarely cover enough to matter most.");
+  s.push("If you're from outside the EEA, check the NL Scholarship (formerly the Holland Scholarship; about $5,400, paid once) and university awards.");
  } else if(k==="france"){
-  s.push("If your family pays tax in France, apply for the CROUS bursary (through the DSE) on time.");
-  s.push("Apply for housing aid (CAF/APL/ALS) early if eligible.");
-  s.push("Check institution-specific scholarships (especially grandes ecoles).");
+  s.push("If your family pays tax in France, apply on time for a CROUS grant (CROUS is the French student services agency).");
+  s.push("Apply early for housing aid from the CAF (the French family benefits office), if you qualify.");
+  s.push("Check scholarships offered by individual schools, especially the grandes écoles (highly selective, expensive schools).");
  } else if(k==="italy"){
-  s.push("Start income documentation early (ISEE/ISEE-equivalent) to access DSU and fee reductions.");
-  s.push("Apply to the regional DSU call linked to your university/region.");
-  s.push("Check university merit scholarships as additional upside.");
+  s.push("Start collecting income documents early (the ISEE, a family income form) to get lower fees and regional grants.");
+  s.push("Apply for the regional student grant (DSU) offered through your university.");
+  s.push("Check university merit scholarships as extra help.");
  } else if(k==="spain"){
   s.push("Use the official scholarships portal to find current calls for university studies.");
   s.push("Apply within the published window and respond to document requests promptly.");
   s.push("Check regional and university scholarship pages for additional awards.");
  } else if(k==="denmark"){
-  s.push("EU/EEA citizens: confirm free tuition and whether you can get the SU grant (it needs part-time work).");
+  s.push("EU/EEA citizens: check that tuition is free and whether you can get the SU grant (Danish state grant for living costs; it needs part-time work).");
   s.push("Non-EU students: look for the government fee scholarships some universities award.");
   s.push("Check each university's deadline; they differ for non-EU applicants.");
  } else if(k==="ireland"){
-  s.push("EU/EEA students resident in Ireland: use the SUSI eligibility indicator and apply early.");
+  s.push("EU/EEA students who live in Ireland: check if you qualify for a SUSI grant (Ireland's national student grant) and apply early.");
   s.push("International students: check each university's scholarship page for partial merit awards.");
-  s.push("Check any institutional bursaries after you have your offer.");
+  s.push("Check any university bursaries after you have your offer.");
  } else if(k==="canada"){
   s.push("Check each university for international entrance scholarships and application steps.");
   s.push("Use EduCanada to identify government scholarship opportunities for non-Canadians.");
@@ -1848,7 +1821,6 @@ function fundingNextSteps(k){
   s.push("Track deadlines early; treat awards as program-specific.");
  }
  return s;
-
 }
 function scholarCardHTML(k){
  const s=scholarSummaryShort(k);
@@ -1865,13 +1837,13 @@ function renderPath(k){
  if(carouselTimer) clearInterval(carouselTimer);
  const c=COUNTRIES[k];
  if(!c || !getCountryName(k)){document.getElementById('path-content').innerHTML=guidanceMsg('Select a country to view the full story');return;}
-  const pathCountries = [k]; // Single country for Deep Dive view
+  const the = c => ['us', 'uk', 'netherlands'].includes(c) ? 'the ' : '';  // "the United States" in a sentence
+ const fundingLinks = keyLinks(k);
   const y=parseFloat(getCountryDuration(k)||'0')||0;
  const cy={tui:getCostTuition(k)||0,room:getCountryCostRoom(k)||0,books:getCountryCostBooks(k)||0,personal:getCountryCostPersonal(k)||0,travel:getCountryCostTravel(k)||0};
  const tot=(cy.tui+cy.room+cy.books+cy.personal+cy.travel)*y;
- const photos = getCountryPhotos(k) || [];
 
- let h = `<div class="qb" style="margin-top:14px"><div class="badge">${getCountryFlag(k)} Studying in ${getCountryName(k)}</div></div>`;
+ let h = `<div class="qb" style="margin-top:14px"><div class="badge">${getCountryFlag(k)} Studying in ${the(k)}${getCountryName(k)}</div></div>`;
 
  
 
@@ -1890,7 +1862,7 @@ function renderPath(k){
    `<p><b>Housing+food:</b> ${fmt(cy.room)}/yr</p>`+
    `<p><b>Other:</b> ${fmt(cy.books+cy.personal+cy.travel)}/yr</p>`+
    `<p style="margin-top:6px;font-weight:700">Total degree: ~${fmt(Math.round(tot))}</p>`+
-   `<p style="margin-top:4px"><b>Aid:</b> ${getCountryFinancialAid(k)||''}</p>`+
+   `<p style="margin-top:4px"><b>Financial help:</b> ${getCountryFinancialAid(k)||''}</p>`+
   `</div>`+
  `</div>`;
 
@@ -1911,19 +1883,19 @@ function renderPath(k){
 })();
 h += `<div class=\"ss\"><h3>Your Timeline & Next Steps</h3><div>${stepsHtml}</div></div>`;
 
-h += `<div class="ss"><h3>Key Decisions for ${getCountryName(k)}</h3>`+
+h += `<div class="ss"><h3>Key Decisions for ${the(k)}${getCountryName(k)}</h3>`+
    `${(getCountryFaqs(k)||[]).map(x=>`<div style="margin-bottom:10px"><div style="font-weight:700;font-size:13px;color:var(--dk);margin-bottom:2px">${x.q}</div><div style="font-size:13px;line-height:1.4">${x.a}</div></div>`).join('')}`+
  `</div>`;
 
- h += `<div class="ss"><h3>Resources for ${getCountryName(k)}</h3><ul class="rl">`+
+ h += `<div class="ss"><h3>Resources for ${the(k)}${getCountryName(k)}</h3><ul class="rl">`+
    `${(getCountryResources(k)||[]).map(r=>`<li><a href="${r.u}" target="_blank">${r.t}</a></li>`).join('')}`+
  `</ul></div>`+
- `<div class="ss"><h3>Funding & Scholarships Links</h3><ul class="rl">`+
- `<li>${keyLinks(k)}</li>`+
- `</ul></div>`+
+ `${fundingLinks?`<div class="ss"><h3>Funding & Scholarships Links</h3><ul class="rl"><li>${fundingLinks}</li></ul></div>`:''}`+
 
  `${guidanceMsg('This does not lock you in. Click a different country above to explore')}`;
 
+ // Explain "EEA" once, right under the heading, when any text on the page uses it
+ if(/EEA/.test(h)) h = h.replace('</div></div>', '</div></div><p class="note" style="margin:6px 0 0">EU/EEA means the European Union plus Norway, Iceland and Liechtenstein.</p>');
  document.getElementById('path-content').innerHTML = h;
 
  

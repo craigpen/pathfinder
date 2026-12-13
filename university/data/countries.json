@@ -15,8 +15,8 @@
     "changePolicy": "Easy — switch majors freely",
     "changeMajorNote": "You usually choose a major in your second year, and switching is common",
     "postGradOpportunities": "US citizens can work in the US without a permit; international graduates can use OPT work authorization",
-    "financialAid": "Merit + need-based; FAFSA for US residents",
-    "admissions": "Holistic (GPA, essays, SAT/ACT, activities)",
+    "financialAid": "Merit and need-based aid. The FAFSA (the free US federal aid form) is for US citizens and eligible non-citizens, including those living abroad; international students can't use it",
+    "admissions": "Holistic (grades, essays, SAT or ACT where required, activities)",
     "culture": "Campus life, dorms, sports, Greek life",
     "portal": "commonapp.org",
     "costBreakdown": {
@@ -55,21 +55,21 @@
       }
     ],
     "steps": [
-      "Take SAT/ACT junior year (or confirm test-optional schools on your list)",
+      "Take the SAT or ACT junior year. Many schools are test-optional, but a growing number of top schools require a score again, so check each school on your list",
       "Build school list on Common App — aim for 8–12: 3–4 reach, 4–5 target, 2–3 likely",
       "Model this on the Costs tab to estimate your actual costs across schools",
       "Ask 2–3 teachers for recommendation letters by November 1",
       "Draft Common App personal statement (650 words) by October",
       "Write school-specific \"Why us?\" essays — reference specific programs, professors, clubs",
       "Search Fastweb.com and Scholarships.com for external awards",
-      "File FAFSA if you're a US resident with a parent who files taxes",
+      "File the FAFSA (the free federal student aid form; it opens October 1) if you're a US citizen or eligible non-citizen, including if you live abroad. International students can't use it",
       "Submit all applications by January 1–15",
       "Compare financial aid letters in April; negotiate if needed"
     ],
     "faqs": [
       {
         "q": "SAT vs ACT?",
-        "a": "Take a practice test of each. Many schools are test-optional, but strong scores can help with admission and with merit scholarships at schools that use them."
+        "a": "Take a practice test of each. Many schools are test-optional, but a growing number of top schools require the SAT or ACT again, so check each school. Strong scores can also help with admission and with merit scholarships."
       },
       {
         "q": "Public vs private university?",
@@ -86,7 +86,7 @@
     ],
     "need": {
       "what": "Need-based aid is based on family financial circumstances (income/assets/hardship). Typical outcomes are grants and institutional need-based aid (free money).",
-      "apply": "Submit FAFSA (and CSS Profile where required) to establish financial need; then schools package grants based on COA vs SAI/need.",
+      "apply": "US citizens and eligible non-citizens (including those living abroad) submit the FAFSA, and the CSS Profile where a school asks for it, so schools can work out your financial need and offer grants. International students can't use the FAFSA; check each school's own aid form.",
       "notes": "Not all schools meet full need. Awards can change year-to-year with updated financial info. Total free aid is typically capped by cost of attendance."
     },
     "merit": {
@@ -95,16 +95,16 @@
       "notes": "Merit awards can be program-specific and may require maintaining GPA."
     },
     "external": {
-      "what": "External scholarships come from organizations (nonprofits, employers, community groups, foundations). Many are small but stackable.",
+      "what": "External scholarships come from organizations (nonprofits, employers, community groups, foundations). Many are small, but you can combine several.",
       "apply": "Start early. Use scholarship databases + local/community lists; reuse essays; track deadlines; apply broadly to fit scholarships with lower competition.",
-      "notes": "Report awards to the school. Some schools reduce institutional aid when outside scholarships are added (COA cap)."
+      "notes": "Report awards to the school. Some schools reduce their own aid when outside scholarships are added, because total aid is capped at the school's estimated yearly cost."
     },
     "free": {
       "what": "Public grants (e.g., Pell-type grants) and institutional grants are free money.",
-      "apply": "Primarily unlocked via FAFSA/CSS + school financial aid office processes.",
+      "apply": "Mostly unlocked through the FAFSA, the CSS Profile and each school's financial aid office.",
       "notes": "Work-study is not a scholarship (earned wages). Loans are excluded from this page."
     },
-    "timeline": "Fall–Winter: applications + FAFSA/CSS. Spring: award letters + appeals/negotiation. External scholarships have separate deadlines.",
+    "timeline": "Fall–Winter: applications, the FAFSA (opens October 1) and the CSS Profile. Spring: award letters + appeals/negotiation. External scholarships have separate deadlines.",
     "links": [
       {
         "t": "FAFSA",
@@ -146,7 +146,7 @@
     "changeMajorNote": "You apply to one course through UCAS; switching usually means a related course early in year one, or starting again. Scottish universities are more flexible: four-year degrees with a broad first two years",
     "postGradOpportunities": "Graduate Route visa: 18 months of post-study work for most graduates from 1 January 2027 (it used to be 2 years). A student starting now graduates after that date. No employer sponsor needed.",
     "financialAid": "Limited scholarships for international students",
-    "admissions": "Predicted grades + personal statement via UCAS",
+    "admissions": "Predicted grades + personal statement via UCAS (the UK application service)",
     "culture": "College system, tutorials, independent study, pub culture",
     "portal": "ucas.com",
     "costBreakdown": {
@@ -181,13 +181,13 @@
       }
     ],
     "steps": [
-      "Register on UCAS.com by September — apply to up to 5 universities",
+      "Register on UCAS.com (the UK application service) by September — apply to up to 5 universities",
       "Answer the three UCAS personal statement questions (new format from 2026 entry; it replaces the old single 4,000-character statement). Focus on why you want to study the subject",
       "Request predicted grades from your counselor",
       "Research courses carefully. UK applications are for a specific course, not a general major. Most UK bachelor's degrees take 3 years, but Scottish degrees take 4",
-      "Submit UCAS by the mid-January deadline (check UCAS for this year's exact date; the Oxford, Cambridge and medicine deadline is in October)",
+      "Submit UCAS by the mid-January deadline (check UCAS for this year's exact date; the October 15 deadline is for medicine, dentistry, veterinary courses, Oxford and Cambridge)",
       "Prepare for interviews if applying to Oxford, Cambridge, or medicine",
-      "Accept firm and insurance choices by deadline in May",
+      "Reply to your offers (a first choice and a backup) by the deadline UCAS gives you, usually late May or early June",
       "Apply for accommodation early — competitive in major cities"
     ],
     "faqs": [
@@ -228,7 +228,7 @@
       "apply": "Apply for scholarships (above). Consider student loans from home country if available. Work part-time (degree-level Student visa holders can usually work up to 20 hrs/week during term; this is a visa condition).",
       "notes": "Part-time work at the National Living Wage (about $16.50/hr from April 2026) can help with living costs, within your visa's work limits."
     },
-    "timeline": "University applications through UCAS: October 15 (early deadline for Oxford, Cambridge and medicine), mid-January (standard; check UCAS for the exact date). Scholarship deadlines vary by university.",
+    "timeline": "University applications through UCAS: October 15 (early deadline for medicine, dentistry, veterinary courses, Oxford and Cambridge), mid-January (standard; check UCAS for the exact date). Scholarship deadlines vary by university.",
     "links": [
       {
         "t": "UCAS",
@@ -331,11 +331,15 @@
       {
         "q": "Post-graduation work?",
         "a": "EU/EEA citizens can work in Sweden and anywhere in the EU without a visa. As a US citizen, you can get a 12-month permit after graduating to look for work. Swedish language skills improve employment prospects significantly."
+      },
+      {
+        "q": "Can I work while studying?",
+        "a": "Non-EU students on a study permit granted from 11 June 2026 can work up to 15 hours a week during term, with no limit from June to August (Swedish Migration Agency, news of 25 May 2026). Check your permit for the rules that apply to you."
       }
     ],
     "need": {
       "what": "EU/EEA citizens pay no tuition. As a US citizen you pay tuition, and need-based aid for non-EU students is rare.",
-      "apply": "CSN student aid is for EU/EEA citizens who meet Swedish residence or work rules only; US students generally don't qualify.",
+      "apply": "CSN (the Swedish student aid agency) is for EU/EEA citizens who meet Swedish residence or work rules only; US students generally don't qualify.",
       "notes": "Scholarships are not guaranteed. Degree level and intake term restrictions can apply. Look at university scholarships (often tuition waivers) instead."
     },
     "merit": {
@@ -388,7 +392,7 @@
     "livingAfterGrad": {"monthly": 2520, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1IDMiPjxyZWN0IHdpZHRoPSI1IiBoZWlnaHQ9IjEiIGZpbGw9IiMwMDAiLz48cmVjdCB3aWR0aD0iNSIgaGVpZ2h0PSIxIiB5PSIxIiBmaWxsPSIjZDAwIi8+PHJlY3Qgd2lkdGg9IjUiIGhlaWdodD0iMSIgeT0iMiIgZmlsbD0iI2ZmY2UwMCIvPjwvc3ZnPg==",
     "tuition": "Mostly free (~$650/yr semester fees)",
-    "tuitionNote": "Public universities are tuition-free for most students, including non-EU, in 15 of 16 states; you pay a semester fee of about $160–430 (often includes a transit pass). Exceptions for non-EU students: Baden-Württemberg charges $1,600/semester and TUM (Munich) charges $2,200–6,500/semester.",
+    "tuitionNote": "Most public universities are tuition-free, including for non-EU students, but not in every state. Baden-Württemberg charges non-EU students about $1,600/semester. In Bavaria each university decides: TUM (Munich) charges about $2,200–3,200/semester for a bachelor's, and some others charge too, so check each university. You also pay a semester fee of about $160–430 (often includes a transit pass).",
     "duration": "3",
     "language": "German for most bachelor's; a few in English",
     "englishBachelors": "few",
@@ -399,7 +403,7 @@
     "changeMajorNote": "You apply to one subject; changing means a new application, and subjects with limited places are competitive again. Some credits may transfer",
     "postGradOpportunities": "Non-EU graduates can get an 18-month job-seeker permit. EU/EEA citizens can work anywhere in the EU.",
     "financialAid": "Limited for internationals; varies by state",
-    "admissions": "GPA-focused, test scores optional",
+    "admissions": "Grade-focused (SAT/ACT not needed), but a US diploma alone isn't enough: you also need specific AP exam scores or a one-year foundation course",
     "culture": "Independent study, research-oriented, affordable student cities, beer gardens",
     "portal": "daad.de",
     "costBreakdown": {
@@ -430,9 +434,9 @@
       }
     ],
     "steps": [
-      "Check uni-assist.de for transcript evaluation — Germany has specific entry requirements",
-      "US high-school graduates usually can't enter directly with the diploma alone. Most universities want AP exams or 1–2 years of US college, or a Studienkolleg foundation year first. Check your target university's rules",
-      "Browse DAAD database for English-taught or German-taught programs",
+      "Check uni-assist.de (the service that checks foreign school records for German universities) for transcript evaluation and its US rules (uni-assist.de/en/tools/info-country-by-country/details-country/country/us/) — Germany has specific entry requirements",
+      "A US high school diploma alone isn't enough. You need specific AP exam scores (the subjects and scores depend on the university), or a Studienkolleg (a one-year foundation course) first. Check uni-assist's US rules and your target university's rules",
+      "Browse the DAAD database (DAAD is the German Academic Exchange Service) for English-taught or German-taught programs",
       "Decide: German-taught = plan a year for intensive German (reach B2/C1)",
       "Apply through uni-assist or directly (deadlines often July 15 for winter semester)",
       "Arrange a blocked account ($12,900/yr) as proof of funds for student visa",
@@ -474,8 +478,8 @@
       "notes": "Check each foundation's site for eligibility and amounts."
     },
     "free": {
-      "what": "Tuition-free at public universities for most students, including non-EU, in 15 of 16 states; you pay a semester fee of about $160–430. Exceptions for non-EU students: Baden-Württemberg ($1,600/semester) and TUM in Munich ($2,200–6,500/semester).",
-      "apply": "Check whether your university charges non-EU tuition (Baden-Württemberg, TUM); some scholarships include fee waivers.",
+      "what": "Tuition-free at most public universities, including for non-EU students, but not in every state. Baden-Württemberg charges about $1,600/semester, and in Bavaria each university decides (TUM in Munich charges about $2,200–3,200/semester for a bachelor's). You also pay a semester fee of about $160–430.",
+      "apply": "Check whether your university charges non-EU tuition (Baden-Württemberg, Bavaria and a few others); some scholarships include fee waivers.",
       "notes": "Non-EU students may work 140 full days or 280 half days a year. That can help with living costs, but plan your budget without it."
     },
     "timeline": "Foundation scholarships: deadlines vary (apply early). University scholarships: by application deadline. DAAD funding is mostly for graduate students.",
@@ -486,11 +490,11 @@
       },
       {
         "t": "DAAD Scholarships",
-        "u": "https://www.daad.de/en/study-and-research-in-germany/scholarships/our-scholarships/"
+        "u": "https://www.daad.de/en/studying-in-germany/scholarships/daad-scholarships/"
       },
       {
         "t": "Funding Database",
-        "u": "https://www.daad.de/en/study-and-research-in-germany/scholarships/database/"
+        "u": "https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/"
       }
     ],
     "costSource": {
@@ -519,10 +523,10 @@
     "changePolicy": "Difficult",
     "changeMajorNote": "You apply to one program, and most universities require a minimum number of credits in year one (the binding study advice) or you must leave it; switching means starting a new program in year one. University colleges (liberal arts) let you choose a major later",
     "postGradOpportunities": "Non-EU graduates can use the 12-month orientation year permit to find work. EU/EEA citizens can work anywhere in the EU.",
-    "financialAid": "DUO student finance for EU/EEA citizens who meet the work rules (US students usually don't qualify); Holland Scholarship for some non-EEA students",
+    "financialAid": "DUO (Dutch government student finance) for EU/EEA citizens who work part-time; US students usually don't qualify. The NL Scholarship (formerly the Holland Scholarship), about $5,400 once, for some non-EEA students",
     "admissions": "Diploma + GPA; some programs use lottery",
     "culture": "International atmosphere, cycling everywhere, direct communication",
-    "portal": "studyinholland.nl",
+    "portal": "studyinnl.org",
     "costBreakdown": {
       "tui": 16400,
       "room": 10500,
@@ -533,8 +537,8 @@
     },
     "resources": [
       {
-        "t": "Study in Holland",
-        "u": "https://www.studyinholland.nl/"
+        "t": "Study in NL",
+        "u": "https://www.studyinnl.org/"
       },
       {
         "t": "Studielink",
@@ -552,14 +556,14 @@
       }
     ],
     "steps": [
-      "Search English-taught bachelor's programs on studyinholland.nl",
-      "Apply through Studielink.nl (central system) by January 15 or May 1",
+      "Search English-taught bachelor's programs on studyinnl.org",
+      "Apply through Studielink.nl (the central application system). January 15 is the deadline for limited-enrollment programs and others usually close May 1, but non-EU students often have earlier dates (for example April 1), so check your program",
       "Check if your program uses \"numerus fixus\" (limited enrollment) — earlier deadline applies",
-      "Submit US transcript with evaluation (Nuffic credential evaluation)",
+      "Submit your US transcript. Each university checks US diplomas itself, and many research universities also ask for AP exam results",
       "Apply for student housing immediately — Dutch housing shortage is significant",
       "Register with gemeente (municipality) upon arrival",
       "Open a Dutch bank account (ING, ABN AMRO, Rabobank)",
-      "Apply for DUO student finance only if you're an EU/EEA citizen working part-time (US students usually don't qualify)"
+      "Apply for DUO (Dutch government student finance) only if you're an EU/EEA citizen working part-time (US students usually don't qualify)"
     ],
     "faqs": [
       {
@@ -572,7 +576,7 @@
       },
       {
         "q": "DUO student finance?",
-        "a": "For EU/EEA citizens only. If you work part-time alongside your studies, you may qualify for DUO loans and grants, and you must work a minimum number of hours a month. US students usually don't qualify."
+        "a": "For EU/EEA citizens only (DUO is the Dutch government student finance office). If you work part-time alongside your studies, you may qualify for DUO loans and grants, and you must work a minimum number of hours a month. US students usually don't qualify."
       },
       {
         "q": "After graduation?",
@@ -585,13 +589,13 @@
       "notes": "Need-based aid is not the main funding source in the Netherlands. The low statutory tuition applies to EU/EEA students; US students pay the higher institutional fee."
     },
     "merit": {
-      "what": "The Holland Scholarship is the main bachelor's scholarship: a one-off amount in the first year, for non-EEA students, offered through participating universities. Some universities also offer their own merit awards; check each one.",
-      "apply": "Check studyinholland.nl and hollandscholarship.com, and apply through your university. Check each university's own scholarship page too.",
+      "what": "The NL Scholarship (formerly the Holland Scholarship) is the main bachelor's scholarship: a one-off award of about $5,400 for non-EEA students, offered through participating universities. Some universities also offer their own merit awards; check each one.",
+      "apply": "Check studyinnl.org (the NL Scholarship page) and apply through your university; deadlines are usually February 1 or May 1. Check each university's own scholarship page too.",
       "notes": "Merit scholarships often cover only part of the cost; full funding is rare."
     },
     "external": {
       "what": "Few outside scholarships exist for international bachelor's students. Foundation scholarships from local or international organizations are possible.",
-      "apply": "Search foundation and home-country scholarship databases, and check studyinholland.nl.",
+      "apply": "Search foundation and home-country scholarship databases, and check studyinnl.org.",
       "notes": "Plan to cover most costs yourself or with family support."
     },
     "free": {
@@ -599,23 +603,19 @@
       "apply": "Confirm your fee at enrollment. DUO grants are only for EU/EEA citizens who meet the work rule.",
       "notes": "DUO grants are for EU/EEA citizens only; they don't apply to most US students."
     },
-    "timeline": "Admissions deadlines Jan 15 or May 1 (check program). Holland Scholarship and other scholarship deadlines vary; check each university.",
+    "timeline": "Admissions: January 15 for limited-enrollment programs, usually May 1 for others, and often earlier for non-EU students (check your program). NL Scholarship (formerly the Holland Scholarship): usually February 1 or May 1. Other scholarship deadlines vary; check each university.",
     "links": [
       {
-        "t": "Study in Holland",
-        "u": "https://www.studyinholland.nl/"
+        "t": "Study in NL",
+        "u": "https://www.studyinnl.org/"
       },
       {
-        "t": "Nuffic Grants",
-        "u": "https://www.nuffic.nl/en/netherlands-scholarships"
+        "t": "NL Scholarship (formerly Holland Scholarship)",
+        "u": "https://www.studyinnl.org/finances/nl-scholarship"
       },
       {
         "t": "DUO Student Finance",
-        "u": "https://www.duo.nl/particulier/student-finance-english.jsp"
-      },
-      {
-        "t": "Holland Scholarship",
-        "u": "https://www.hollandscholarship.com/"
+        "u": "https://www.duo.nl/particulier/"
       }
     ],
     "costSource": {
@@ -644,7 +644,7 @@
     "changePolicy": "Moderate",
     "changeMajorNote": "You apply to one licence (subject) through Parcoursup; changing after year one is possible through reapplying or bridging routes, often losing some time",
     "postGradOpportunities": "A bachelor's graduate has no post-study work route in France: the job-search permit (APS) is for master's-level graduates. EU/EEA citizens can work anywhere in the EU",
-    "financialAid": "CAF housing aid (you must apply; it isn't automatic); CROUS grants need French tax residence",
+    "financialAid": "Housing aid from the CAF (the French family benefits office) if you apply; it isn't automatic. CROUS (the French student services agency) grants need your family to have French tax residence",
     "admissions": "Dossier-based; non-EU students living abroad apply through Études en France (Campus France)",
     "culture": "Intellectual tradition, café culture, long lunches, rich history",
     "portal": "campusfrance.org",
@@ -683,9 +683,9 @@
     "steps": [
       "Decide between public university (cheap, large, independent) and grande école (selective, expensive, excellent networks)",
       "Search programs on Campus France — filter by English or French language",
-      "If you live outside the EU, apply to public universities through Études en France (Campus France), which has earlier deadlines (roughly December–January) than Parcoursup. Grandes écoles take applications directly, so check each school's date",
+      "If you live outside the EU, apply to public universities through Études en France (Campus France), which has earlier deadlines than Parcoursup (for US students, around mid-December for fall entry). Grandes écoles take applications directly, so check each school's date",
       "French-taught programs require B2 French minimum — plan language study",
-      "Apply for CAF housing aid after you move in and sign your lease. It isn't automatic, and the amount depends on your rent and income",
+      "Apply for CAF (family benefits office) housing aid after you move in and sign your lease. It isn't automatic, and the amount depends on your rent and income",
       "Arrange student housing through CROUS (subsidized) or private market",
       "Open a French bank account (required for CAF aid)",
       "Get your carte vitale (health insurance) — free for students"
@@ -700,8 +700,8 @@
         "a": "French-taught programs: yes, usually B2. English-taught programs exist, but most are master's or at business schools with higher fees. Living in France without French is harder than studying — invest in basic French regardless."
       },
       {
-        "q": "Housing aid (CAF/APL)?",
-        "a": "Many students, including international students, can apply for CAF housing aid (APL). It isn't automatic: apply as soon as you sign your lease. The amount depends on your rent and income, and it can noticeably reduce living costs."
+        "q": "Housing aid (CAF)?",
+        "a": "Many students, including international students, can apply for housing aid from the CAF (the French family benefits office), called APL. It isn't automatic: apply as soon as you sign your lease. The amount depends on your rent and income, and it can noticeably reduce living costs."
       },
       {
         "q": "University culture?",
@@ -728,15 +728,15 @@
       "apply": "Enroll at university. Apply to CAF after you sign your lease, with proof of enrollment.",
       "notes": "CAF depends on your rent and income, and is not automatic. CROUS grants stack on top only if your family has French tax residence."
     },
-    "timeline": "CAF: apply after you sign your lease. CROUS: only if eligible; deadlines vary by university. Études en France (non-EU students abroad): roughly December–January; check Campus France for your country's dates.",
+    "timeline": "CAF: apply after you sign your lease. CROUS: only if eligible; deadlines vary by university. Études en France (non-EU students abroad): for US students, around mid-December for fall entry; check Campus France for your country's dates.",
     "links": [
       {
         "t": "Campus France",
         "u": "https://www.campusfrance.org/en"
       },
       {
-        "t": "CROUS",
-        "u": "https://www.crous-bourgogne.fr/en/"
+        "t": "Student services and grants (CROUS)",
+        "u": "https://www.etudiant.gouv.fr/en"
       },
       {
         "t": "CAF Housing Aid",
@@ -763,7 +763,7 @@
     "livingAfterGrad": {"monthly": 2350, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzIDIiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDkyNDYiLz48cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIyIiB4PSIxIiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjEiIGhlaWdodD0iMiIgeD0iMiIgZmlsbD0iI2NlMmIzNyIvPjwvc3ZnPg==",
     "tuition": "~$2.2k/yr (EU, income-based) · ~$1–3k/yr (non-EU)",
-    "tuitionNote": "EU students pay on an income (ISEE) scale, from near zero up to ~$4,300/yr. Non-EU students whose family lives abroad usually pay a flat fee of about $760–3,100/yr, depending on the university and home country.",
+    "tuitionNote": "EU students pay on a scale based on family income (ISEE, a family income measure), from near zero up to ~$4,300/yr. Non-EU students whose family lives abroad usually pay a flat fee of about $760–3,100/yr, depending on the university and home country.",
     "duration": "3",
     "language": "Italian for most bachelor's; some in English",
     "englishBachelors": "some",
@@ -774,7 +774,7 @@
     "changeMajorNote": "You enrol in one degree course; switching within a university (passaggio di corso) is possible with some credits recognised, but courses with limited places, like Medicine, need the entry test again",
     "postGradOpportunities": "Non-EU graduates can get a 12-month permit to look for work. EU/EEA citizens can work anywhere in the EU",
     "financialAid": "Regional grants; income-based tuition reductions (non-EU families need extra paperwork)",
-    "admissions": "Diploma + entrance exam for some programs",
+    "admissions": "A US diploma alone usually isn't enough: most universities want at least 3 AP exams (score 3 or higher) or some college credit. Entrance exam for some programs",
     "culture": "Historic universities (Bologna 1088), social life, regional food",
     "portal": "universitaly.it",
     "costBreakdown": {
@@ -808,9 +808,9 @@
     "steps": [
       "Search English-taught programs on Universitaly.it",
       "Check if your program requires an entrance exam (common for medicine, architecture)",
-      "Pre-enrol on Universitaly in the spring (non-EU students have visa deadlines, so check the dates for your intake), then follow each university's own application steps",
-      "Get US transcript evaluated for Italian equivalency",
-      "Ask whether you can get an income-based fee reduction (ISEE). Non-EU families need an \"ISEE parificato\" built from home-country documents; it isn't automatic and savings vary",
+      "Pre-enrol on Universitaly (the Italian government admissions site). Deadlines vary by university, often in summer, so check early; non-EU students also have visa deadlines. Then follow each university's own application steps",
+      "Check whether your US diploma is enough: a US diploma alone usually isn't, and most universities want at least 3 AP exams (score 3 or higher) or some college credit. Ask the university and the Italian consulate",
+      "Ask whether you can get an income-based fee reduction (based on ISEE, a family income measure). Non-EU families need an \"ISEE parificato\" built from home-country documents; it isn't automatic and savings vary",
       "Arrange housing through university or private market",
       "Apply for codice fiscale (tax ID) upon arrival — needed for everything",
       "Learn basic Italian even for English-taught programs — daily life requires it"
@@ -853,7 +853,7 @@
       "apply": "Ask your university how fees are set for you. Apply for a DSU grant through the university scholarship office.",
       "notes": "ISEE reductions are not automatic for non-EU families. DSU grants are pure free money if you qualify."
     },
-    "timeline": "Universitaly pre-enrolment: spring (check the dates for your intake). ISEE and DSU grants: deadlines vary by university and region. Merit scholarships: deadlines vary by university.",
+    "timeline": "Universitaly pre-enrolment: deadlines vary by university, often in summer (check early). ISEE and DSU grants: deadlines vary by university and region. Merit scholarships: deadlines vary by university.",
     "links": [
       {
         "t": "Universitaly",
@@ -956,7 +956,7 @@
     ],
     "need": {
       "what": "Limited need-based support at university level. Becas (need-based grants) from the Ministerio de Educación are competitive, need Spanish residence, and mainly go to low-income residents of Spain, so most international students won't qualify. Regional governments offer additional grants with their own rules.",
-      "apply": "Check becas.educacionyfp.gob.es for this year's rules and deadlines, and your target region's education portal.",
+      "apply": "Check becaseducacion.gob.es for this year's rules and deadlines, and your target region's education portal.",
       "notes": "Competitive and limited. National becas need Spanish residence; international students have lower priority."
     },
     "merit": {
@@ -982,7 +982,7 @@
       },
       {
         "t": "Ministerio de Educación Becas",
-        "u": "https://www.becas.educacionyfp.gob.es/"
+        "u": "https://www.becaseducacion.gob.es/"
       }
     ],
     "costSource": {
@@ -1011,7 +1011,7 @@
     "changePolicy": "Difficult",
     "changeMajorNote": "You apply to one program through optagelse.dk; changing means a new application for the next intake",
     "postGradOpportunities": "Non-EU graduates can get an establishment card to stay and look for work or start a business. EU/EEA citizens can work anywhere in the EU",
-    "financialAid": "SU grant (~$1,050/mo) for EU/EEA citizens who work 10–12 hrs/wk (US students don't qualify)",
+    "financialAid": "SU (the Danish state grant for living costs, about $1,050/mo) for EU/EEA citizens who work 10–12 hrs/wk; most US students don't qualify",
     "admissions": "GPA-focused; quota system",
     "culture": "Hygge, work-life balance, design-oriented, cycling, flat hierarchy",
     "portal": "optagelse.dk",
@@ -1041,22 +1041,22 @@
     ],
     "steps": [
       "Browse English-taught programs on studyindenmark.dk — bachelor's options are limited, master's are mostly in English",
-      "Apply through optagelse.dk (central system). Check each university's deadline; non-EU applicants usually apply by around 1 March",
+      "Apply through optagelse.dk (the central application system). The deadline for non-EU applicants is March 15 at noon, Danish time",
       "Check quota system — Quota 1 (grades only) vs Quota 2 (motivation, experience)",
       "If accepted: apply for CPR number (civil registration) immediately",
       "Find student housing through university or boligportal.dk — start early",
       "Open a Danish bank account (MobilePay is essential for daily life)",
-      "Register for the SU student grant if you're an EU/EEA citizen working 10–12 hrs/wk (~$1,050/mo); US students don't qualify",
+      "Register for the SU student grant if you're an EU/EEA citizen working 10–12 hrs/wk (~$1,050/mo); most US students don't qualify",
       "Get a bicycle — essential in Denmark"
     ],
     "faqs": [
       {
         "q": "Why Denmark?",
-        "a": "EU/EEA citizens pay no tuition and can get the SU grant (~$1,050/mo) if they work 10–12 hrs/wk. As a US citizen you pay tuition (about $12k/yr) and don't qualify for SU. Strong in sustainability, design and technology. English is widely spoken."
+        "a": "EU/EEA citizens pay no tuition and can get the SU grant (~$1,050/mo) if they work 10–12 hrs/wk. As a US citizen you pay tuition (about $12k/yr), and most US students don't qualify for SU. Strong in sustainability, design and technology. English is widely spoken."
       },
       {
         "q": "SU grant?",
-        "a": "For EU/EEA citizens only (US citizens don't qualify). If you work 10–12 hours/week, you qualify for ~$1,050/mo, which helps cover your living costs."
+        "a": "For EU/EEA citizens only (most US citizens don't qualify). If you work 10–12 hours/week, you qualify for ~$1,050/mo, which helps cover your living costs."
       },
       {
         "q": "Copenhagen vs other cities?",
@@ -1083,11 +1083,11 @@
       "notes": "Plan to cover most costs yourself or with family support if you pay tuition."
     },
     "free": {
-      "what": "Tuition is free for EU/EEA citizens, who can also get the SU grant (~$1,050/mo) if they work 10–12 hrs/wk. Together these cover much of the living costs. US students pay tuition and don't qualify for SU.",
+      "what": "Tuition is free for EU/EEA citizens, who can also get the SU grant (~$1,050/mo) if they work 10–12 hrs/wk. Together these cover much of the living costs. Most US students pay tuition and don't qualify for SU.",
       "apply": "Enroll in the program (tuition-free for EU/EEA citizens). Work 10–12 hrs/wk. Apply to the SU portal.",
       "notes": "SU can cover much of the living costs for EU/EEA citizens who meet the work requirement."
     },
-    "timeline": "SU applications (EU/EEA citizens only): ongoing (no fixed deadline). University scholarships: check individual universities. Admissions: check each university's deadline (non-EU applicants usually around 1 March).",
+    "timeline": "SU applications (EU/EEA citizens only): ongoing (no fixed deadline). University scholarships: check individual universities. Admissions: non-EU applicants apply by March 15 at noon (Danish time) through optagelse.dk.",
     "links": [
       {
         "t": "Study in Denmark",
@@ -1099,7 +1099,7 @@
       },
       {
         "t": "SU Application Portal",
-        "u": "https://www.kkik.dk/"
+        "u": "https://www.su.dk/english/"
       }
     ],
     "costSource": {
@@ -1126,12 +1126,12 @@
     "localLanguageLevel": "",
     "languageNote": null,
     "changePolicy": "Moderate",
-    "changeMajorNote": "You apply to one course through the CAO, but many universities have broad entry routes (such as general Arts or Science) where you pick a subject after year one",
+    "changeMajorNote": "You apply to one course (through the CAO if you are an EU applicant), but many universities have broad entry routes (such as general Arts or Science) where you pick a subject after year one",
     "postGradOpportunities": "Non-EU graduates get Stamp 1G: 12 months to work after a bachelor's (24 months after a master's). EU/EEA citizens can work anywhere in the EU",
-    "financialAid": "SUSI grants for EU students living in Ireland who meet income criteria",
-    "admissions": "CAO points system",
+    "financialAid": "SUSI (Ireland's national student grant) for EU students living in Ireland who meet income rules",
+    "admissions": "Direct application for US students (CAO points for EU applicants)",
     "culture": "Social, literary tradition, music scene, tech boom, friendly",
-    "portal": "cao.ie",
+    "portal": "educationinireland.com",
     "costBreakdown": {
       "tui": 19700,
       "room": 6700,
@@ -1161,9 +1161,9 @@
       }
     ],
     "steps": [
-      "Apply through CAO.ie — Ireland's central application system",
-      "Check how your US credentials convert to CAO points (contact CAO)",
-      "Apply by February 1 deadline",
+      "US and other non-EU students usually apply directly to each university. The CAO (Ireland's central application office) is mainly for EU applicants",
+      "Check each university's US entry requirements (often SAT or ACT scores)",
+      "EU applicants: CAO deadline is February 1. US students: deadlines vary by university, often spring to early summer, so check each one",
       "Research programs — Ireland uses different naming conventions than US",
       "Apply for student accommodation early — Dublin housing shortage is serious",
       "Get your PPS number (like Social Security) upon arrival",
@@ -1208,10 +1208,10 @@
       "apply": "Enroll and, if you're eligible, apply for SUSI through its portal. If approved, tuition is covered.",
       "notes": "SUSI is the primary 'free' lever for eligible students."
     },
-    "timeline": "SUSI: check susi.ie for dates (EU students living in Ireland only). University merit scholarships: check individual universities. CAO admissions: February 1 deadline.",
+    "timeline": "EU applicants: CAO (Ireland's central application office), February 1. US students: apply directly; deadlines vary by university, often spring to early summer. SUSI (EU students living in Ireland only): check susi.ie. University merit scholarships: check individual universities.",
     "links": [
       {
-        "t": "CAO",
+        "t": "CAO (mainly for EU applicants)",
         "u": "https://www.cao.ie/"
       },
       {
@@ -1286,7 +1286,7 @@
       "Apply directly to each university (no central system for most)",
       "Submit US transcript — Canadian universities accept it directly",
       "Most new undergraduate study permit applications need a provincial attestation letter, because Canada caps study permits. Ask the university how to get it",
-      "Apply for the study permit (student visa) after acceptance, with your attestation letter",
+      "Apply for the study permit (student visa) after acceptance, with your attestation letter. If you study in Quebec you also need a CAQ (Quebec acceptance certificate)",
       "Apply for on-campus housing early — competitive in major cities",
       "Get your Social Insurance Number (SIN) to work. Study permit holders can work off campus up to 24 hrs/week from the start of classes",
       "Explore co-op and internship opportunities starting year 2"
@@ -1360,7 +1360,7 @@
     "livingAfterGrad": {"monthly": 3820, "url": "https://ec.europa.eu/eurostat/databrowser/view/hbs_exp_t134/default/table", "asOf": "2026-12", "basis": "Eurostat Household Budget Survey 2020, one-adult households, mean consumption per month (converted from PPS at each country's EUR/PPS household ratio; includes rent or its owner-occupier equivalent), raised by HICP to Oct 2026"},
     "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMiAxNiI+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjZWYyYjJkIi8+PHJlY3Qgd2lkdGg9IjQiIGhlaWdodD0iMTYiIHg9IjYiIGZpbGw9IiMwMDI4NjgiLz48cmVjdCB3aWR0aD0iMjIiIGhlaWdodD0iNCIgeT0iNiIgZmlsbD0iIzAwMjg2OCIvPjxyZWN0IHdpZHRoPSIyIiBoZWlnaHQ9IjE2IiB4PSI3IiBmaWxsPSIjZmZmIi8+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjIiIHk9IjciIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
     "tuition": "Free (EU) · ~$13.5k/yr (non-EU)",
-    "tuitionNote": "Free for EU/EEA and Swiss students (semester fee ~$150/yr). Since 2023 non-EU students pay tuition, about $6,800–23,600/yr for 2026-27; from August 2026 each university sets its own rate.",
+    "tuitionNote": "Free for EU/EEA and Swiss students (semester fee ~$150/yr). Since 2023 non-EU students pay tuition, about $6,800–23,600/yr for 2026-27; check each university's fee page for its current rate.",
     "duration": "3",
     "language": "Norwegian for almost all bachelor's; very few in English",
     "englishBachelors": "very few",
@@ -1371,7 +1371,7 @@
     "changeMajorNote": "You apply to one program through Samordna opptak; changing means reapplying for the next intake, with some credits recognised",
     "postGradOpportunities": "Non-EU graduates can apply for a 1-year permit to look for work. EU/EEA citizens can work anywhere in the EU/EEA",
     "financialAid": "Very limited scholarships for international bachelor's students",
-    "admissions": "School grades through Samordna opptak; about B2 Norwegian needed for most bachelor's",
+    "admissions": "School grades through Samordna opptak (national application service); about B2 Norwegian needed for most bachelor's. A US diploma alone usually isn't enough: usually 3 AP exams (score 3 or higher) or one year of college; check the official list",
     "culture": "Outdoor recreation, outdoor lifestyle, research-focused",
     "portal": "studyinnorway.no",
     "costBreakdown": {
@@ -1413,8 +1413,8 @@
     "steps": [
       "Research bachelor's programs on studyinnorway.no. Almost all bachelor's programs are taught in Norwegian",
       "Check language requirements: you need about B2 Norwegian for most bachelor's programs, shown by a test or approved course",
-      "Gather documents: US high school diploma and transcript, passport, and any extra proof of entry level the university asks for",
-      "Apply through Samordna opptak. The non-EU application deadline is usually around 1 December (check the university)",
+      "Gather documents: US high school diploma and transcript, passport, and proof of entry level: a US diploma alone usually isn't enough, so expect to need 3 AP exams (score 3 or higher) or one year of college (check the official list)",
+      "Apply through Samordna opptak (Norway's national application service). If you need a student residence permit, the early deadline is March 1 (final deadline April 15). Some English-taught programs you apply to directly have earlier dates, such as December 1, so check the program",
       "If admitted, apply for residence permit at Norwegian Directorate of Immigration (allow 4–6 weeks)",
       "Book accommodation early. University housing is competitive, and private rentals are expensive; check each city's student housing site",
       "Register at municipality upon arrival for Norwegian person number (required for banking, housing, work)",
@@ -1458,8 +1458,17 @@
       "apply": "Enroll in any public university program.",
       "notes": "Everyone pays living expenses (~$17,300/yr) plus one-time fees (visa, residence permit); non-EU students also pay tuition."
     },
-    "timeline": "Non-EU: usually around 1 December (check the university). Other applicants: check Samordna opptak.",
-    "links": [],
+    "timeline": "Through Samordna opptak: March 1 is the early deadline if you need a student residence permit, and April 15 is the final deadline. Some English-taught programs you apply to directly have earlier dates, such as December 1; check the program.",
+    "links": [
+      {
+        "t": "Lånekassen (Norwegian state student support)",
+        "u": "https://lanekassen.no/en-US/"
+      },
+      {
+        "t": "Study in Norway: cost and requirements",
+        "u": "https://studyinnorway.no/cost-and-requirements"
+      }
+    ],
     "costSource": {
       "url": "https://student.oslomet.no/en/tuition-fees-for-international-students-from-outside-eu-eea",
       "asOf": "2026-12"
@@ -1487,7 +1496,7 @@
     "changeMajorNote": "You enrol in one subject (often with a minor); switching after year one is usually possible but may restart your studies. ETH Zurich and EPFL have a demanding first-year exam you must pass",
     "postGradOpportunities": "Non-EU graduates get 6 months to look for a job in Switzerland",
     "financialAid": "Limited; most government scholarships are for graduate students",
-    "admissions": "High school diploma + language test (IELTS 6.5+, TOEFL 90+)",
+    "admissions": "A US diploma alone usually isn't enough: most universities also want AP exams or college credit, plus language proof (IELTS 6.5+, TOEFL 90+)",
     "culture": "Research-intensive, precision engineering, mountain lifestyle",
     "portal": "swissuniversities.ch",
     "costBreakdown": {
@@ -1512,7 +1521,7 @@
       },
       {
         "t": "State Secretariat for Migration",
-        "u": "https://www.sem.admin.ch/sem/en/home.html"
+        "u": "https://www.sem.admin.ch/"
       }
     ],
     "photos": [
@@ -1527,7 +1536,7 @@
     ],
     "steps": [
       "Research universities on swissuniversities.ch — note language of instruction (German, French, Italian, or English)",
-      "Verify admission requirements: high school diploma + transcript + language proficiency (IELTS 6.5+, TOEFL 90+, Cambridge C1)",
+      "Verify admission requirements: a US diploma alone usually isn't enough. Most universities also want AP exams or college credit, plus your transcript and proof of language skills (IELTS 6.5+, TOEFL 90+, Cambridge C1)",
       "Check application deadlines: typically Dec–April for fall semester start, May–Sept for spring semester",
       "Gather documents: diploma, transcript, passport, CV, motivation letter, language test results",
       "Apply directly to university (no centralized portal). Each university has its own application system.",
@@ -1546,7 +1555,7 @@
       },
       {
         "q": "Can I work while studying?",
-        "a": "Non-EU students can work up to 15 hrs/week during term after 6 months in Switzerland. Check with your cantonal office."
+        "a": "Non-EU students can work up to 15 hrs/week during term after 6 months in Switzerland, and the work needs approval from the canton (Swiss region). Check with your cantonal office."
       },
       {
         "q": "What scholarships are available?",
@@ -1574,7 +1583,16 @@
       "notes": "The real cost is living expenses. Total budget ~$28k–$36k/year. This is expensive compared to Germany or Austria."
     },
     "timeline": "December–April for fall semester, May–September for spring semester",
-    "links": [],
+    "links": [
+      {
+        "t": "Swiss Government Excellence Scholarships",
+        "u": "https://www.sbfi.admin.ch/en/swiss-government-excellence-scholarships"
+      },
+      {
+        "t": "Swiss scholarships and grants (federal overview)",
+        "u": "https://www.sbfi.admin.ch/en/scholarships-and-grants"
+      }
+    ],
     "costSource": {
       "url": "https://ethz.ch/students/en/studies/financial/tuition-fees.html",
       "asOf": "2026-12"

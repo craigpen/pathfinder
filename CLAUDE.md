@@ -215,7 +215,7 @@ The version badge (bottom right of header) is displayed if `window.VERSION` is s
 - **Be encouraging & realistic**. Don't overwhelm with options; guide with clear comparisons
 - Every heading, explanation, and tooltip should be understood by someone with zero background knowledge
 - Test content clarity: would a first-time reader understand this without Googling?
-- In sentences, write "the United States", "the United Kingdom", "the Netherlands" (Insights `name()`, Transition breakdown `the()`); table headers and pills keep the bare name
+- In sentences, write "the United States", "the United Kingdom", "the Netherlands" (Insights `name()`, Transition breakdown `the()`, Deep Dive headings "Studying in / Key Decisions for / Resources for" via `the()` in `renderPath`); table headers and pills keep the bare name
 
 ### 4. Mobile Responsiveness (Non-Negotiable)
 - **Desktop/Landscape** (min-aspect-ratio: 1/1.2): Display tables
@@ -546,6 +546,7 @@ Each pathfinder (university, bootcamp) contains:
   - **University pathfinder:**
     - `careers.json` — Career categories and 66 subcareers with normalized schema
     - `countries.json` — Country data (13 countries)
+      - **Deep Dive country text fact-checked against official sources 2026-12** (application routes and deadlines, US entry rules incl. AP exam requirements in DE/CH/IT/NO, FAFSA eligibility, NL Scholarship rename, Ireland direct application vs CAO, replaced dead links). `keyLinks()` shows only each country's own funding `links` (no merge with Resources; the box is hidden when empty); "EU/EEA" is explained once by a note in `renderPath`. `info()`/`keyLinks()` are defined once, near `fmt()`
       - `costBreakdown.tui` = non-EU rate (what a US citizen pays); `costBreakdown.tui_eu` = EU/EEA rate, only where different. `getCountryCostTuition()` picks by `S.citizen`. 0 means free; don't use `|| null` on it
       - `costSource` = `{url, asOf}` for the tuition figures; update `asOf` when you refresh them
       - `costBreakdown` living parts (Dec 2026): `room` = housing + food, `books`, `personal` = everything else (leisure, insurance, phone), `travel` = local transport; Costs tab total = tui + all four. `livingSource` = `{url, asOf, basis}` for them, and `basis` says exactly what was counted. Method: one yearly total from the government/university figure (monthly × 12 where monthly), converted at the ECB reference rates of 2026-12-11 (USD per unit: EUR 1.0820, GBP 1.2957, SEK 0.0959, NOK 0.1009, DKK 0.1447, CHF 1.1638, CAD 0.6970), then split in the country's old room/books/personal/travel proportions (rounded: $100, books $10). US and Netherlands use the source's own breakdown (College Board 2025-26 public four-year on-campus: 13,900/1,330/2,430/1,380; Nibud 2024). Figures: UK GBP 1,203/mo (Home Office visa rule, outside London, ×12), Germany EUR 992/mo (DAAD), Sweden SEK 10,656/mo (Migrationsverket 2026), Norway NOK 170,368/yr (UDI), Canada CAD 23,448/yr (IRCC, from 2026-09-01), France EUR 867/mo (Campus France/Kantar 2022 survey), Italy EUR 10,179.85/yr (visa rule 2026-27), Spain EUR 900/mo (midpoint of Univ. Carlos III Madrid's 600–1,200), Denmark DKK 89,112/yr (SIRI 2026), Ireland EUR 10,000/yr (Immigration Service), Switzerland CHF 23,000/yr (midpoint of ETH Zurich's 20,000–26,000). Visa amounts are minimums, so real costs can be higher. Refresh yearly and update `asOf`
@@ -1401,4 +1402,4 @@ function syncFilterPillsAcrossTabs() {
 
 - The page footer in `university/index.html` says all figures are estimates from public sources to verify; keep it when restructuring the page
 
-**Last Updated:** 2026-12-12 (Transition tab compares every study country x work country, v1.33.0)
+**Last Updated:** 2026-12-12 (Deep Dive fact-check and plain-English pass, v1.33.2)
